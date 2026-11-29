@@ -1303,8 +1303,7 @@ Advertise With Us
   );
 
   if(!validAds.length) {
-    container.innerHTML =
-      '<p class="ad-empty">No sponsored projects available yet.</p>';
+    document.getElementById("web3-vision-ads").hidden = true;
     return;
   }
 
