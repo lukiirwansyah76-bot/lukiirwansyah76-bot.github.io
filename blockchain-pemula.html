@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mengenal Blockchain untuk Pemula | WEB3 VISION</title>
-<meta name="description" content="Pelajari pengertian blockchain, cara kerja, manfaat, dan risiko teknologi blockchain untuk pemula.">
+<title>Cara Kerja Transaksi Blockchain | WEB3 VISION</title>
+<meta name="description" content="Pelajari proses transaksi blockchain dari wallet, tanda tangan digital, validasi jaringan, konfirmasi blok, hingga pemeriksaan melalui blockchain explorer.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -30,6 +30,7 @@ a{color:#39dcff}
 footer{text-align:center;color:#9aacc0;margin-top:35px}
 </style>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-pemula.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3795917704079662" crossorigin="anonymous"></script>
 </head>
 <body>
 <header>
@@ -44,38 +45,73 @@ footer{text-align:center;color:#9aacc0;margin-top:35px}
 </header>
 <main class="wrap">
 <article>
-<p>WEB3 ACADEMY • BLOCKCHAIN</p>
-<h1>Mengenal Blockchain: Cara Kerja dan Manfaatnya</h1>
+<p>WEB3 ACADEMY • PANDUAN PRAKTIS</p>
+<h1>Cara Kerja Transaksi Blockchain: Dari Wallet hingga Konfirmasi</h1>
 
-<p>Blockchain adalah teknologi pencatatan digital yang menyimpan informasi dalam blok-blok data yang saling terhubung. Salinan catatan dapat disimpan oleh banyak komputer dalam sebuah jaringan.</p>
+<p>Transaksi blockchain melibatkan beberapa tahapan, mulai dari pembuatan permintaan melalui wallet hingga pencatatan pada jaringan. Memahami proses ini membantu pemula mengetahui apa yang terjadi ketika mengirim aset digital, mengapa transaksi membutuhkan biaya, dan bagaimana memeriksa statusnya.</p>
 
-<h2>1. Bagaimana Blockchain Bekerja?</h2>
-<p>Transaksi diajukan ke jaringan, kemudian diperiksa berdasarkan aturan protokol. Setelah divalidasi, transaksi dapat dimasukkan ke dalam blok dan dihubungkan dengan blok sebelumnya menggunakan teknik kriptografi.</p>
+<h2>1. Pengguna Membuat Transaksi melalui Wallet</h2>
+<p>Ketika pengguna ingin mengirim aset digital, wallet membantu menyiapkan informasi transaksi. Informasi tersebut dapat mencakup alamat penerima, jumlah aset, jaringan yang digunakan, serta biaya transaksi. Detail yang tersedia bergantung pada protokol dan jenis transaksi.</p>
+<p>Periksa alamat penerima dan jaringan sebelum melanjutkan. Kesalahan alamat atau pemilihan jaringan dapat menyebabkan aset tidak sampai ke tujuan yang diharapkan.</p>
 
-<h2>2. Apa Itu Desentralisasi?</h2>
-<p>Desentralisasi berarti pengelolaan jaringan tidak bergantung pada satu pihak saja. Dalam jaringan tertentu, banyak komputer atau validator ikut membantu menjaga dan memverifikasi data.</p>
+<h2>2. Peran Kunci Privat dan Tanda Tangan Digital</h2>
+<p>Wallet non-custodial menggunakan kunci privat untuk menghasilkan tanda tangan digital. Tanda tangan ini membuktikan bahwa transaksi disetujui oleh pihak yang mengendalikan kunci terkait, tanpa perlu mengirimkan kunci privat ke jaringan.</p>
+<p>Kunci privat dan recovery phrase harus dijaga kerahasiaannya. Keduanya tidak diperlukan oleh penerima transaksi dan tidak boleh diberikan kepada orang yang mengaku membantu memproses transaksi.</p>
 
-<h2>3. Manfaat Blockchain</h2>
+<h2>3. Transaksi Dikirim ke Jaringan</h2>
+<p>Setelah disetujui, transaksi ditandatangani dan disiarkan ke jaringan melalui node. Node memeriksa apakah transaksi memenuhi aturan protokol, misalnya format data, tanda tangan, saldo atau sumber daya yang tersedia, serta ketentuan lain yang berlaku pada jaringan.</p>
+<p>Transaksi yang valid dapat menunggu untuk diproses. Pada beberapa jaringan, transaksi yang belum masuk blok berada dalam kumpulan transaksi tertunda. Mekanisme dan istilahnya dapat berbeda antarprotokol.</p>
+
+<h2>4. Peran Node, Validator, dan Miner</h2>
+<p>Node adalah komputer yang menjalankan perangkat lunak jaringan dan membantu memelihara atau memeriksa data blockchain. Pada jaringan Proof of Work, miner bersaing menyelesaikan pekerjaan komputasi untuk mengusulkan blok. Pada jaringan Proof of Stake, validator berpartisipasi dalam proses pengusulan atau pengesahan blok berdasarkan aturan protokol.</p>
+<p>Tidak semua node merupakan miner atau validator. Peran masing-masing ditentukan oleh desain jaringan.</p>
+
+<h2>5. Transaksi Dimasukkan ke dalam Blok</h2>
+<p>Transaksi yang memenuhi aturan dapat dipilih untuk dimasukkan ke blok. Blok berisi kumpulan data transaksi dan informasi penghubung dengan blok sebelumnya. Struktur kriptografi membantu jaringan mendeteksi perubahan data yang tidak sesuai dengan aturan.</p>
+<p>Setelah blok diterima sesuai mekanisme konsensus, catatan transaksi menjadi bagian dari riwayat blockchain. Proses ini membantu banyak peserta jaringan menyepakati keadaan data.</p>
+
+<h2>6. Apa Arti Confirmation dan Finality?</h2>
+<p>Confirmation biasanya merujuk pada jumlah blok yang telah dibangun setelah blok yang memuat transaksi. Pada sejumlah jaringan, semakin banyak blok lanjutan dapat meningkatkan keyakinan bahwa transaksi tidak akan berubah akibat reorganisasi rantai.</p>
+<p>Finality adalah kondisi ketika transaksi atau blok dianggap final menurut aturan konsensus jaringan. Definisi dan jaminannya berbeda antarprotokol. Karena itu, satu konfirmasi tidak selalu memiliki arti yang sama pada semua blockchain.</p>
+
+<h2>7. Cara Memeriksa Transaksi melalui Blockchain Explorer</h2>
+<ol>
+<li>Dapatkan transaction hash atau ID transaksi dari wallet.</li>
+<li>Buka blockchain explorer resmi untuk jaringan yang digunakan.</li>
+<li>Masukkan transaction hash pada kolom pencarian.</li>
+<li>Periksa status transaksi, blok, alamat pengirim dan penerima, serta biaya.</li>
+<li>Pastikan explorer yang digunakan benar-benar mendukung jaringan tersebut.</li>
+</ol>
+<p>Blockchain explorer menampilkan data publik yang tersedia pada jaringan. Jangan menganggap tampilan transaksi sebagai bukti bahwa sebuah proyek atau pihak tertentu dapat dipercaya.</p>
+
+<h2>8. Mengapa Transaksi Bisa Tertunda atau Gagal?</h2>
+<p>Transaksi dapat tertunda karena kepadatan jaringan, biaya yang tidak kompetitif, atau kondisi teknis lain. Transaksi juga dapat gagal jika tidak memenuhi aturan eksekusi, misalnya karena saldo tidak cukup atau pemanggilan smart contract menghasilkan kesalahan.</p>
+<p>Status dan cara penanganannya bergantung pada jaringan. Sebelum mencoba mengirim ulang, periksa terlebih dahulu status transaksi agar tidak membuat transaksi ganda atau membayar biaya tambahan tanpa memahami penyebabnya.</p>
+
+<h2>9. Biaya Transaksi dan Tips Keamanan</h2>
+<p>Biaya transaksi digunakan sesuai mekanisme ekonomi dan protokol jaringan. Pada jaringan yang menggunakan gas, biaya dapat dipengaruhi oleh kompleksitas operasi dan kondisi permintaan jaringan. Periksa estimasi biaya sebelum menyetujui transaksi.</p>
 <ul>
-<li>Catatan transaksi dapat diperiksa secara transparan.</li>
-<li>Data jaringan sulit diubah tanpa memenuhi aturan konsensus.</li>
-<li>Mendukung aset dan pembayaran digital.</li>
-<li>Dapat menjalankan smart contract.</li>
-<li>Membuka peluang aplikasi terdesentralisasi.</li>
+<li>Pastikan alamat penerima benar sebelum mengirim.</li>
+<li>Periksa jaringan dan jenis aset yang digunakan.</li>
+<li>Jangan membagikan private key atau recovery phrase.</li>
+<li>Waspadai permintaan tanda tangan yang tidak dipahami.</li>
+<li>Gunakan dokumentasi dan explorer resmi jaringan.</li>
 </ul>
 
-<h2>4. Apakah Blockchain Sempurna?</h2>
-<p>Tidak. Blockchain memiliki tantangan seperti biaya transaksi, kapasitas jaringan, konsumsi energi pada mekanisme tertentu, serta risiko kesalahan program dan keamanan.</p>
-
-<div class="note">
-<strong>Tips untuk pemula</strong>
-<p>Pelajari jaringan dan mekanisme blockchain sebelum menggunakan aplikasi atau membeli aset digital. Jangan menganggap semua proyek blockchain aman atau menguntungkan.</p>
-</div>
-
 <h2>Kesimpulan</h2>
-<p>Blockchain merupakan salah satu fondasi penting dalam perkembangan Web3. Dengan memahami cara kerjanya, kita dapat menilai manfaat dan keterbatasannya secara lebih objektif.</p>
+<p>Transaksi blockchain melewati proses pembuatan, penandatanganan, penyiaran, validasi, dan pencatatan ke dalam blok. Memahami fungsi wallet, node, validator, miner, confirmation, serta finality membantu pengguna membaca status transaksi dengan lebih tepat dan mengurangi kesalahan saat berinteraksi dengan jaringan.</p>
 
+<p><a href="apa-itu-blockchain.html">Baca juga: Apa Itu Blockchain? Panduan Lengkap</a></p>
 <p><a href="berita.html">← Kembali ke Berita Web3</a></p>
+
+<section class="references">
+<h2>Sumber Referensi</h2>
+<ul>
+<li><a href="https://ethereum.org/en/developers/docs/transactions/" target="_blank" rel="noopener noreferrer">Ethereum.org – Transactions</a></li>
+<li><a href="https://ethereum.org/en/developers/docs/blocks/" target="_blank" rel="noopener noreferrer">Ethereum.org – Blocks</a></li>
+<li><a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/" target="_blank" rel="noopener noreferrer">Ethereum.org – Consensus Mechanisms</a></li>
+</ul>
+</section>
 </article>
 </main>
 <footer>
@@ -83,19 +119,5 @@ footer{text-align:center;color:#9aacc0;margin-top:35px}
 <p>Belajar • Berbagi • Berkembang</p>
 <p>© 2026 WEB3 VISION</p>
 </footer>
-<section class="wrap">
-  <h2>Sumber Referensi</h2>
-  <ul>
-    <li>
-      <a href="https://ethereum.org/en/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener noreferrer">
-        Ethereum.org – Introduction to Ethereum
-      </a>
-    </li>
-    <li>
-      <a href="https://www.ibm.com/think/topics/blockchain" target="_blank" rel="noopener noreferrer">
-        IBM – What is Blockchain?
-      </a>
-    </li>
-  </ul>
-</section>/body>
+</body>
 </html>
