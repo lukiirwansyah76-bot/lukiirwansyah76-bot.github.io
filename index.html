@@ -216,6 +216,39 @@ footer strong{color:#39dcff}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+
+<style id="web3-directory-style">
+.web3-directory-tools{
+  margin:22px 0 26px;padding:20px;
+  background:#10243b;border:1px solid #205477;
+  border-radius:14px
+}
+.web3-directory-tools label{
+  display:block;color:#39dcff;font-weight:bold;margin-bottom:9px
+}
+#web3-directory-search{
+  width:100%;padding:14px 15px;border-radius:9px;
+  border:1px solid #28759a;background:#071326;
+  color:#fff;font-size:15px;outline:none
+}
+#web3-directory-search:focus{border-color:#39dcff}
+#web3-directory-count{color:#bdc9d8;font-size:13px;margin:10px 0 0}
+#web3-directory-more{
+  display:block;margin:25px auto 10px;padding:12px 24px;
+  border:1px solid #39dcff;border-radius:9px;
+  background:#102b46;color:#39dcff;font-weight:bold;
+  font-size:14px;cursor:pointer
+}
+#web3-directory-more:hover{background:#17466a}
+#web3-directory-empty{
+  display:none;padding:20px;text-align:center;
+  color:#bdc9d8;background:#10243b;border-radius:10px
+}
+@media(max-width:600px){
+  .web3-directory-tools{padding:15px}
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -273,6 +306,15 @@ Advertise With Us
 <section class="wrap" id="explore">
 <h2 class="section-title">Jelajahi Dunia Digital</h2>
 <p>Kenali berbagai bagian ekosistem Web3.</p>
+
+<div class="web3-directory-tools">
+  <label for="web3-directory-search">Cari materi Web3</label>
+  <input id="web3-directory-search" type="search"
+    placeholder="Contoh: blockchain, wallet, DeFi, security..."
+    autocomplete="off">
+  <p id="web3-directory-count" aria-live="polite"></p>
+</div>
+
 
 
 <div class="grid">
@@ -1498,6 +1540,67 @@ Advertise With Us
         .catch(function(error){ console.error("PWA service worker:", error); });
     });
   }
+})();
+</script>
+
+
+<script id="web3-directory-script">
+(function(){
+  const grid = document.querySelector('#explore .grid');
+  const search = document.getElementById('web3-directory-search');
+  const count = document.getElementById('web3-directory-count');
+  if(!grid || !search || !count) return;
+
+  const cards = Array.from(grid.children).filter(
+    item => item.classList.contains('card')
+  );
+  const pageSize = 12;
+  let visibleLimit = pageSize;
+  let filtered = cards;
+
+  const more = document.createElement('button');
+  more.id = 'web3-directory-more';
+  more.type = 'button';
+  more.textContent = 'Muat Artikel Lainnya';
+  grid.insertAdjacentElement('afterend', more);
+
+  const empty = document.createElement('p');
+  empty.id = 'web3-directory-empty';
+  empty.textContent = 'Artikel tidak ditemukan. Coba kata kunci lain.';
+  more.insertAdjacentElement('afterend', empty);
+
+  function render(){
+    const query = search.value.trim().toLocaleLowerCase('id');
+    filtered = cards.filter(card =>
+      card.textContent.toLocaleLowerCase('id').includes(query)
+    );
+
+    cards.forEach(card => card.hidden = true);
+
+    filtered.forEach((card,index) => {
+      card.hidden = index >= visibleLimit;
+    });
+
+    const shown = Math.min(visibleLimit, filtered.length);
+    count.textContent = 'Menampilkan ' + shown + ' dari ' +
+      filtered.length + ' artikel' +
+      (query ? ' untuk "' + search.value.trim() + '"' : '');
+
+    more.hidden = shown >= filtered.length;
+    empty.style.display = filtered.length ? 'none' : 'block';
+  }
+
+  search.addEventListener('input', function(){
+    visibleLimit = pageSize;
+    render();
+  });
+
+  more.addEventListener('click', function(){
+    visibleLimit += pageSize;
+    render();
+  });
+
+  render();
 })();
 </script>
 
