@@ -209,6 +209,13 @@ footer strong{color:#39dcff}
 <link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/">
 <link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/">
+
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/web3-vision-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 <body>
 <header>
@@ -1435,5 +1442,64 @@ Advertise With Us
 </style>
 
 <div id="web3-language-switcher" aria-label="Language selector"><span class="current" aria-current="page">ID</span><span>|</span><a href="en/index.html">EN</a></div>
+
+<style id="web3-pwa-install-style">
+#web3-pwa-install{position:fixed;left:14px;bottom:18px;z-index:99998;border:1px solid #39dcff;border-radius:30px;padding:11px 16px;background:#091a30;color:#39dcff;font:700 13px Arial,sans-serif;box-shadow:0 4px 18px #0008;cursor:pointer}
+#web3-pwa-install:active{transform:scale(.97)}
+@media(max-width:420px){#web3-pwa-install{left:9px;bottom:12px;padding:10px 12px;font-size:12px}}
+</style>
+<button id="web3-pwa-install" type="button">＋ Pasang WEB3 VISION</button>
+<script>
+(function(){
+  const button = document.getElementById("web3-pwa-install");
+  if (!button) return;
+
+  const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (standalone) {
+    button.remove();
+    return;
+  }
+
+  let installPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", function(event){
+    event.preventDefault();
+    installPrompt = event;
+    button.textContent = "＋ Pasang WEB3 VISION";
+  });
+
+  window.addEventListener("appinstalled", function(){
+    button.remove();
+    installPrompt = null;
+  });
+
+  button.addEventListener("click", async function(){
+    if (installPrompt) {
+      installPrompt.prompt();
+      const result = await installPrompt.userChoice;
+      installPrompt = null;
+      if (result && result.outcome === "accepted") button.remove();
+      return;
+    }
+
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIOS) {
+      alert('Untuk memasang WEB3 VISION: tekan tombol Share di Safari, lalu pilih "Add to Home Screen".');
+    } else {
+      alert('Buka menu browser Chrome (⋮), lalu pilih "Install app" atau "Tambahkan ke layar utama".');
+    }
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("/service-worker.js")
+        .catch(function(error){ console.error("PWA service worker:", error); });
+    });
+  }
+})();
+</script>
+
 </body>
 </html>

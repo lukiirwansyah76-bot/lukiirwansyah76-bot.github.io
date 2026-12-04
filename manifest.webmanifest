@@ -1,0 +1,49 @@
+{
+  "id": "/",
+  "name": "WEB3 VISION",
+  "short_name": "WEB3 VISION",
+  "description": "Belajar Web3, blockchain, crypto, dan teknologi digital bersama WEB3 VISION.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#071326",
+  "theme_color": "#071326",
+  "categories": ["education", "news", "technology"],
+  "icons": [
+    {
+      "src": "/assets/web3-vision-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "WEB3 Academy",
+      "short_name": "Academy",
+      "url": "/academy.html",
+      "icons": [
+        {
+          "src": "/assets/web3-vision-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Video Center",
+      "short_name": "Video",
+      "url": "/video-center.html",
+      "icons": [
+        {
+          "src": "/assets/web3-vision-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
