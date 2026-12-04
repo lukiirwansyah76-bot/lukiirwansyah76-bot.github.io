@@ -192,6 +192,25 @@ footer strong{color:#39dcff}
   .hero{padding:65px 10px}
 
  }
+
+/* WEB3 VISION category filters */
+#web3-directory-category-filter{
+  display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;
+}
+#web3-directory-category-filter button{
+  border:1px solid #28759a;border-radius:22px;
+  padding:9px 14px;background:#071326;color:#cbd8e8;
+  font-size:13px;font-weight:600;cursor:pointer;
+}
+#web3-directory-category-filter button:hover,
+#web3-directory-category-filter button[aria-pressed="true"]{
+  background:#39dcff;color:#071326;border-color:#39dcff;
+}
+@media(max-width:600px){
+  #web3-directory-category-filter{gap:7px}
+  #web3-directory-category-filter button{padding:8px 11px;font-size:12px}
+}
+
 </style>
 
 <!-- WEB3 VISION Structured Data -->
@@ -313,6 +332,17 @@ Advertise With Us
     placeholder="Contoh: blockchain, wallet, DeFi, security..."
     autocomplete="off">
   <p id="web3-directory-count" aria-live="polite"></p>
+</div>
+<div id="web3-directory-category-filter" aria-label="Filter kategori artikel">
+  <button type="button" data-category="all" aria-pressed="true">Semua</button>
+  <button type="button" data-category="blockchain" aria-pressed="false">Blockchain</button>
+  <button type="button" data-category="crypto" aria-pressed="false">Crypto</button>
+  <button type="button" data-category="defi" aria-pressed="false">DeFi</button>
+  <button type="button" data-category="wallet" aria-pressed="false">Wallet</button>
+  <button type="button" data-category="nft" aria-pressed="false">NFT</button>
+  <button type="button" data-category="security" aria-pressed="false">Security</button>
+  <button type="button" data-category="airdrop" aria-pressed="false">Airdrop</button>
+  <button type="button" data-category="web3" aria-pressed="false">Web3</button>
 </div>
 
 
@@ -1544,18 +1574,21 @@ Advertise With Us
 </script>
 
 
+
 <script id="web3-directory-script">
 (function(){
   const grid = document.querySelector('#explore .grid');
   const search = document.getElementById('web3-directory-search');
   const count = document.getElementById('web3-directory-count');
-  if(!grid || !search || !count) return;
+  const filter = document.getElementById('web3-directory-category-filter');
+  if(!grid || !search || !count || !filter) return;
 
   const cards = Array.from(grid.children).filter(
     item => item.classList.contains('card')
   );
   const pageSize = 12;
   let visibleLimit = pageSize;
+  let activeCategory = 'all';
   let filtered = cards;
 
   const more = document.createElement('button');
@@ -1566,7 +1599,7 @@ Advertise With Us
 
   const empty = document.createElement('p');
   empty.id = 'web3-directory-empty';
-  empty.textContent = 'Artikel tidak ditemukan. Coba kata kunci lain.';
+  empty.textContent = 'Artikel tidak ditemukan. Coba kata kunci atau kategori lain.';
   more.insertAdjacentElement('afterend', empty);
 
   function normalize(value){
@@ -1575,6 +1608,29 @@ Advertise With Us
       .replace(/\s+/g,' ').trim();
   }
 
+  function getCategory(card){
+    const link = card.querySelector('a[href]');
+    const href = (link ? link.getAttribute('href') : '').toLowerCase();
+    const slug = href.split('/').pop().replace(/\.html?$/, '');
+
+    if(/airdrop/.test(slug)) return 'airdrop';
+    if(/defi/.test(slug)) return 'defi';
+    if(/\bnft\b|nft/.test(slug)) return 'nft';
+    if(/wallet/.test(slug)) {
+      if(/wallet-aman|crypto-wallet-security/.test(slug)) return 'security';
+      return 'wallet';
+    }
+    if(/security|public-key-vs-private-key|7-risiko/.test(slug)) return 'security';
+    if(/crypto|cryptocurrency|gas-fee|tokenomics|proof-of-work|mev|rwa/.test(slug)) return 'crypto';
+    if(/blockchain|smart-contract|cross-chain|oracle|zero-knowledge|decentralized-storage|account-abstraction/.test(slug)) return 'blockchain';
+
+    return 'web3';
+  }
+
+  cards.forEach(card => {
+    card.dataset.web3Category = getCategory(card);
+  });
+
   function render(){
     const rawQuery = search.value.trim();
     const query = normalize(rawQuery);
@@ -1582,6 +1638,9 @@ Advertise With Us
     const descriptionMatches = [];
 
     cards.forEach(card => {
+      if(activeCategory !== 'all' &&
+         card.dataset.web3Category !== activeCategory) return;
+
       const title = normalize(card.querySelector('h3,h2')?.textContent);
       const description = normalize(card.querySelector('p')?.textContent);
 
@@ -1593,20 +1652,42 @@ Advertise With Us
     });
 
     filtered = titleMatches.concat(descriptionMatches);
-    cards.forEach(card => card.hidden = true);
 
+    cards.forEach(card => card.hidden = true);
     filtered.forEach((card,index) => {
       card.hidden = index >= visibleLimit;
     });
 
     const shown = Math.min(visibleLimit, filtered.length);
+    const categoryButton = filter.querySelector(
+      '[data-category="' + activeCategory + '"]'
+    );
+    const categoryName = categoryButton ? categoryButton.textContent : 'Semua';
+
     count.textContent = 'Menampilkan ' + shown + ' dari ' +
-      filtered.length + ' artikel' +
-      (rawQuery ? ' untuk "' + rawQuery + '" (judul diprioritaskan)' : '');
+      filtered.length + ' artikel — Kategori: ' + categoryName +
+      (rawQuery ? ' — Pencarian: "' + rawQuery + '"' : '');
 
     more.hidden = shown >= filtered.length;
     empty.style.display = filtered.length ? 'none' : 'block';
   }
+
+  filter.querySelectorAll('button[data-category]').forEach(button => {
+    button.addEventListener('click', function(){
+      activeCategory = button.dataset.category;
+      visibleLimit = pageSize;
+
+      filter.querySelectorAll('button[data-category]').forEach(item => {
+        item.setAttribute(
+          'aria-pressed',
+          String(item === button)
+        );
+      });
+
+      render();
+    });
+  });
+
   search.addEventListener('input', function(){
     visibleLimit = pageSize;
     render();
@@ -1620,6 +1701,7 @@ Advertise With Us
   render();
 })();
 </script>
+
 
 </body>
 </html>
