@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<title>WEB3 Learning Quiz | WEB3 VISION</title>
+<meta name="description" content="Uji pemahaman Web3 melalui 22 materi, latihan soal, dan ujian akhir di WEB3 VISION Academy.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/learning-quiz.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-FCG528L8HQ');
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071326;color:#f4f8ff;font:16px Arial;line-height:1.6}
+header,footer{background:#091a30;padding:16px 4%;border-bottom:1px solid #205477}
+nav{max-width:1000px;margin:auto;display:flex;gap:16px;flex-wrap:wrap}
+nav strong{margin-right:auto}
+a{color:#39dcff;text-decoration:none}
+main{width:92%;max-width:900px;margin:25px auto 50px}
+.hero,.panel,.topic{background:#0c1e34;border:1px solid #205477;border-radius:14px;padding:20px;margin-bottom:18px}
+.hero{text-align:center;background:radial-gradient(ellipse at top,#153b60,#071326 75%)}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.2}
+h2{color:#39dcff}
+.muted{color:#bdc9d8}
+button{background:#123653;color:#39dcff;border:1px solid #39dcff;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4}
+.primary{background:#39dcff;color:#071326}
+.topic{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.topic small{color:#bdc9d8}
+#quiz{display:none}
+.option{display:block;width:100%;text-align:left;margin:10px 0;background:#10243b;color:#f4f8ff;border:1px solid #31516c}
+.option.selected{border:2px solid #39dcff;background:#153b60}
+.option:disabled{opacity:1}
+.feedback{padding:13px;border-radius:9px;margin:12px 0;background:#10243b}
+.good{border-left:4px solid #39dcff}
+.bad{border-left:4px solid #e9a15b}
+.progress{height:12px;background:#172b40;border-radius:9px;overflow:hidden}
+.progress span{display:block;height:100%;background:#39dcff;width:0}
+footer{text-align:center;color:#9aacc0}
+@media(max-width:600px){main{width:94%}.hero,.panel,.topic{padding:15px}}
+</style>
+</head>
+<body>
+<header><nav>
+<strong>◈ WEB3 VISION</strong>
+<a href="index.html">Beranda</a>
+<a href="academy.html">Academy</a>
+<a href="learning-path.html">Learning Path</a>
+<a href="certificate-verify.html">Sertifikat</a>
+</nav></header>
+<main>
+<section class="hero">
+<p style="color:#39dcff;letter-spacing:2px">LEARN • PRACTICE • MASTER</p>
+<h1>WEB3 Learning Quiz</h1>
+<p class="muted">Uji pemahamanmu dari fondasi Web3 hingga infrastruktur dan teknologi builder.</p>
+<p id="overall">0 dari 22 materi lulus</p>
+<div class="progress"><span id="overallbar"></span></div>
+</section>
+<section class="panel" id="home">
+<h2>Petunjuk Belajar</h2>
+<ul>
+<li>Setiap materi memiliki 3 pertanyaan.</li>
+<li>Minimal 2 jawaban benar untuk lulus satu materi.</li>
+<li>Ujian akhir terbuka setelah seluruh 22 materi lulus.</li>
+<li>Ujian akhir berisi 10 pertanyaan acak. Nilai lulus minimal 8/10.</li>
+</ul>
+<p class="muted">Hasil latihan tersimpan di browser perangkat ini. Hasil kuis bukan sertifikat resmi.</p>
+<div id="topics"></div>
+<button class="primary" id="finalBtn" disabled onclick="startFinal()">Ujian Akhir (Terkunci)</button>
+</section>
+<section class="panel" id="quiz">
+<p class="muted" id="quizLabel"></p>
+<div class="progress"><span id="quizbar"></span></div>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button id="next" class="primary" disabled onclick="nextQuestion()">Periksa Jawaban</button>
+</section>
+<section class="panel" id="result" style="display:none">
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+<button onclick="showHome()">Kembali ke daftar materi</button>
+</section>
+</main>
+<footer>© 2026 WEB3 VISION. Explore Web3. Learn Blockchain. Discover Opportunities.</footer>
+<script>
+const topics = [
+["Apa Itu Web3?",[
+["Apa gagasan utama Web3?","Internet dengan kepemilikan dan partisipasi pengguna lebih besar",["Internet yang hanya dapat dibuka pemerintah","Internet tanpa jaringan komputer","Internet yang hanya berisi video"]],
+["Apa peran blockchain dalam banyak aplikasi Web3?","Menyediakan catatan transaksi terdistribusi",["Menggantikan semua perangkat keras","Menghapus kebutuhan keamanan","Menjadi mesin pencari gambar"]],
+["Apa yang membedakan konsep Web3 dari layanan web terpusat?","Kontrol dan kepemilikan dapat didistribusikan",["Semua data wajib disimpan satu perusahaan","Pengguna tidak dapat berinteraksi","Tidak membutuhkan internet"]]
+]],
+["Crypto & Blockchain",[
+["Apa itu blockchain?","Buku besar digital terdistribusi yang tersusun dalam blok",["Sistem operasi ponsel","Aplikasi pengolah foto","Jaringan televisi"]],
+["Apa fungsi cryptocurrency pada suatu jaringan?","Dapat digunakan sebagai aset atau alat transaksi sesuai desain jaringan",["Selalu menjadi saham perusahaan","Selalu menjamin keuntungan","Menggantikan kata sandi"]],
+["Mengapa transaksi blockchain dapat diverifikasi?","Karena data transaksi dan aturan validasinya dapat diperiksa jaringan",["Karena semua transaksi dirahasiakan dari jaringan","Karena satu pengguna mengatur semua catatan","Karena tidak ada aturan validasi"]]
+]],
+["Cryptocurrency vs Blockchain",[
+["Blockchain paling tepat dijelaskan sebagai...","Teknologi buku besar terdistribusi",["Nama lain untuk semua cryptocurrency","Aplikasi dompet tertentu","Jenis kartu pembayaran"]],
+["Cryptocurrency paling tepat dijelaskan sebagai...","Aset digital yang menggunakan kriptografi dan jaringan terkait",["Perangkat keras untuk menambang","Nama lain untuk internet","Sistem operasi blockchain"]],
+["Apakah setiap blockchain harus memiliki cryptocurrency publik yang diperdagangkan?","Tidak, desain jaringan dan asetnya dapat berbeda",["Ya, semuanya wajib diperdagangkan","Ya, semuanya harus bernilai sama","Tidak, karena blockchain tidak dapat menyimpan data"]]
+]],
+["Wallet Crypto",[
+["Apa fungsi utama wallet crypto?","Mengelola kunci untuk mengakses dan menandatangani transaksi aset",["Menyimpan koin fisik","Menjamin harga aset naik","Menghapus biaya jaringan"]],
+["Apa yang biasanya digunakan untuk memulihkan wallet?","Seed phrase atau mekanisme pemulihan yang didukung",["Nama jaringan saja","Alamat situs bursa","Nomor blok terbaru"]],
+["Apa tindakan aman saat menerima permintaan seed phrase?","Jangan pernah membagikannya kepada siapa pun",["Kirim kepada admin melalui chat","Masukkan ke formulir hadiah","Unggah ke media sosial"]]
+]],
+["Public Key vs Private Key",[
+["Apa fungsi public key?","Dapat digunakan sebagai dasar alamat atau verifikasi tanda tangan",["Membuka akses rahasia tanpa izin","Menggantikan seed phrase","Menyimpan kata sandi situs"]],
+["Apa fungsi private key?","Memberi kendali untuk menandatangani transaksi atau pesan",["Menjadi alamat publik untuk menerima aset","Menampilkan harga token","Memvalidasi identitas email"]],
+["Mana yang harus dirahasiakan?","Private key",["Public key","Nama blockchain","Nomor blok publik"]]
+]],
+["Crypto Wallet Security",[
+["Apa praktik terbaik menjaga seed phrase?","Simpan secara offline di tempat aman",["Kirim ke grup komunitas","Simpan di komentar publik","Bagikan kepada calon pembeli"]],
+["Apa ciri umum phishing?","Situs atau pesan palsu yang mencoba mencuri informasi rahasia",["Pembaruan resmi yang diverifikasi","Dokumentasi protokol terbuka","Transaksi yang sudah dikonfirmasi"]],
+["Apa yang sebaiknya dilakukan sebelum menandatangani transaksi?","Periksa situs, izin, alamat, dan detail transaksi",["Setujui semua permintaan tanpa membaca","Bagikan private key","Nonaktifkan semua perlindungan"]]
+]],
+["Smart Contract",[
+["Apa itu smart contract?","Program yang menjalankan aturan pada blockchain",["Kontrak kertas yang selalu dicetak","Dompet perangkat keras","Mesin pencari blockchain"]],
+["Apa yang memicu fungsi smart contract?","Transaksi atau pemanggilan sesuai aturan kontrak",["Perubahan cuaca","Pesan SMS biasa tanpa interaksi jaringan","Restart ponsel pengguna"]],
+["Mengapa audit smart contract penting?","Membantu menemukan kerentanan dan kesalahan logika",["Menjamin harga token naik","Menghapus semua biaya transaksi","Membuat kontrak tidak perlu diuji"]]
+]],
+["DeFi untuk Pemula",[
+["Apa arti DeFi?","Layanan keuangan yang menggunakan sistem terdesentralisasi",["Sistem pengiriman makanan","Penyimpanan foto pribadi","Perangkat jaringan seluler"]],
+["Apa fungsi liquidity pool?","Menyediakan kumpulan aset untuk mendukung aktivitas pasar atau protokol",["Menyimpan seed phrase pengguna","Menghapus risiko pasar","Mengganti seluruh validator"]],
+["Salah satu risiko DeFi adalah...","Kerentanan smart contract dan risiko pasar",["Tidak ada kemungkinan kerugian","Semua transaksi dapat dibatalkan","Harga aset selalu stabil"]]
+]],
+["NFT untuk Pemula",[
+["Apa karakteristik umum NFT?","Token yang merepresentasikan item atau hak digital tertentu secara unik",["Token yang selalu dapat dipertukarkan satu banding satu","Kata sandi jaringan","Jenis perangkat keras"]],
+["Apa yang dapat direpresentasikan NFT?","Karya digital, tiket, koleksi, atau aset lain",["Hanya mata uang fiat","Hanya perangkat komputer","Hanya alamat IP"]],
+["Apakah kepemilikan NFT otomatis menjamin hak cipta karya?","Tidak, hak yang diperoleh bergantung pada ketentuan terkait",["Ya, selalu seluruh hak cipta","Ya, semua hak komersial otomatis","Tidak, NFT tidak dapat merepresentasikan apa pun"]]
+]],
+["DAO untuk Pemula",[
+["Apa itu DAO?","Organisasi yang menggunakan aturan dan tata kelola berbasis teknologi terdesentralisasi",["Perusahaan yang selalu dimiliki satu orang","Aplikasi pengolah kata","Jaringan penyimpanan foto"]],
+["Bagaimana anggota DAO dapat berpartisipasi?","Melalui mekanisme proposal dan voting sesuai aturan",["Dengan mengubah blockchain sesuka hati","Dengan membagikan private key","Dengan menghapus catatan jaringan"]],
+["Apa yang perlu diperhatikan pada tata kelola DAO?","Distribusi kekuasaan, partisipasi, dan keamanan keputusan",["Hanya warna logo","Jumlah gambar profil saja","Kecepatan mengetik anggota"]]
+]],
+["Layer 2 Blockchain",[
+["Apa tujuan utama solusi Layer 2?","Meningkatkan kapasitas atau efisiensi transaksi dengan memanfaatkan Layer 1",["Menghapus semua blockchain","Menggantikan internet","Menyimpan seed phrase"]],
+["Apa itu rollup?","Teknik menggabungkan transaksi untuk diproses dengan dukungan keamanan Layer 1",["Jenis dompet kertas","Aplikasi desain logo","Metode membuat NFT tanpa jaringan"]],
+["Mengapa biaya Layer 2 bisa lebih rendah?","Karena pemrosesan transaksi dilakukan lebih efisien di luar Layer 1 utama",["Karena transaksi tidak pernah diverifikasi","Karena aset tidak memiliki nilai","Karena tidak memakai kriptografi"]]
+]],
+["Tokenomics",[
+["Apa yang dipelajari dalam tokenomics?","Desain ekonomi token, distribusi, utilitas, dan pasokan",["Desain antarmuka situs","Pengaturan kamera","Sistem operasi ponsel"]],
+["Apa arti token supply?","Jumlah token yang tersedia atau ditentukan oleh aturan tertentu",["Jumlah pengguna internet","Jumlah server perusahaan","Jumlah alamat email"]],
+["Mengapa vesting digunakan?","Mengatur pelepasan token secara bertahap sesuai jadwal",["Menghapus seluruh token","Menjamin keuntungan investor","Membuat transaksi anonim"]]
+]],
+["Network Architecture",[
+["Apa itu node dalam jaringan blockchain?","Komputer atau perangkat lunak yang berpartisipasi dalam jaringan",["Nama lain untuk token","Jenis kontrak kertas","Aplikasi desain"]],
+["Apa fungsi peer-to-peer networking?","Memungkinkan node berkomunikasi langsung dalam jaringan",["Mengharuskan satu server pusat untuk semua komunikasi","Menghapus validasi transaksi","Mengganti private key"]],
+["Apa manfaat jaringan terdistribusi?","Mengurangi ketergantungan pada satu titik pusat",["Menjamin tidak ada gangguan","Menghapus kebutuhan keamanan","Menjadikan semua node identik secara fisik"]]
+]],
+["Consensus Mechanism",[
+["Apa tujuan mekanisme konsensus?","Membantu node menyepakati keadaan atau urutan transaksi jaringan",["Mengatur desain halaman web","Menyimpan foto pengguna","Menentukan harga pasar secara pasti"]],
+["Apa yang digunakan Proof of Work untuk mengamankan konsensus?","Kompetisi komputasi melalui pekerjaan kriptografis",["Pemungutan suara melalui email","Penyimpanan kata sandi","Pengiriman file gambar"]],
+["Apa yang umumnya menjadi dasar Proof of Stake?","Validator mengunci atau mempertaruhkan aset sesuai aturan protokol",["Semua pengguna wajib menambang dengan GPU","Satu perusahaan menyimpan semua data","Tidak ada validator"]]
+]],
+["Blockchain Scalability",[
+["Apa arti scalability?","Kemampuan sistem menangani peningkatan beban atau jumlah transaksi",["Kemampuan mengganti logo","Kemampuan menyembunyikan alamat","Kemampuan menghapus biaya listrik"]],
+["Apa itu throughput?","Jumlah transaksi atau pekerjaan yang diproses dalam periode tertentu",["Waktu pembuatan akun","Ukuran layar perangkat","Jumlah kata dalam blok"]],
+["Apa dampak kemacetan jaringan?","Transaksi dapat melambat atau biaya meningkat",["Semua transaksi menjadi gratis","Keamanan selalu meningkat otomatis","Blockchain berhenti membutuhkan node"]]
+]],
+["Interoperability",[
+["Apa arti interoperabilitas blockchain?","Kemampuan sistem berbeda untuk berkomunikasi atau bertukar data/aset",["Kemampuan satu token berubah menjadi semua token","Kemampuan menghapus blockchain lain","Kemampuan mengganti alamat wallet"]],
+["Apa fungsi bridge blockchain?","Memfasilitasi perpindahan aset atau pesan antarjaringan",["Membuat private key baru untuk semua pengguna","Menghapus biaya jaringan","Mengganti mekanisme konsensus"]],
+["Apa risiko penggunaan bridge?","Kerentanan kontrak, validator, atau mekanisme penghubung",["Tidak ada risiko teknis","Semua aset otomatis dijamin","Transaksi dapat selalu dibatalkan"]]
+]],
+["Network Optimization",[
+["Apa arti latency?","Waktu tunda dalam komunikasi atau pemrosesan jaringan",["Jumlah token yang dicetak","Jumlah pengguna terdaftar","Ukuran file gambar"]],
+["Apa arti bandwidth?","Kapasitas data yang dapat ditransfer dalam suatu periode",["Jumlah validator yang jujur","Harga transaksi","Jumlah smart contract"]],
+["Apa tujuan optimasi jaringan?","Meningkatkan performa, efisiensi, dan keandalan",["Menghilangkan seluruh node","Menghapus kebutuhan monitoring","Menjamin tidak ada gangguan selamanya"]]
+]],
+["Zero-Knowledge Proof",[
+["Apa gagasan utama zero-knowledge proof?","Membuktikan suatu pernyataan benar tanpa mengungkap seluruh informasi rahasia",["Menyimpan semua data secara terbuka","Menghapus kriptografi","Membagikan private key"]],
+["Apa manfaat ZK proof?","Mendukung privasi dan verifikasi yang efisien dalam sistem tertentu",["Menjamin semua transaksi gratis","Menghilangkan semua kebutuhan komputasi","Membuat blockchain tidak dapat diverifikasi"]],
+["Apakah ZK proof berarti tidak ada informasi apa pun yang dibuktikan?","Tidak, bukti tetap memverifikasi pernyataan tertentu",["Ya, tidak ada klaim yang diverifikasi","Ya, semua data dihapus","Ya, jaringan tidak perlu aturan"]]
+]],
+["DePIN",[
+["Apa kepanjangan DePIN?","Decentralized Physical Infrastructure Networks",["Digital Personal Identity Number","Distributed Private Internet Name","Decentralized Payment Integration Network"]],
+["Apa yang dikoordinasikan DePIN?","Infrastruktur fisik seperti jaringan, sensor, atau penyimpanan",["Hanya koleksi gambar digital","Hanya aplikasi pesan","Hanya dokumen teks"]],
+["Apa contoh sumber daya dalam DePIN?","Perangkat jaringan atau kapasitas penyimpanan yang disediakan peserta",["Seed phrase pengguna","Kata sandi email","Logo perusahaan"]]
+]],
+["Real World Assets",[
+["Apa arti tokenisasi RWA?","Representasi aset dunia nyata dalam bentuk token digital",["Mengubah semua aset menjadi uang tunai","Menghapus dokumen kepemilikan","Membuat aset tanpa dasar hukum"]],
+["Apa contoh aset yang dapat ditokenisasi?","Obligasi, properti, atau komoditas sesuai struktur hukumnya",["Hanya kata sandi","Hanya alamat IP","Hanya file sementara"]],
+["Apa hal penting dalam RWA?","Kepastian hak, kustodian, kepatuhan, dan hubungan token dengan aset",["Jumlah emoji dalam token","Warna blockchain","Nama akun media sosial"]]
+]],
+["Web3 Identity",[
+["Apa tujuan identitas terdesentralisasi?","Memberi pengguna kendali lebih besar atas identitas dan kredensial digital",["Membuat semua data pribadi menjadi publik","Menghapus autentikasi","Membagikan private key"]],
+["Apa itu verifiable credential?","Klaim digital yang dapat diverifikasi penerbit dan keabsahannya",["Kata sandi yang tidak dapat diubah","Token yang selalu diperdagangkan","File gambar biasa"]],
+["Apa manfaat selective disclosure?","Membagikan hanya informasi yang diperlukan",["Membuka seluruh data pribadi","Menghapus semua bukti","Membagikan seed phrase"]]
+]],
+["Decentralized Storage",[
+["Apa itu IPFS?","Sistem pengalamatan dan distribusi konten berbasis konten",["Mata uang kripto","Mekanisme konsensus","Jenis private key"]],
+["Apa peran Filecoin?","Memberi insentif ekonomi untuk penyimpanan dan pengambilan data",["Mengatur voting DAO","Membuat alamat wallet","Menentukan harga semua NFT"]],
+["Apa keunggulan penyimpanan terdistribusi?","Data dapat disimpan dan disajikan melalui banyak penyedia atau node",["Data pasti tidak pernah hilang","Tidak membutuhkan cadangan","Semua data otomatis rahasia"]]
+]]
+];
+
+const STORE='web3VisionQuizResultsV1';
+const FINAL='web3VisionFinalExamV1';
+let results=load(STORE,{});
+let finalResults=load(FINAL,null);
+let current=[],index=0,score=0,selected=-1,mode='topic',topicIndex=0,answered=false;
+
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function passed(i){return results[i]===true}
+function showHome(){
+document.getElementById('home').style.display='block';
+document.getElementById('quiz').style.display='none';
+document.getElementById('result').style.display='none';
+renderTopics();
+}
+function renderTopics(){
+let count=topics.filter((t,i)=>passed(i)).length;
+document.getElementById('overall').textContent=count+' dari 22 materi lulus';
+document.getElementById('overallbar').style.width=(count/22*100)+'%';
+document.getElementById('topics').innerHTML=topics.map((t,i)=>`
+<div class="topic">
+<div><strong>${i+1}. ${t[0]}</strong><br><small>${passed(i)?'✓ Lulus':'Belum lulus'}</small></div>
+<button onclick="startTopic(${i})">${passed(i)?'Ulangi':'Mulai Kuis'}</button>
+</div>`).join('');
+let unlocked=count===22;
+let b=document.getElementById('finalBtn');
+b.disabled=!unlocked;
+b.textContent=unlocked?'Mulai Ujian Akhir':'Ujian Akhir (Terkunci)';
+}
+function startTopic(i){
+mode='topic';topicIndex=i;current=topics[i][1];index=0;score=0;showQuiz();
+}
+function startFinal(){
+if(topics.some((t,i)=>!passed(i)))return;
+mode='final';
+let pool=topics.flatMap((t,i)=>t[1].map((q,j)=>({q,topic:t[0]})));
+pool.sort(()=>Math.random()-.5);
+current=pool.slice(0,10);
+index=0;score=0;showQuiz();
+}
+function showQuiz(){
+document.getElementById('home').style.display='none';
+document.getElementById('result').style.display='none';
+document.getElementById('quiz').style.display='block';
+renderQuestion();
+}
+function renderQuestion(){
+selected=-1;answered=false;
+let item=current[index],q=mode==='final'?item.q:item;
+document.getElementById('quizLabel').textContent=(mode==='final'?'Ujian Akhir':'Materi: '+topics[topicIndex][0])+' • Soal '+(index+1)+'/'+current.length;
+document.getElementById('quizbar').style.width=(index/current.length*100)+'%';
+document.getElementById('question').textContent=q[0];
+let opts=[{v:q[1],correct:true},...q[2].map(v=>({v,correct:false}))];
+opts.sort(()=>Math.random()-.5);
+document.getElementById('answers').innerHTML=opts.map((o,i)=>`<button class="option" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${o.v}</button>`).join('');
+document.getElementById('answers').dataset.opts=JSON.stringify(opts);
+document.getElementById('feedback').innerHTML='';
+let b=document.getElementById('next');b.disabled=true;b.textContent='Periksa Jawaban';
+}
+function choose(i){
+if(answered)return;
+selected=i;
+document.querySelectorAll('.option').forEach((b,n)=>b.classList.toggle('selected',n===i));
+document.getElementById('next').disabled=false;
+}
+function nextQuestion(){
+if(!answered){
+if(selected<0)return;
+answered=true;
+let opts=JSON.parse(document.getElementById('answers').dataset.opts);
+let correct=opts[selected].correct;
+if(correct)score++;
+document.querySelectorAll('.option').forEach((b,i)=>{
+b.disabled=true;
+if(opts[i].correct)b.classList.add('selected');
+});
+document.getElementById('feedback').innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'Jawaban benar!':'Belum tepat.'} ${correct?'Kamu memahami konsep ini.':'Pelajari kembali materi dan coba lagi.'}</div>`;
+document.getElementById('next').textContent=index===current.length-1?'Lihat Hasil':'Soal Berikutnya';
+return;
+}
+if(index<current.length-1){index++;renderQuestion();return}
+finishQuiz();
+}
+function finishQuiz(){
+document.getElementById('quiz').style.display='none';
+document.getElementById('result').style.display='block';
+let title=document.getElementById('resultTitle'),txt=document.getElementById('resultText');
+if(mode==='topic'){
+let ok=score>=2;
+results[topicIndex]=ok;save(STORE,results);
+title.textContent=ok?'Materi Lulus!':'Belum Lulus';
+txt.textContent='Nilai kamu '+score+'/3. '+(ok?'Materi berhasil diselesaikan.':'Kamu perlu mendapatkan minimal 2 jawaban benar. Silakan ulangi kuis.');
+}else{
+let ok=score>=8;
+finalResults={score,passed:ok,date:new Date().toISOString()};
+save(FINAL,finalResults);
+title.textContent=ok?'Ujian Akhir Lulus!':'Ujian Akhir Belum Lulus';
+txt.textContent='Nilai akhir '+score+'/10. '+(ok?'Selamat! Kamu telah menyelesaikan seluruh latihan dan ujian akhir.':'Batas kelulusan adalah 8/10. Pelajari kembali materi lalu coba lagi.');
+}
+}
+renderTopics();
+</script>
+</body>
+</html>
