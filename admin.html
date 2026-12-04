@@ -145,8 +145,10 @@ async function loadCampaigns() {
       <p><b>Tanggal:</b> ${safe(ad.created_at)}</p>
       ${ad.banner_url ? `<p><b>Banner:</b> ${safe(ad.banner_url)}</p>` : ""}
       ${ad.target_url ? `<p><b>Target:</b> ${safe(ad.target_url)}</p>` : ""}
-      <button class="approve" data-id="${safe(ad.id)}" data-status="approved">SETUJUI</button>
-      <button class="reject" data-id="${safe(ad.id)}" data-status="rejected">TOLAK</button>
+      ${ad.status === "pending" ? `
+        <button class="approve" data-id="${safe(ad.id)}" data-status="approved">SETUJUI</button>
+        <button class="reject" data-id="${safe(ad.id)}" data-status="rejected">TOLAK</button>
+      ` : ""}
     </div>
   `).join("");
 
@@ -158,6 +160,20 @@ async function loadCampaigns() {
 }
 
 async function updateStatus(id, newStatus) {
+  const {data: {session}} = await supabaseClient.auth.getSession();
+  if (!session) {
+    alert("Sesi login berakhir.");
+    return;
+  }
+
+  const {data: isAdmin, error: adminError} =
+    await supabaseClient.rpc("is_web3_admin");
+
+  if (adminError || isAdmin !== true) {
+    alert("Akses ditolak. Hanya admin yang dapat mengubah status.");
+    return;
+  }
+
   if (!["approved", "rejected"].includes(newStatus)) {
     alert("Status tidak valid.");
     return;
