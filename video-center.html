@@ -38,7 +38,13 @@ h3{margin:7px 0;color:white}
 .divisions{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .panel,.division{background:linear-gradient(145deg,#122b47,#0c1e34);border:1px solid var(--line);border-radius:14px;padding:21px}
 .division p{color:var(--muted);margin-bottom:0}
-.toolbar{display:grid;grid-template-columns:1fr 210px 190px;gap:10px;margin:18px 0}
+.toolbar{display:grid;grid-template-columns:1fr 170px 170px 190px;gap:10px;margin:18px 0}
+.learning-dashboard{background:linear-gradient(145deg,#122b47,#0c1e34);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.progress-track{height:10px;background:#071326;border-radius:20px;overflow:hidden;margin:12px 0}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,#168bff,var(--cyan));transition:width .3s}
+.history-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.history-list button{background:#102b46;border:1px solid #28516e;color:var(--cyan);padding:8px 11px;border-radius:8px;cursor:pointer}
+@media(max-width:700px){.toolbar{grid-template-columns:1fr}}
 input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #28516e;background:#0b1c31;color:white;font-size:14px}
 .player-shell{background:#030a12;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
 .player{aspect-ratio:16/9;width:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
@@ -117,6 +123,12 @@ footer{margin-top:35px;padding:28px 0;background:#091a30;border-top:1px solid va
 <option value="academy">WEB3 Academy</option>
 <option value="media">WEB3 Media</option>
 </select>
+<select id="levelFilter">
+<option value="all">Semua level</option>
+<option value="Beginner">Beginner</option>
+<option value="Intermediate">Intermediate</option>
+<option value="Advanced">Advanced</option>
+</select>
 <select id="categoryFilter">
 <option value="all">Semua kategori</option>
 <option>Blockchain</option>
@@ -129,6 +141,15 @@ footer{margin-top:35px;padding:28px 0;background:#091a30;border-top:1px solid va
 <option>Web3 News</option>
 <option>Tutorial</option>
 </select>
+</div>
+
+<div class="learning-dashboard">
+<h3>📚 Progres Belajar</h3>
+<strong id="progressText">0 video pernah dibuka</strong>
+<div class="progress-track"><div id="progressBar"></div></div>
+<p class="muted" id="recentText">Riwayat tontonanmu akan muncul di sini.</p>
+<strong>Riwayat terakhir</strong>
+<div class="history-list" id="historyList"></div>
 </div>
 
 <div class="player-shell">
@@ -215,9 +236,14 @@ const player=document.getElementById("videoPlayer");
 const search=document.getElementById("searchInput");
 const typeFilter=document.getElementById("typeFilter");
 const categoryFilter=document.getElementById("categoryFilter");
+const levelFilter=document.getElementById("levelFilter");
 const savedKey="web3vision_video_bookmarks_v1";
+const watchedKey="web3vision_video_history_v1";
 let bookmarks=[];
+let watched=[];
 try{bookmarks=JSON.parse(localStorage.getItem(savedKey)||"[]")}catch(e){}
+try{watched=JSON.parse(localStorage.getItem(watchedKey)||"[]")}catch(e){}
+if(!Array.isArray(watched))watched=[];
 
 function getYouTubeId(value){
  try{
@@ -233,6 +259,11 @@ function getYouTubeId(value){
 function playVideo(video){
  const id=getYouTubeId(video.url);
  if(!id)return;
+ watched=watched.filter(x=>x!==video.id);
+ watched.push(video.id);
+ watched=watched.slice(-30);
+ try{localStorage.setItem(watchedKey,JSON.stringify(watched))}catch(e){}
+ renderDashboard();
  player.innerHTML="";
  const frame=document.createElement("iframe");
  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id);
@@ -244,15 +275,44 @@ function playVideo(video){
  player.appendChild(frame);
 }
 
+function renderDashboard(){
+ const valid=VIDEO_CATALOG.filter(v=>getYouTubeId(v.url));
+ const done=valid.filter(v=>watched.includes(v.id)).length;
+ const total=valid.length;
+ document.getElementById("progressText").textContent=
+   done+" dari "+total+" video pernah dibuka";
+ document.getElementById("progressBar").style.width=
+   (total?Math.round(done/total*100):0)+"%";
+
+ const recent=watched.slice().reverse().slice(0,5)
+   .map(id=>VIDEO_CATALOG.find(v=>v.id===id)).filter(Boolean);
+ const history=document.getElementById("historyList");
+ history.innerHTML="";
+ document.getElementById("recentText").textContent=
+   recent.length?"Video terakhir yang kamu buka:":"Belum ada riwayat video.";
+
+ recent.forEach(v=>{
+   const button=document.createElement("button");
+   button.textContent="▶ "+v.title;
+   button.onclick=()=>{
+     playVideo(v);
+     player.scrollIntoView({behavior:"smooth",block:"center"});
+   };
+   history.appendChild(button);
+ });
+}
+
 function render(){
  const q=search.value.trim().toLowerCase();
  const type=typeFilter.value;
  const category=categoryFilter.value;
+ const level=levelFilter.value;
  const list=VIDEO_CATALOG.filter(v=>
   getYouTubeId(v.url) &&
   (!q||[v.title,v.description,v.category,v.level].join(" ").toLowerCase().includes(q)) &&
   (type==="all"||v.type===type) &&
-  (category==="all"||v.category===category)
+  (category==="all"||v.category===category) &&
+  (level==="all"||v.level===level)
  );
  grid.innerHTML="";
  empty.hidden=list.length>0;
@@ -297,7 +357,7 @@ function render(){
  });
 }
 
-[search,typeFilter,categoryFilter].forEach(el=>el.addEventListener("input",render));
+[search,typeFilter,categoryFilter,levelFilter].forEach(el=>el.addEventListener("input",render));
 document.getElementById("menuToggle").addEventListener("click",()=>{
  const nav=document.getElementById("mainNav");
  const open=nav.classList.toggle("open");
@@ -305,6 +365,7 @@ document.getElementById("menuToggle").addEventListener("click",()=>{
  document.getElementById("menuToggle").textContent=open?"×":"☰";
 });
 render();
+renderDashboard();
 </script>
 </body>
 </html>
