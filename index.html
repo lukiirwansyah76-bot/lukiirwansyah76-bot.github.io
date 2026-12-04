@@ -1569,12 +1569,30 @@ Advertise With Us
   empty.textContent = 'Artikel tidak ditemukan. Coba kata kunci lain.';
   more.insertAdjacentElement('afterend', empty);
 
-  function render(){
-    const query = search.value.trim().toLocaleLowerCase('id');
-    filtered = cards.filter(card =>
-      card.textContent.toLocaleLowerCase('id').includes(query)
-    );
+  function normalize(value){
+    return (value || '').toLocaleLowerCase('id')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/\s+/g,' ').trim();
+  }
 
+  function render(){
+    const rawQuery = search.value.trim();
+    const query = normalize(rawQuery);
+    const titleMatches = [];
+    const descriptionMatches = [];
+
+    cards.forEach(card => {
+      const title = normalize(card.querySelector('h3,h2')?.textContent);
+      const description = normalize(card.querySelector('p')?.textContent);
+
+      if(!query || title.includes(query)){
+        titleMatches.push(card);
+      } else if(description.includes(query)){
+        descriptionMatches.push(card);
+      }
+    });
+
+    filtered = titleMatches.concat(descriptionMatches);
     cards.forEach(card => card.hidden = true);
 
     filtered.forEach((card,index) => {
@@ -1584,12 +1602,11 @@ Advertise With Us
     const shown = Math.min(visibleLimit, filtered.length);
     count.textContent = 'Menampilkan ' + shown + ' dari ' +
       filtered.length + ' artikel' +
-      (query ? ' untuk "' + search.value.trim() + '"' : '');
+      (rawQuery ? ' untuk "' + rawQuery + '" (judul diprioritaskan)' : '');
 
     more.hidden = shown >= filtered.length;
     empty.style.display = filtered.length ? 'none' : 'block';
   }
-
   search.addEventListener('input', function(){
     visibleLimit = pageSize;
     render();
