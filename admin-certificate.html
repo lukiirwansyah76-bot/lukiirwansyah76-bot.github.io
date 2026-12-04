@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Sertifikat | WEB3 VISION</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#080d18;color:#eef6ff;font:16px Arial;line-height:1.6}
+.wrap{max-width:900px;margin:25px auto}
+.card{background:#111c2e;border:1px solid #263750;border-radius:14px;padding:20px;margin:16px 0}
+h1,h2{color:#55d6ff}
+input{width:100%;padding:12px;margin:7px 0 14px;background:#080d18;color:white;border:1px solid #40516c;border-radius:8px}
+button{padding:11px 15px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px 5px 5px 0}
+.primary{background:#16b8e8;color:#06111b}
+.danger{background:#c94343;color:white}
+.muted,.small{color:#aab8cc}
+.item{border-top:1px solid #34445d;padding:14px 0}
+#dashboard{display:none}
+#message{white-space:pre-wrap;color:#ffd166}
+a{color:#55d6ff}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>WEB3 VISION — Admin Sertifikat</h1>
+<p class="muted">Penerbitan dan pengelolaan sertifikat WEB3 Academy.</p>
+
+<section id="login" class="card">
+<h2>Login Administrator</h2>
+<input id="email" type="email" autocomplete="username" placeholder="Email administrator">
+<input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button class="primary" onclick="loginAdmin()">LOGIN</button>
+<p id="message"></p>
+</section>
+
+<section id="dashboard">
+<div class="card">
+<p>Admin terverifikasi.</p>
+<button class="primary" onclick="loadCertificates()">MUAT ULANG</button>
+<button onclick="logoutAdmin()">LOGOUT</button>
+</div>
+
+<div class="card">
+<h2>Terbitkan Sertifikat</h2>
+<p class="small">Pastikan peserta benar-benar memenuhi persyaratan kelulusan sebelum menerbitkan.</p>
+<label>Nama lengkap penerima</label>
+<input id="recipient" maxlength="120" placeholder="Nama lengkap peserta">
+<label>Nama kursus</label>
+<input id="course" maxlength="160" value="WEB3 Academy — Advanced Learning">
+<button class="primary" onclick="issueCertificate()">TERBITKAN SERTIFIKAT</button>
+<p id="issueMessage" class="muted"></p>
+</div>
+
+<div class="card">
+<h2>Daftar Sertifikat</h2>
+<div id="certificateList">Memuat data...</div>
+</div>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL="https://gtedobyfhytzjmsqmnpi.supabase.co";
+const SUPABASE_KEY="sb_publishable_6YRDYNz-_jgPrltSAJxBXQ_ue0VDoJi";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function checkAdmin(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session)return;
+
+ const {data,error}=await db.rpc("is_web3_admin");
+ if(error||data!==true){
+  await db.auth.signOut();
+  $("message").textContent="Akun ini tidak memiliki akses administrator.";
+  return;
+ }
+
+ $("login").style.display="none";
+ $("dashboard").style.display="block";
+ await loadCertificates();
+}
+
+async function loginAdmin(){
+ $("message").textContent="Memeriksa akun...";
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  $("message").textContent="Isi email dan password.";
+  return;
+ }
+
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){
+  $("message").textContent="Login gagal: "+error.message;
+  return;
+ }
+ await checkAdmin();
+}
+
+function newCertificateNo(){
+ const bytes=new Uint8Array(5);
+ crypto.getRandomValues(bytes);
+ const code=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+ return "W3V-"+new Date().getFullYear()+"-"+code;
+}
+
+async function issueCertificate(){
+ const recipient=$("recipient").value.trim();
+ const course=$("course").value.trim();
+ const output=$("issueMessage");
+
+ if(recipient.length<3||!course){
+  output.textContent="Isi nama penerima dan nama kursus dengan benar.";
+  return;
+ }
+
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){
+  output.textContent="Sesi admin berakhir. Login kembali.";
+  return;
+ }
+
+ const {data:isAdmin,error:authError}=await db.rpc("is_web3_admin");
+ if(authError||isAdmin!==true){
+  output.textContent="Akses administrator tidak valid.";
+  return;
+ }
+
+ output.textContent="Menerbitkan sertifikat...";
+ const certificate_no=newCertificateNo();
+
+ const {error}=await db.from("web3_certificates").insert({
+  certificate_no,
+  recipient_name:recipient,
+  course_name:course
+ });
+
+ if(error){
+  output.textContent="Gagal menerbitkan: "+error.message;
+  return;
+ }
+
+ const link="certificate-verify.html?no="+encodeURIComponent(certificate_no);
+ output.innerHTML="Berhasil diterbitkan: <b>"+safe(certificate_no)+
+  "</b><br><a href='"+link+"' target='_blank' rel='noopener'>BUKA VERIFIKASI SERTIFIKAT</a>"+
+  "<br><button class='primary' id='copyLink'>SALIN LINK VERIFIKASI</button>";
+
+ $("copyLink").onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(new URL(link,location.href).href);
+   output.insertAdjacentText("beforeend","\nLink berhasil disalin.");
+  }catch(e){output.insertAdjacentText("beforeend","\nSalin link dari alamat halaman verifikasi.")}
+ };
+
+ $("recipient").value="";
+ await loadCertificates();
+}
+
+async function loadCertificates(){
+ const root=$("certificateList");
+ root.textContent="Memuat data...";
+
+ const {data,error}=await db.from("web3_certificates")
+  .select("certificate_no,recipient_name,course_name,issued_at,status")
+  .order("issued_at",{ascending:false}).limit(100);
+
+ if(error){
+  root.textContent="Gagal memuat: "+error.message;
+  return;
+ }
+ if(!data.length){
+  root.textContent="Belum ada sertifikat.";
+  return;
+ }
+
+ root.innerHTML=data.map(c=>
+  '<div class="item"><b>'+safe(c.recipient_name)+'</b><br>'+
+  safe(c.course_name)+'<br><span class="small">'+
+  safe(c.certificate_no)+' · '+
+  safe(new Date(c.issued_at).toLocaleString("id-ID"))+
+  ' · '+safe(c.status)+'</span><br>'+
+  '<a href="certificate-verify.html?no='+encodeURIComponent(c.certificate_no)+
+  '" target="_blank" rel="noopener">Lihat verifikasi</a>'+
+  (c.status==="active"?
+   ' <button class="danger" data-revoke="'+safe(c.certificate_no)+'">CABUT SERTIFIKAT</button>':'')+
+  '</div>'
+ ).join("");
+
+ root.onclick=e=>{
+  const b=e.target.closest("button[data-revoke]");
+  if(b)revokeCertificate(b.dataset.revoke);
+ };
+}
+
+async function revokeCertificate(no){
+ if(!confirm("Cabut sertifikat "+no+"?"))return;
+
+ const {data:isAdmin,error:authError}=await db.rpc("is_web3_admin");
+ if(authError||isAdmin!==true){
+  alert("Akses administrator ditolak.");
+  return;
+ }
+
+ const {error}=await db.from("web3_certificates")
+  .update({status:"revoked"}).eq("certificate_no",no);
+
+ if(error){
+  alert("Gagal mencabut: "+error.message);
+  return;
+ }
+
+ alert("Sertifikat berhasil dicabut.");
+ await loadCertificates();
+}
+
+async function logoutAdmin(){
+ await db.auth.signOut();
+ $("dashboard").style.display="none";
+ $("login").style.display="block";
+ $("message").textContent="Anda telah logout.";
+}
+
+db.auth.onAuthStateChange(event=>{
+ if(event==="SIGNED_OUT"){
+  $("dashboard").style.display="none";
+  $("login").style.display="block";
+ }
+});
+
+checkAdmin();
+</script>
+</body>
+</html>
