@@ -28,14 +28,115 @@ button{padding:12px 17px;background:#16b8e8;color:#06111b;border:0;border-radius
 .ok{color:#63e6a5}.bad{color:#ff8585}
 .hidden{display:none}
 a{color:#39dcff}
-@media print{
- body{background:white;color:#111;padding:0}
- .wrap{margin:0;max-width:none}
- .card:first-child{display:none}
- .certificate{color:#111;background:white;border:3px solid #b8994e;break-inside:avoid}
- .certificate h2,.certificate .name{color:#111}
- .meta{color:#333}
- button,.no-print{display:none!important}
+@page {
+ size: A4 landscape;
+ margin: 10mm;
+}
+
+@media print {
+ html,body {
+  width:100%;
+  min-height:100%;
+  background:#fff!important;
+  color:#17283a!important;
+ }
+ body {
+  padding:0!important;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+ .wrap {
+  max-width:none;
+  margin:0;
+  padding:0;
+ }
+ .wrap>h1,
+ .wrap>p,
+ .wrap>section.card:first-of-type,
+ .no-print,
+ #web3-language-switcher {
+  display:none!important;
+ }
+ #result {
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+ }
+ .certificate {
+  width:100%;
+  min-height:180mm;
+  margin:0 auto;
+  padding:15mm 20mm 12mm;
+  border:5px double #b8994e;
+  border-radius:2mm;
+  background:#fff!important;
+  color:#17283a!important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  break-inside:avoid;
+  page-break-inside:avoid;
+ }
+ .seal {
+  color:#9b7728!important;
+  font-size:13pt;
+  letter-spacing:4px;
+  font-weight:bold;
+ }
+ .certificate h2 {
+  color:#17283a!important;
+  font-size:25pt;
+  letter-spacing:2px;
+  margin:8mm 0 3mm;
+ }
+ .certificate p {
+  margin:3mm 0;
+  color:#34465a!important;
+ }
+ .name {
+  color:#102c48!important;
+  font-size:30pt;
+  margin:4mm 0;
+  border-bottom:1px solid #c9a85b;
+  padding:0 12mm 3mm;
+ }
+ #course {
+  font-size:17pt;
+  color:#17283a!important;
+  margin:3mm 0;
+ }
+ .meta {
+  color:#43556a!important;
+  font-size:10pt;
+ }
+ .status {
+  font-size:14pt;
+  margin:4mm 0;
+ }
+ .ok {color:#087b4d!important}
+ .bad {color:#b42318!important}
+ .qr-area {
+  margin:5mm auto 0!important;
+  color:#43556a!important;
+  font-size:9pt;
+ }
+ #qrCode {
+  width:36mm!important;
+  height:36mm!important;
+  padding:2mm!important;
+  margin:2mm auto!important;
+  border:1px solid #d5dbe3!important;
+  border-radius:2mm!important;
+ }
+ #qrCode img,#qrCode canvas {
+  width:32mm!important;
+  height:32mm!important;
+  max-width:none!important;
+ }
 }
 </style>
 <link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/certificate-verify.html">
