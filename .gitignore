@@ -1,0 +1,28 @@
+# Backup
+*.backup
+*.backup-*
+backup-massal-*/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local development
+.DS_Store
+Thumbs.db
+
+# Backup tambahan
+*.bak
+*.before-*
+
+# Semua variasi file backup
+*.backup*
+*.onepage-backup
+*.premium-backup
+*.qr-backup
+*.quiz-backup
