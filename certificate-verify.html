@@ -20,6 +20,10 @@ button{padding:12px 17px;background:#16b8e8;color:#06111b;border:0;border-radius
 .seal{color:#e5c66f;font-size:14px;letter-spacing:3px}
 .name{font-size:27px;color:#fff;font-weight:bold;margin:15px 0;overflow-wrap:anywhere}
 .meta{color:#b7c9dc;font-size:14px;overflow-wrap:anywhere}
+.qr-area{margin:22px auto 0;text-align:center;color:#b7c9dc;font-size:14px}
+#qrCode{display:flex;align-items:center;justify-content:center;width:244px;height:244px;max-width:100%;margin:14px auto;background:#fff;padding:12px;border:3px solid #fff;border-radius:12px;overflow:hidden}
+#qrCode img,#qrCode canvas{display:block;width:220px!important;height:220px!important;max-width:100%;image-rendering:pixelated}
+
 .status{font-weight:bold;margin:14px 0}
 .ok{color:#63e6a5}.bad{color:#ff8585}
 .hidden{display:none}
@@ -122,8 +126,8 @@ async function verifyCertificate(){
   verifyUrl.searchParams.set("no",c.certificate_no);
   new QRCode(qrRoot,{
    text:verifyUrl.toString(),
-   width:132,
-   height:132,
+   width:220,
+   height:220,
    colorDark:"#071326",
    colorLight:"#ffffff",
    correctLevel:QRCode.CorrectLevel.M
