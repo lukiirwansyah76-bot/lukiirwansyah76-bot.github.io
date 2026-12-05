@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive WEB3 VISION smart contract practice lab.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/en/academy-lab.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/academy-lab.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/academy-lab.html">
+<link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/academy-lab.html">
+<title>WEB3 Academy V3: Interactive Smart Contract Lab | WEB3 VISION</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071326;color:#eaf5ff;font:16px Arial;line-height:1.7}
+header,main,footer{max-width:950px;margin:auto;padding:20px}a{color:#39dcff}
+.panel{background:#0d2038;border:1px solid #24415e;border-radius:14px;padding:20px;margin:18px 0}
+h1,h2,h3{color:#39dcff}button{background:#123653;color:#39dcff;border:1px solid #286080;padding:11px 15px;border-radius:9px;margin:6px 4px;cursor:pointer}
+input,select{background:#071326;color:#fff;border:1px solid #42627d;padding:10px;border-radius:8px;max-width:100%}
+label{display:block;margin:9px 0}.output{background:#06101e;border:1px solid #24415e;padding:13px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{border-left:4px solid #e5ae4b;padding:10px 14px;background:#302817;border-radius:6px}
+small{color:#a9c4d8}
+</style></head><body>
+<header><a href="academy-advanced.html">← Back to Advanced Academy</a><h1>WEB3 Academy V3: Interactive Smart Contract Lab</h1><p>An interactive lab for mappings, balances, access control, input validation, and smart contract security.</p><div class="notice">Local educational simulation only. It does not connect to a wallet, blockchain, RPC provider, or real transaction. Never enter a seed phrase or private key.</div></header>
+<main>
+<section class="panel"><h2>1. Mapping and Balance Exercise</h2><p>A mapping stores address-to-balance pairs. Try changing Alice's balance as the contract owner.</p>
+<p>Owner account: <code>0xOWNER</code></p>
+<label>New Alice balance<br><input id="newBalance" type="number" min="0" value="100"></label>
+<button id="setBalance">Set balance (onlyOwner)</button><div class="output" id="balances">Alice: 100
+Bob: 50</div></section>
+<section class="panel"><h2>2. Transfer and require Exercise</h2>
+<label>From account<br><select id="from"><option>Alice</option><option>Bob</option></select></label>
+<label>To account<br><select id="to"><option>Bob</option><option>Alice</option></select></label>
+<label>Transfer amount<br><input id="amount" type="number" min="1" value="10"></label>
+<button id="send">Simulate transfer</button></section>
+<section class="panel"><h2>3. Security: Checks-Effects-Interactions</h2><p>3. Security: Checks-Effects-InteractionsA mapping stores address-to-balance pairs. Try changing Alice's balance as the contract owner.</p>
+<button id="showCei">Show CEI sequence</button><div class="output" id="ceiOutput">1. Check conditions
+2. Update internal state
+3. Perform external interaction</div></section>
+<section class="panel"><h2>4. Knowledge Check</h2><p>Why is state updated before an external interaction in the CEI pattern?</p><label><input type="radio" name="labq" value="0"> To make the interface faster</label><label><input type="radio" name="labq" value="1"> To reduce the chance that reentrancy exploits stale state</label><label><input type="radio" name="labq" value="2"> To make transactions use no gas</label>
+<button id="check">Check answer</button><p id="quizResult" aria-live="polite"></p></section>
+<section class="panel"><h2>Simulation log</h2><div class="output" id="log">RESet balance (onlyOwner)MSG</div>
+<button id="reset">RESet balance (onlyOwner)</button></section>
+<section class="panel"><a href="academy-advanced.html">← Back to Advanced Academy2</a></section>
+</main><footer><small>© 2026 WEB3 VISION | Educational content only. Not a security audit.</small></footer>
+<script>
+(()=> {
+const initial={Alice:100,Bob:50};let balances={...initial};
+const el=id=>document.getElementById(id);
+const log=m=>el("log").textContent=m;
+const render=()=>el("balances").textContent="Alice: "+balances.Alice+"\nBob: "+balances.Bob;
+el("setBalance").onclick=()=>{
+ const n=Number(el("newBalance").value);
+ if(!Number.isFinite(n)||n<0){log("Rejected: enter a valid positive amount.");return;}
+ balances.Alice=n;render();log("Simulation successful. No blockchain transaction was sent.");
+};
+el("send").onclick=()=>{
+ const a=el("from").value,b=el("to").value,n=Number(el("amount").value);
+ if(a===b||!Number.isFinite(n)||n<=0){log("Rejected: enter a valid positive amount.");return;}
+ if(balances[a]<n){log("Rejected: insufficient balance.");return;}
+ balances[a]-=n;balances[b]+=n;render();log("Simulation successful. No blockchain transaction was sent.");
+};
+el("showCei").onclick=()=>el("ceiOutput").textContent=
+"1. Check answer — validate conditions and available balance\n"+
+"2. EFFECTS — update internal state before external calls\n"+
+"3. INTERACTION — call the external recipient after state update\n\n"+
+"This is a conceptual example, not a complete security review.";
+el("check").onclick=()=>{
+ const v=document.querySelector('input[name="labq"]:checked');
+ el("quizResult").textContent=v&&v.value==="1"?"Correct! State is updated before the external interaction.":"Not quite. CEI updates state before external interaction.";
+};
+el("reset").onclick=()=>{
+ balances={...initial};el("newBalance").value=100;el("amount").value=10;
+ render();el("quizResult").textContent="";log("RESet balance (onlyOwner)MSG");
+};
+render();
+})();
+</script>
+<div style="position:fixed;right:16px;bottom:18px;background:#071326;border:1px solid #39dcff;border-radius:24px;padding:9px 14px">
+<a href="../academy-lab.html">en</a></div>
+</body></html>
