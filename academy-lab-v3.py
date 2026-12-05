@@ -27,6 +27,8 @@ id_text = {
 "cei":"3. Keamanan: Checks-Effects-Interactions",
 "ceidesc":"Pola CEI memeriksa kondisi, memperbarui state, lalu melakukan interaksi eksternal. Ini membantu mengurangi risiko reentrancy, tetapi bukan jaminan keamanan.",
 "run":"Tampilkan urutan CEI",
+"cei_steps":"1. Periksa kondisi\n2. Perbarui state internal\n3. Lakukan interaksi eksternal",
+"cei_detail":"1. Periksa kondisi dan saldo tersedia.\\n2. Perbarui state internal sebelum pemanggilan eksternal.\\n3. Lakukan interaksi eksternal setelah state diperbarui.\\n\\nIni contoh konseptual, bukan audit keamanan lengkap.",
 "quiz":"4. Uji Pemahaman",
 "question":"Mengapa state diperbarui sebelum interaksi eksternal dalam pola CEI?",
 "options":["Agar tampilan lebih cepat","Mengurangi peluang reentrancy mengeksploitasi state lama","Agar transaksi tidak membutuhkan gas"],
@@ -59,6 +61,8 @@ en_text = {
 "cei":"3. Security: Checks-Effects-Interactions",
 "ceidesc":"The CEI pattern checks conditions, updates state, and then performs external interactions. It helps reduce reentrancy risk but is not a security guarantee.",
 "run":"Show CEI sequence",
+"cei_steps":"1. Check conditions\n2. Update internal state\n3. Perform external interaction",
+"cei_detail":"1. Check conditions and available balance.\\n2. Update internal state before external calls.\\n3. Perform the external interaction after state is updated.\\n\\nThis is a conceptual example, not a complete security review.",
 "quiz":"4. Knowledge Check",
 "question":"Why is state updated before an external interaction in the CEI pattern?",
 "options":["To make the interface faster","To reduce the chance that reentrancy exploits stale state","To make transactions use no gas"],
@@ -112,9 +116,7 @@ Bob: 50</div></section>
 <label>{{VALUE}}<br><input id="amount" type="number" min="1" value="10"></label>
 <button id="send">{{SEND}}</button></section>
 <section class="panel"><h2>{{CEI}}</h2><p>{{CEIDESC}}</p>
-<button id="showCei">{{RUN}}</button><div class="output" id="ceiOutput">1. Check conditions
-2. Update internal state
-3. Perform external interaction</div></section>
+<button id="showCei">{{RUN}}</button><div class="output" id="ceiOutput">{{CEISTEPS}}</div></section>
 <section class="panel"><h2>{{QUIZ}}</h2><p>{{QUESTION}}</p>{{OPTIONS}}
 <button id="check">{{CHECK}}</button><p id="quizResult" aria-live="polite"></p></section>
 <section class="panel"><h2>{{LOG}}</h2><div class="output" id="log">{{RESETMSG}}</div>
@@ -138,11 +140,7 @@ el("send").onclick=()=>{
  if(balances[a]<n){log("FUNDS");return;}
  balances[a]-=n;balances[b]+=n;render();log("SUCCESS");
 };
-el("showCei").onclick=()=>el("ceiOutput").textContent=
-"1. {{CHECK}} — validate conditions and available balance\\n"+
-"2. EFFECTS — update internal state before external calls\\n"+
-"3. INTERACTION — call the external recipient after state update\\n\\n"+
-"This is a conceptual example, not a complete security review.";
+el("showCei").onclick=()=>el("ceiOutput").textContent="{{CEIDETAIL}}";
 el("check").onclick=()=>{
  const v=document.querySelector('input[name="labq"]:checked');
  el("quizResult").textContent=v&&v.value==="1"?"CORRECT":"WRONG";
@@ -175,6 +173,8 @@ render();
         "TO": t["to"],
         "SEND": t["send"],
         "CEI": t["cei"],
+        "CEISTEPS": t["cei_steps"],
+        "CEIDETAIL": t["cei_detail"],
         "RUN": t["run"],
         "QUIZ": t["quiz"],
         "QUESTION": t["question"],

@@ -56,11 +56,7 @@ el("send").onclick=()=>{
  if(balances[a]<n){log("Rejected: insufficient balance.");return;}
  balances[a]-=n;balances[b]+=n;render();log("Simulation successful. No blockchain transaction was sent.");
 };
-el("showCei").onclick=()=>el("ceiOutput").textContent=
-"1. Check answer — validate conditions and available balance\n"+
-"2. EFFECTS — update internal state before external calls\n"+
-"3. INTERACTION — call the external recipient after state update\n\n"+
-"This is a conceptual example, not a complete security review.";
+el("showCei").onclick=()=>el("ceiOutput").textContent="1. Check conditions and available balance.\n2. Update internal state before external calls.\n3. Perform the external interaction after state is updated.\n\nThis is a conceptual example, not a complete security review.";
 el("check").onclick=()=>{
  const v=document.querySelector('input[name="labq"]:checked');
  el("quizResult").textContent=v&&v.value==="1"?"Correct! State is updated before the external interaction.":"Not quite. CEI updates state before external interaction.";

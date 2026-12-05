@@ -30,9 +30,9 @@ Bob: 50</div></section>
 <label>Jumlah transfer<br><input id="amount" type="number" min="1" value="10"></label>
 <button id="send">Simulasikan transfer</button></section>
 <section class="panel"><h2>3. Keamanan: Checks-Effects-Interactions</h2><p>Pola CEI memeriksa kondisi, memperbarui state, lalu melakukan interaksi eksternal. Ini membantu mengurangi risiko reentrancy, tetapi bukan jaminan keamanan.</p>
-<button id="showCei">Tampilkan urutan CEI</button><div class="output" id="ceiOutput">1. Check conditions
-2. Update internal state
-3. Perform external interaction</div></section>
+<button id="showCei">Tampilkan urutan CEI</button><div class="output" id="ceiOutput">1. Periksa kondisi
+2. Perbarui state internal
+3. Lakukan interaksi eksternal</div></section>
 <section class="panel"><h2>4. Uji Pemahaman</h2><p>Mengapa state diperbarui sebelum interaksi eksternal dalam pola CEI?</p><label><input type="radio" name="labq" value="0"> Agar tampilan lebih cepat</label><label><input type="radio" name="labq" value="1"> Mengurangi peluang reentrancy mengeksploitasi state lama</label><label><input type="radio" name="labq" value="2"> Agar transaksi tidak membutuhkan gas</label>
 <button id="check">Periksa jawaban</button><p id="quizResult" aria-live="polite"></p></section>
 <section class="panel"><h2>Log simulasi</h2><div class="output" id="log">Simulasi direset.</div>
@@ -56,11 +56,7 @@ el("send").onclick=()=>{
  if(balances[a]<n){log("Ditolak: saldo tidak mencukupi.");return;}
  balances[a]-=n;balances[b]+=n;render();log("Simulasi berhasil. Tidak ada transaksi blockchain yang dikirim.");
 };
-el("showCei").onclick=()=>el("ceiOutput").textContent=
-"1. Periksa jawaban — validate conditions and available balance\n"+
-"2. EFFECTS — update internal state before external calls\n"+
-"3. INTERACTION — call the external recipient after state update\n\n"+
-"This is a conceptual example, not a complete security review.";
+el("showCei").onclick=()=>el("ceiOutput").textContent="1. Periksa kondisi dan saldo tersedia.\n2. Perbarui state internal sebelum pemanggilan eksternal.\n3. Lakukan interaksi eksternal setelah state diperbarui.\n\nIni contoh konseptual, bukan audit keamanan lengkap.";
 el("check").onclick=()=>{
  const v=document.querySelector('input[name="labq"]:checked');
  el("quizResult").textContent=v&&v.value==="1"?"Benar! State diperbarui sebelum interaksi eksternal.":"Belum tepat. CEI memperbarui state sebelum interaksi eksternal.";
