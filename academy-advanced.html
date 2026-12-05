@@ -44,65 +44,86 @@ small{color:#a9c4d8}
 
 <section class="lesson">
 <h2>1. Solidity dan Smart Contract</h2>
-<p>Solidity adalah bahasa pemrograman yang banyak digunakan untuk menulis smart contract pada jaringan yang kompatibel dengan Ethereum Virtual Machine (EVM).</p>
+<h3>Konsep Dasar Solidity</h3>
+<p>Solidity digunakan untuk membuat smart contract pada jaringan yang kompatibel dengan EVM.</p>
+<h3>Mapping, Struct, dan Array</h3>
 <ul>
-<li><b>Contract:</b> unit program yang dideploy ke blockchain.</li>
-<li><b>State variable:</b> data yang disimpan oleh kontrak.</li>
-<li><b>Function:</b> instruksi yang dapat dipanggil sesuai aturan akses.</li>
-<li><b>Event:</b> catatan aktivitas yang dapat dibaca aplikasi eksternal.</li>
-<li><b>Modifier:</b> mekanisme untuk membatasi kondisi pemanggilan fungsi.</li>
+<li><b>Mapping:</b> menyimpan pasangan key dan value, misalnya alamat dan saldo.</li>
+<li><b>Struct:</b> mengelompokkan beberapa data dalam satu struktur.</li>
+<li><b>Array:</b> menyimpan kumpulan elemen.</li>
 </ul>
-<p>Contoh konsep sederhana:</p>
-<pre><code>pragma solidity ^0.8.20;
+<h3>Contoh Mapping</h3>
+<pre><code>mapping(address =&gt; uint256) public balances;
 
-contract Counter {
-    uint public count;
-
-    function increment() public {
-        count += 1;
-    }
+function setBalance(uint256 amount) public {
+    balances[msg.sender] = amount;
 }</code></pre>
-<p>Contoh ini hanya untuk pembelajaran. Kontrak nyata memerlukan pengujian dan pemeriksaan keamanan sebelum digunakan.</p>
+<p>Contoh ini hanya untuk pembelajaran, bukan sistem saldo token siap produksi.</p>
+<h3>Access Control</h3>
+<p>Gunakan pembatasan akses seperti pola onlyOwner untuk fungsi administratif. Hak akses harus dirancang dan diuji dengan benar.</p>
 <button onclick="done(0)">Tandai Modul 1 Selesai</button>
 </section>
 
 <section class="lesson">
 <h2>2. Ethereum Virtual Machine (EVM)</h2>
-<p>EVM adalah lingkungan eksekusi yang menjalankan bytecode smart contract pada jaringan yang kompatibel.</p>
+<h3>Mengenal EVM</h3>
+<p>Ethereum Virtual Machine adalah lingkungan yang menjalankan bytecode smart contract dan memproses transaksi berdasarkan aturan jaringan.</p>
+<h3>Storage, Memory, dan Calldata</h3>
 <ul>
-<li>Transaksi dapat memicu eksekusi kode kontrak.</li>
-<li>Gas mengukur sumber daya komputasi yang digunakan.</li>
-<li>Validator atau node memproses transaksi berdasarkan aturan konsensus jaringan.</li>
-<li>Setiap jaringan dapat memiliki biaya, parameter, dan karakteristik berbeda.</li>
+<li><b>Storage:</b> data permanen di blockchain.</li>
+<li><b>Memory:</b> data sementara selama eksekusi fungsi.</li>
+<li><b>Calldata:</b> input sementara yang bersifat read-only.</li>
 </ul>
-<p>Memahami gas dan batas komputasi membantu pengembang membuat kontrak yang lebih efisien.</p>
+<h3>Gas dan Biaya Transaksi</h3>
+<p>Gas mengukur pekerjaan komputasi EVM. Operasi penyimpanan dan komputasi membutuhkan gas. Biaya dipengaruhi penggunaan gas dan harga gas jaringan.</p>
+<h3>Perbedaan Jaringan</h3>
+<p>Setiap jaringan dapat memiliki biaya dan parameter berbeda. Periksa jaringan tujuan sebelum mengirim transaksi.</p>
 <button onclick="done(1)">Tandai Modul 2 Selesai</button>
 </section>
 
 <section class="lesson">
 <h2>3. dApp dan Integrasi Blockchain</h2>
-<p>Decentralized Application (dApp) biasanya menggabungkan antarmuka pengguna, penyedia koneksi wallet, dan smart contract.</p>
+<h3>Arsitektur dApp</h3>
+<p>dApp menghubungkan antarmuka pengguna dengan smart contract melalui wallet dan koneksi blockchain.</p>
 <ul>
-<li>Frontend menampilkan antarmuka aplikasi.</li>
-<li>Wallet membantu pengguna menyetujui koneksi dan transaksi.</li>
-<li>Provider menghubungkan aplikasi dengan jaringan blockchain.</li>
-<li>Smart contract menjalankan logika on-chain.</li>
+<li><b>Frontend:</b> tampilan dan interaksi aplikasi.</li>
+<li><b>Wallet:</b> mengelola akun dan menyetujui transaksi.</li>
+<li><b>RPC Provider:</b> menghubungkan aplikasi ke node.</li>
+<li><b>Smart Contract:</b> menjalankan logika aplikasi di blockchain.</li>
 </ul>
-<p>Jangan meminta atau menyimpan seed phrase pengguna di frontend. Tampilkan detail transaksi dan minta persetujuan secara jelas sebelum tindakan yang berdampak pada aset.</p>
+<h3>Alur Transaksi</h3>
+<ol>
+<li>Pengguna menghubungkan wallet.</li>
+<li>Aplikasi menyiapkan transaksi.</li>
+<li>Wallet menampilkan detail untuk diperiksa.</li>
+<li>Pengguna menyetujui dan transaksi dikirim.</li>
+<li>Aplikasi membaca status atau event transaksi.</li>
+</ol>
+<h3>Keamanan Wallet</h3>
+<p>Jangan pernah meminta atau menyimpan seed phrase maupun private key pengguna. Tampilkan jaringan dan detail transaksi dengan jelas.</p>
 <button onclick="done(2)">Tandai Modul 3 Selesai</button>
 </section>
 
 <section class="lesson">
 <h2>4. Testing, Debugging, dan Audit Keamanan</h2>
-<p>Pengujian harus dilakukan sebelum kontrak digunakan dengan aset bernilai.</p>
+<h3>Pengujian Smart Contract</h3>
+<p>Pengujian membantu menemukan kesalahan sebelum kontrak digunakan.</p>
 <ul>
-<li>Unit test: memeriksa fungsi secara terpisah.</li>
-<li>Integration test: memeriksa interaksi antarbagian aplikasi.</li>
-<li>Negative test: memeriksa input dan kondisi yang tidak valid.</li>
-<li>Testnet: lingkungan uji sebelum deployment ke jaringan utama.</li>
-<li>Audit: pemeriksaan kode, hak akses, dan potensi kerentanan.</li>
+<li><b>Unit test:</b> menguji fungsi satu per satu.</li>
+<li><b>Integration test:</b> menguji hubungan antar-komponen.</li>
+<li><b>Negative test:</b> menguji penolakan input tidak valid.</li>
+<li><b>Fuzz test:</b> mencoba berbagai variasi input.</li>
 </ul>
-<p>Perhatikan risiko seperti reentrancy, kesalahan kontrol akses, manipulasi harga, dan kesalahan validasi input. Audit bukan jaminan bahwa kontrak bebas risiko.</p>
+<h3>Risiko Keamanan</h3>
+<ul>
+<li><b>Reentrancy:</b> pemanggilan ulang fungsi sebelum proses selesai.</li>
+<li><b>Access control:</b> akses fungsi sensitif oleh pihak tidak berwenang.</li>
+<li><b>Oracle manipulation:</b> manipulasi data eksternal.</li>
+<li><b>Input validation:</b> pemeriksaan input yang tidak memadai.</li>
+</ul>
+<h3>Checks-Effects-Interactions</h3>
+<p>Pola CEI: periksa kondisi, perbarui state, lalu lakukan interaksi eksternal. Pola ini membantu mengurangi risiko reentrancy, tetapi tidak menggantikan pengujian dan audit.</p>
+<p>Audit membantu menemukan kelemahan, tetapi tidak menjamin kontrak bebas dari semua risiko.</p>
 <button onclick="done(3)">Tandai Modul 4 Selesai</button>
 </section>
 

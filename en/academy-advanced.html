@@ -24,34 +24,87 @@ small{color:#a9c4d8}
 <section class="hero"><h2>Learning Objectives</h2>
 <p>By completing these modules, you should understand Solidity basics, the EVM, decentralized applications, and smart contract testing and security reviews.</p>
 <div class="progress"><div id="bar"></div></div><p id="progressText">0 of 4 modules completed</p></section>
-<section class="lesson"><h2>1. Solidity and Smart Contracts</h2>
-<p>Solidity is a programming language commonly used to write smart contracts on networks compatible with the Ethereum Virtual Machine (EVM).</p>
-<ul><li><b>Contract:</b> A program unit deployed to a blockchain.</li><li><b>State variable:</b> Data stored by a contract.</li><li><b>Function:</b> An instruction that can be called according to access rules.</li><li><b>Event:</b> An activity record that external applications can read.</li><li><b>Modifier:</b> A mechanism for restricting the conditions under which a function can be called.</li></ul>
-<p>Simple concept example:</p><pre><code>pragma solidity ^0.8.20;
+<section class="lesson">
+<h2>1. Solidity and Smart Contracts</h2>
+<h3>Solidity Fundamentals</h3>
+<p>Solidity is used to build smart contracts on EVM-compatible networks.</p>
+<h3>Mappings, Structs, and Arrays</h3>
+<ul>
+<li><b>Mapping:</b> stores key-value pairs, such as addresses and balances.</li>
+<li><b>Struct:</b> groups multiple data fields into one structure.</li>
+<li><b>Array:</b> stores a collection of elements.</li>
+</ul>
+<h3>Mapping Example</h3>
+<pre><code>mapping(address =&gt; uint256) public balances;
 
-contract Counter {
-    uint public count;
-    function increment() public {
-        count += 1;
-    }
+function setBalance(uint256 amount) public {
+    balances[msg.sender] = amount;
 }</code></pre>
-<p>This example is for learning only. Real contracts require testing and security reviews before use.</p>
-<button onclick="done(0)">Mark Module 1 Complete</button></section>
-<section class="lesson"><h2>2. Ethereum Virtual Machine (EVM)</h2>
-<p>The EVM is an execution environment that runs smart contract bytecode on compatible networks.</p>
-<ul><li>Transactions can trigger contract code execution.</li><li>Gas measures the computational resources used.</li><li>Validators or nodes process transactions according to the network's consensus rules.</li><li>Each network may have different fees, parameters, and characteristics.</li></ul>
-<p>Understanding gas and computational limits helps developers build more efficient contracts.</p>
-<button onclick="done(1)">Mark Module 2 Complete</button></section>
-<section class="lesson"><h2>3. dApps and Blockchain Integration</h2>
-<p>A decentralized application (dApp) commonly combines a user interface, a wallet connection provider, and smart contracts.</p>
-<ul><li>Frontend displays the application interface.</li><li>Wallet helps users approve connections and transactions.</li><li>Provider connects the application to a blockchain network.</li><li>Smart contracts execute on-chain logic.</li></ul>
-<p>Never request or store a user's seed phrase in the frontend. Display transaction details and clearly request approval before actions that affect assets.</p>
-<button onclick="done(2)">Mark Module 3 Complete</button></section>
-<section class="lesson"><h2>4. Testing, Debugging, and Security Audits</h2>
-<p>Testing should be performed before a contract is used with valuable assets.</p>
-<ul><li>Unit test: Checks individual functions.</li><li>Integration test: Checks interactions between application components.</li><li>Negative test: Checks invalid inputs and conditions.</li><li>Testnet: A testing environment before deployment to a mainnet.</li><li>Audit: Reviews code, access permissions, and potential vulnerabilities.</li></ul>
-<p>Consider risks such as reentrancy, access-control errors, price manipulation, and input-validation errors. An audit does not guarantee that a contract is risk-free.</p>
-<button onclick="done(3)">Mark Module 4 Complete</button></section>
+<p>This is an educational example, not a production-ready token balance system.</p>
+<h3>Access Control</h3>
+<p>Use access restrictions such as an onlyOwner pattern for administrative functions. Permissions must be carefully designed and tested.</p>
+<button onclick="done(0)">Mark Module 1 Complete</button>
+</section>
+<section class="lesson">
+<h2>2. Ethereum Virtual Machine (EVM)</h2>
+<h3>Understanding the EVM</h3>
+<p>The Ethereum Virtual Machine executes smart contract bytecode and processes transactions according to network rules.</p>
+<h3>Storage, Memory, and Calldata</h3>
+<ul>
+<li><b>Storage:</b> persistent blockchain data.</li>
+<li><b>Memory:</b> temporary data during function execution.</li>
+<li><b>Calldata:</b> temporary read-only input data.</li>
+</ul>
+<h3>Gas and Transaction Costs</h3>
+<p>Gas measures computational work performed by the EVM. Storage and computation consume gas. Fees depend on gas usage and the network gas price.</p>
+<h3>Network Differences</h3>
+<p>Networks can have different fees and parameters. Verify the destination network before submitting a transaction.</p>
+<button onclick="done(1)">Mark Module 2 Complete</button>
+</section>
+<section class="lesson">
+<h2>3. dApps and Blockchain Integration</h2>
+<h3>dApp Architecture</h3>
+<p>A dApp connects its user interface to smart contracts through a wallet and blockchain connection.</p>
+<ul>
+<li><b>Frontend:</b> application interface and interactions.</li>
+<li><b>Wallet:</b> manages accounts and approves transactions.</li>
+<li><b>RPC Provider:</b> connects the application to nodes.</li>
+<li><b>Smart Contract:</b> executes application logic on-chain.</li>
+</ul>
+<h3>Transaction Flow</h3>
+<ol>
+<li>The user connects a wallet.</li>
+<li>The application prepares a transaction.</li>
+<li>The wallet displays details for review.</li>
+<li>The user approves and the transaction is submitted.</li>
+<li>The application reads the status or transaction events.</li>
+</ol>
+<h3>Wallet Security</h3>
+<p>Never request or store a user's seed phrase or private key. Clearly display the network and transaction details.</p>
+<button onclick="done(2)">Mark Module 3 Complete</button>
+</section>
+<section class="lesson">
+<h2>4. Testing, Debugging, and Security Audits</h2>
+<h3>Smart Contract Testing</h3>
+<p>Testing helps identify mistakes before a contract is used.</p>
+<ul>
+<li><b>Unit tests:</b> test individual functions.</li>
+<li><b>Integration tests:</b> test interactions between components.</li>
+<li><b>Negative tests:</b> test rejection of invalid inputs.</li>
+<li><b>Fuzz tests:</b> try many input variations.</li>
+</ul>
+<h3>Security Risks</h3>
+<ul>
+<li><b>Reentrancy:</b> a function is called again before an operation completes.</li>
+<li><b>Access control:</b> unauthorized access to sensitive functions.</li>
+<li><b>Oracle manipulation:</b> manipulation of external data.</li>
+<li><b>Input validation:</b> insufficient input checks.</li>
+</ul>
+<h3>Checks-Effects-Interactions</h3>
+<p>The CEI pattern checks conditions, updates state, and then performs external interactions. It helps reduce reentrancy risk but does not replace testing or auditing.</p>
+<p>Audits can identify weaknesses, but cannot guarantee a contract is free from every risk.</p>
+<button onclick="done(3)">Mark Module 4 Complete</button>
+</section>
 <section class="quiz"><h2>Advanced Knowledge Quiz</h2>
 <p>Answer all five questions. You need at least 4/5 to pass. Review each explanation to understand the concepts.</p>
 <form id="quiz">
