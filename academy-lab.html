@@ -29,11 +29,11 @@ Bob: 50</div></section>
 <label>Ke akun<br><select id="to"><option>Bob</option><option>Alice</option></select></label>
 <label>Jumlah transfer<br><input id="amount" type="number" min="1" value="10"></label>
 <button id="send">Simulasikan transfer</button></section>
-<section class="panel"><h2>3. Keamanan: Checks-Effects-Interactions</h2><p>Pola 3. Keamanan: Checks-Effects-Interactions memeriksa kondisi, memperbarui state, lalu melakukan interaksi eksternal. Ini membantu mengurangi risiko reentrancy, tetapi bukan jaminan keamanan.</p>
+<section class="panel"><h2>3. Keamanan: Checks-Effects-Interactions</h2><p>Pola CEI memeriksa kondisi, memperbarui state, lalu melakukan interaksi eksternal. Ini membantu mengurangi risiko reentrancy, tetapi bukan jaminan keamanan.</p>
 <button id="showCei">Tampilkan urutan CEI</button><div class="output" id="ceiOutput">1. Check conditions
 2. Update internal state
 3. Perform external interaction</div></section>
-<section class="panel"><h2>4. Uji Pemahaman</h2><p>Mengapa state diperbarui sebelum interaksi eksternal dalam pola 3. Keamanan: Checks-Effects-Interactions?</p><label><input type="radio" name="labq" value="0"> Agar tampilan lebih cepat</label><label><input type="radio" name="labq" value="1"> Mengurangi peluang reentrancy mengeksploitasi state lama</label><label><input type="radio" name="labq" value="2"> Agar transaksi tidak membutuhkan gas</label>
+<section class="panel"><h2>4. Uji Pemahaman</h2><p>Mengapa state diperbarui sebelum interaksi eksternal dalam pola CEI?</p><label><input type="radio" name="labq" value="0"> Agar tampilan lebih cepat</label><label><input type="radio" name="labq" value="1"> Mengurangi peluang reentrancy mengeksploitasi state lama</label><label><input type="radio" name="labq" value="2"> Agar transaksi tidak membutuhkan gas</label>
 <button id="check">Periksa jawaban</button><p id="quizResult" aria-live="polite"></p></section>
 <section class="panel"><h2>Log simulasi</h2><div class="output" id="log">Simulasi direset.</div>
 <button id="reset">Reset simulasi</button></section>

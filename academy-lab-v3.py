@@ -81,14 +81,14 @@ def make_page(t, lang):
     other = "en/academy-lab.html" if lang=="id" else "../academy-lab.html"
     advanced = "academy-advanced.html"
     template = '''<!DOCTYPE html>
-<html lang="LANG"><head>
+<html lang="{{LANG}}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Interactive WEB3 VISION smart contract practice lab.">
-<link rel="canonical" href="CANONICAL">
+<link rel="canonical" href="{{CANONICAL}}">
 <link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/academy-lab.html">
 <link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/academy-lab.html">
 <link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/academy-lab.html">
-<title>TITLE | WEB3 VISION</title>
+<title>{{TITLE}} | WEB3 VISION</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071326;color:#eaf5ff;font:16px Arial;line-height:1.7}
 header,main,footer{max-width:950px;margin:auto;padding:20px}a{color:#39dcff}
@@ -99,27 +99,27 @@ label{display:block;margin:9px 0}.output{background:#06101e;border:1px solid #24
 .notice{border-left:4px solid #e5ae4b;padding:10px 14px;background:#302817;border-radius:6px}
 small{color:#a9c4d8}
 </style></head><body>
-<header><a href="academy-advanced.html">BACK</a><h1>TITLE</h1><p>INTRO</p><div class="notice">NOTICE</div></header>
+<header><a href="academy-advanced.html">{{BACK}}</a><h1>{{TITLE}}</h1><p>{{INTRO}}</p><div class="notice">{{NOTICE}}</div></header>
 <main>
-<section class="panel"><h2>MAPPING</h2><p>DESC</p>
+<section class="panel"><h2>{{MAPPING}}</h2><p>{{DESC}}</p>
 <p>Owner account: <code>0xOWNER</code></p>
-<label>AMOUNT<br><input id="newBalance" type="number" min="0" value="100"></label>
-<button id="setBalance">SET</button><div class="output" id="balances">Alice: 100
+<label>{{AMOUNT}}<br><input id="newBalance" type="number" min="0" value="100"></label>
+<button id="setBalance">{{SET}}</button><div class="output" id="balances">Alice: 100
 Bob: 50</div></section>
-<section class="panel"><h2>TRANSFER</h2>
-<label>FROM<br><select id="from"><option>Alice</option><option>Bob</option></select></label>
-<label>TO<br><select id="to"><option>Bob</option><option>Alice</option></select></label>
-<label>VALUE<br><input id="amount" type="number" min="1" value="10"></label>
-<button id="send">SEND</button></section>
-<section class="panel"><h2>CEI</h2><p>CEIDESC</p>
-<button id="showCei">RUN</button><div class="output" id="ceiOutput">1. Check conditions
+<section class="panel"><h2>{{TRANSFER}}</h2>
+<label>{{FROM}}<br><select id="from"><option>Alice</option><option>Bob</option></select></label>
+<label>{{TO}}<br><select id="to"><option>Bob</option><option>Alice</option></select></label>
+<label>{{VALUE}}<br><input id="amount" type="number" min="1" value="10"></label>
+<button id="send">{{SEND}}</button></section>
+<section class="panel"><h2>{{CEI}}</h2><p>{{CEIDESC}}</p>
+<button id="showCei">{{RUN}}</button><div class="output" id="ceiOutput">1. Check conditions
 2. Update internal state
 3. Perform external interaction</div></section>
-<section class="panel"><h2>QUIZ</h2><p>QUESTION</p>OPTIONS
-<button id="check">CHECK</button><p id="quizResult" aria-live="polite"></p></section>
-<section class="panel"><h2>LOG</h2><div class="output" id="log">RESETMSG</div>
-<button id="reset">RESET</button></section>
-<section class="panel"><a href="academy-advanced.html">BACK2</a></section>
+<section class="panel"><h2>{{QUIZ}}</h2><p>{{QUESTION}}</p>{{OPTIONS}}
+<button id="check">{{CHECK}}</button><p id="quizResult" aria-live="polite"></p></section>
+<section class="panel"><h2>{{LOG}}</h2><div class="output" id="log">{{RESETMSG}}</div>
+<button id="reset">{{RESET}}</button></section>
+<section class="panel"><a href="academy-advanced.html">{{BACK2}}</a></section>
 </main><footer><small>© 2026 WEB3 VISION | Educational content only. Not a security audit.</small></footer>
 <script>
 (()=> {
@@ -139,7 +139,7 @@ el("send").onclick=()=>{
  balances[a]-=n;balances[b]+=n;render();log("SUCCESS");
 };
 el("showCei").onclick=()=>el("ceiOutput").textContent=
-"1. CHECK — validate conditions and available balance\\n"+
+"1. {{CHECK}} — validate conditions and available balance\\n"+
 "2. EFFECTS — update internal state before external calls\\n"+
 "3. INTERACTION — call the external recipient after state update\\n\\n"+
 "This is a conceptual example, not a complete security review.";
@@ -149,13 +149,13 @@ el("check").onclick=()=>{
 };
 el("reset").onclick=()=>{
  balances={...initial};el("newBalance").value=100;el("amount").value=10;
- render();el("quizResult").textContent="";log("RESETMSG");
+ render();el("quizResult").textContent="";log("{{RESETMSG}}");
 };
 render();
 })();
 </script>
 <div style="position:fixed;right:16px;bottom:18px;background:#071326;border:1px solid #39dcff;border-radius:24px;padding:9px 14px">
-<a href="OTHER">LANG</a></div>
+<a href="{{OTHER}}">{{LANG}}</a></div>
 </body></html>'''
     replacements = {
         "LANG": lang,
@@ -187,12 +187,12 @@ render();
         "OTHER": other,
     }
 
-    for key, value in sorted(
-        replacements.items(),
-        key=lambda item: len(item[0]),
-        reverse=True
-    ):
-        template = template.replace(key, value)
+    import re
+    pattern = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
+    template = pattern.sub(
+        lambda match: replacements[match.group(1)],
+        template
+    )
 
     return template
 

@@ -29,11 +29,11 @@ Bob: 50</div></section>
 <label>To account<br><select id="to"><option>Bob</option><option>Alice</option></select></label>
 <label>Transfer amount<br><input id="amount" type="number" min="1" value="10"></label>
 <button id="send">Simulate transfer</button></section>
-<section class="panel"><h2>3. Security: Checks-Effects-Interactions</h2><p>The 3. Security: Checks-Effects-Interactions pattern checks conditions, updates state, and then performs external interactions. It helps reduce reentrancy risk but is not a security guarantee.</p>
+<section class="panel"><h2>3. Security: Checks-Effects-Interactions</h2><p>The CEI pattern checks conditions, updates state, and then performs external interactions. It helps reduce reentrancy risk but is not a security guarantee.</p>
 <button id="showCei">Show CEI sequence</button><div class="output" id="ceiOutput">1. Check conditions
 2. Update internal state
 3. Perform external interaction</div></section>
-<section class="panel"><h2>4. Knowledge Check</h2><p>Why is state updated before an external interaction in the 3. Security: Checks-Effects-Interactions pattern?</p><label><input type="radio" name="labq" value="0"> To make the interface faster</label><label><input type="radio" name="labq" value="1"> To reduce the chance that reentrancy exploits stale state</label><label><input type="radio" name="labq" value="2"> To make transactions use no gas</label>
+<section class="panel"><h2>4. Knowledge Check</h2><p>Why is state updated before an external interaction in the CEI pattern?</p><label><input type="radio" name="labq" value="0"> To make the interface faster</label><label><input type="radio" name="labq" value="1"> To reduce the chance that reentrancy exploits stale state</label><label><input type="radio" name="labq" value="2"> To make transactions use no gas</label>
 <button id="check">Check answer</button><p id="quizResult" aria-live="polite"></p></section>
 <section class="panel"><h2>Simulation log</h2><div class="output" id="log">Simulation reset.</div>
 <button id="reset">Reset simulation</button></section>
