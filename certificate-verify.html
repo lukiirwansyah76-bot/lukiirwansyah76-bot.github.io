@@ -7,6 +7,7 @@
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/certificate-verify.html">
 <title>Verifikasi Sertifikat | WEB3 VISION</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:18px;background:#071326;color:#edf7ff;font:16px Arial;line-height:1.6}
@@ -62,6 +63,7 @@ a{color:#39dcff}
 <p class="meta">Tanggal Terbit: <b id="issued"></b></p>
 <p class="status" id="certStatus"></p>
 <p class="meta">Sertifikat digital yang diterbitkan oleh WEB3 VISION Academy.</p>
+<div class="qr-area"><div id="qrCode" aria-label="QR Code verifikasi sertifikat"></div><p>Pindai QR Code untuk memeriksa status sertifikat secara online.</p></div>
 </div>
 <div class="no-print"><button onclick="window.print()">CETAK / SIMPAN PDF</button></div>
 </section>
@@ -113,6 +115,23 @@ async function verifyCertificate(){
  $("certStatus").textContent=active?
   "✓ SERTIFIKAT VALID":"✕ SERTIFIKAT TELAH DICABUT";
  $("certStatus").className="status "+(active?"ok":"bad");
+ const qrRoot=$("qrCode");
+ qrRoot.innerHTML="";
+ if(window.QRCode){
+  const verifyUrl=new URL(location.pathname,location.origin);
+  verifyUrl.searchParams.set("no",c.certificate_no);
+  new QRCode(qrRoot,{
+   text:verifyUrl.toString(),
+   width:132,
+   height:132,
+   colorDark:"#071326",
+   colorLight:"#ffffff",
+   correctLevel:QRCode.CorrectLevel.M
+  });
+ }else{
+  qrRoot.textContent="QR Code tidak tersedia. Gunakan nomor sertifikat di atas.";
+ }
+
  $("message").textContent="Data sertifikat ditemukan.";
  $("result").classList.remove("hidden");
 }
