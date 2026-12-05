@@ -1,5 +1,5 @@
 /* WEB3 VISION PWA */
-const CACHE_NAME = "web3-vision-pwa-v1";
+const CACHE_NAME = "web3-vision-pwa-v2";
 const CORE_ASSETS = ["/", "/offline.html", "/assets/web3-vision-icon.svg"];
 
 self.addEventListener("install", (event) => {
