@@ -80,7 +80,7 @@ def make_page(t, lang):
     canonical = "https://lukiirwansyah76-bot.github.io/" + ("en/" if lang=="en" else "") + "academy-lab.html"
     other = "en/academy-lab.html" if lang=="id" else "../academy-lab.html"
     advanced = "academy-advanced.html"
-    return '''<!DOCTYPE html>
+    template = '''<!DOCTYPE html>
 <html lang="LANG"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Interactive WEB3 VISION smart contract practice lab.">
@@ -156,7 +156,46 @@ render();
 </script>
 <div style="position:fixed;right:16px;bottom:18px;background:#071326;border:1px solid #39dcff;border-radius:24px;padding:9px 14px">
 <a href="OTHER">LANG</a></div>
-</body></html>'''.replace("LANG",lang).replace("CANONICAL",canonical).replace("TITLE",t["title"]).replace("BACK2",t["back2"]).replace("BACK",t["back"]).replace("INTRO",t["intro"]).replace("NOTICE",t["notice"]).replace("MAPPING",t["mapping"]).replace("DESC",t["desc"]).replace("AMOUNT",t["amount"]).replace("SET",t["set"]).replace("TRANSFER",t["transfer"]).replace("FROM",t["from"]).replace("TO",t["to"]).replace("VALUE",t["value"]).replace("SEND",t["send"]).replace("CEIDESC",t["ceidesc"]).replace("CEI",t["cei"]).replace("RUN",t["run"]).replace("QUIZ",t["quiz"]).replace("QUESTION",t["question"]).replace("OPTIONS",opts).replace("CHECK",t["check"]).replace("RESETMSG",t["resetmsg"]).replace("RESET",t["reset"]).replace("LOG",t["log"]).replace("BACK2",t["back2"]).replace("OTHER",other).replace("LANG",lang)
+</body></html>'''
+    replacements = {
+        "LANG": lang,
+        "CANONICAL": canonical,
+        "TITLE": t["title"],
+        "BACK2": t["back2"],
+        "BACK": t["back"],
+        "INTRO": t["intro"],
+        "NOTICE": t["notice"],
+        "MAPPING": t["mapping"],
+        "CEIDESC": t["ceidesc"],
+        "DESC": t["desc"],
+        "AMOUNT": t["amount"],
+        "TRANSFER": t["transfer"],
+        "VALUE": t["value"],
+        "FROM": t["from"],
+        "TO": t["to"],
+        "SEND": t["send"],
+        "CEI": t["cei"],
+        "RUN": t["run"],
+        "QUIZ": t["quiz"],
+        "QUESTION": t["question"],
+        "OPTIONS": opts,
+        "CHECK": t["check"],
+        "RESETMSG": t["resetmsg"],
+        "RESET": t["reset"],
+        "SET": t["set"],
+        "LOG": t["log"],
+        "OTHER": other,
+    }
+
+    for key, value in sorted(
+        replacements.items(),
+        key=lambda item: len(item[0]),
+        reverse=True
+    ):
+        template = template.replace(key, value)
+
+    return template
+
 
 # Backup V2, then add a V3 link without touching its learning/progress scripts.
 for f in files:
