@@ -39,7 +39,7 @@ a{color:#55d6ff}
 <section id="dashboard">
 <div class="card">
 <p>Admin terverifikasi.</p>
-<button class="primary" onclick="loadCertificates()">MUAT ULANG</button>
+<button class="primary" onclick="loadCertificates();loadSubmissions()">MUAT ULANG</button>
 <button onclick="logoutAdmin()">LOGOUT</button>
 </div>
 
@@ -57,6 +57,12 @@ a{color:#55d6ff}
 <div class="card">
 <h2>Daftar Sertifikat</h2>
 <div id="certificateList">Memuat data...</div>
+</div>
+
+<div class="card">
+<h2>Pengajuan Sertifikat — Menunggu Pemeriksaan</h2>
+<p class="small">Periksa data dan bukti kelulusan peserta sebelum menyetujui pengajuan.</p>
+<div id="submissionList">Memuat pengajuan...</div>
 </div>
 </section>
 </main>
@@ -87,6 +93,7 @@ async function checkAdmin(){
  $("login").style.display="none";
  $("dashboard").style.display="block";
  await loadCertificates();
+ await loadSubmissions();
 }
 
 async function loginAdmin(){
@@ -164,6 +171,7 @@ async function issueCertificate(){
 
  $("recipient").value="";
  await loadCertificates();
+ await loadSubmissions();
 }
 
 async function loadCertificates(){
@@ -221,6 +229,70 @@ async function revokeCertificate(no){
 
  alert("Sertifikat berhasil dicabut.");
  await loadCertificates();
+ await loadSubmissions();
+}
+
+
+async function loadSubmissions(){
+ const root=$("submissionList");
+ root.textContent="Memuat pengajuan...";
+ const {data,error}=await db.from("web3_learning_submissions")
+  .select("id,recipient_name,contact_email,topics_passed,final_score,status,submitted_at")
+  .order("submitted_at",{ascending:false}).limit(100);
+ if(error){
+  root.textContent="Gagal memuat pengajuan: "+error.message;
+  return;
+ }
+ if(!data || !data.length){
+  root.textContent="Belum ada pengajuan sertifikat.";
+  return;
+ }
+ root.innerHTML=data.map(s=>
+  '<div class="item"><b>'+safe(s.recipient_name)+'</b><br>'+
+  safe(s.contact_email)+'<br>'+
+  '<span class="small">Materi lulus: '+safe(s.topics_passed)+'/22 · Nilai akhir: '+safe(s.final_score)+'/10 · Status: '+safe(s.status)+
+  '<br>Dikirim: '+safe(new Date(s.submitted_at).toLocaleString("id-ID"))+
+  '</span><br>'+
+  (s.status==="pending"?
+   '<button class="primary" data-review="approved" data-id="'+safe(s.id)+'">SETUJUI PENGAJUAN</button>'+
+   '<button class="danger" data-review="rejected" data-id="'+safe(s.id)+'">TOLAK</button>':
+   '<span class="small">Pengajuan sudah ditinjau.</span>')+
+  '</div>'
+ ).join("");
+
+ root.onclick=async e=>{
+  const b=e.target.closest("button[data-review]");
+  if(!b)return;
+  const status=b.dataset.review;
+  const id=b.dataset.id;
+  if(!confirm(status==="approved"?"Setujui pengajuan ini?":"Tolak pengajuan ini?"))return;
+  b.disabled=true;
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){
+   alert("Sesi admin berakhir. Login kembali.");
+   b.disabled=false;
+   return;
+  }
+  const {data:isAdmin,error:authError}=await db.rpc("is_web3_admin");
+  if(authError || isAdmin!==true){
+   alert("Akses administrator ditolak.");
+   b.disabled=false;
+   return;
+  }
+  const {error:updateError}=await db.from("web3_learning_submissions")
+   .update({
+    status:status,
+    reviewed_at:new Date().toISOString(),
+    reviewed_by:session.user.id
+   }).eq("id",id).eq("status","pending");
+  if(updateError){
+   alert("Gagal memperbarui: "+updateError.message);
+   b.disabled=false;
+   return;
+  }
+  alert("Status pengajuan diperbarui menjadi "+status+".");
+  await loadSubmissions();
+ };
 }
 
 async function logoutAdmin(){

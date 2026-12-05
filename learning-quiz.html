@@ -43,6 +43,7 @@ button:disabled{opacity:.4}
 footer{text-align:center;color:#9aacc0}
 @media(max-width:600px){main{width:94%}.hero,.panel,.topic{padding:15px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header><nav>
@@ -83,6 +84,18 @@ footer{text-align:center;color:#9aacc0}
 <section class="panel" id="result" style="display:none">
 <h2 id="resultTitle"></h2>
 <p id="resultText"></p>
+
+<div id="completionForm" style="display:none;margin-top:22px;padding:18px;background:#10243b;border:1px solid #39dcff;border-radius:12px">
+<h2>Ajukan Sertifikat WEB3 Academy</h2>
+<p class="muted">Selamat! Kamu telah memenuhi nilai kelulusan. Isi data berikut untuk mengajukan pemeriksaan sertifikat.</p>
+<label for="certificateName">Nama lengkap sesuai sertifikat</label>
+<input id="certificateName" maxlength="120" placeholder="Nama lengkap" style="display:block;width:100%;padding:12px;margin:8px 0 14px;border-radius:8px">
+<label for="certificateEmail">Email aktif</label>
+<input id="certificateEmail" type="email" maxlength="254" placeholder="nama@email.com" style="display:block;width:100%;padding:12px;margin:8px 0 14px;border-radius:8px">
+<button class="primary" onclick="submitCompletion()">KIRIM PENGAJUAN</button>
+<p id="submissionMessage" class="muted"></p>
+</div>
+
 <button onclick="showHome()">Kembali ke daftar materi</button>
 </section>
 </main>
@@ -299,9 +312,56 @@ finalResults={score,passed:ok,date:new Date().toISOString()};
 save(FINAL,finalResults);
 title.textContent=ok?'Ujian Akhir Lulus!':'Ujian Akhir Belum Lulus';
 txt.textContent='Nilai akhir '+score+'/10. '+(ok?'Selamat! Kamu telah menyelesaikan seluruh latihan dan ujian akhir.':'Batas kelulusan adalah 8/10. Pelajari kembali materi lalu coba lagi.');
+if(ok && topics.filter((t,i)=>passed(i)).length===22){
+ document.getElementById('completionForm').style.display='block';
+}
+
 }
 }
+
+const WEB3_SUPABASE_URL="https://gtedobyfhytzjmsqmnpi.supabase.co";
+const WEB3_SUPABASE_KEY="sb_publishable_6YRDYNz-_jgPrltSAJxBXQ_ue0VDoJi";
+const web3Db=window.supabase.createClient(WEB3_SUPABASE_URL,WEB3_SUPABASE_KEY);
+
+async function submitCompletion(){
+ const name=document.getElementById('certificateName').value.trim();
+ const email=document.getElementById('certificateEmail').value.trim();
+ const output=document.getElementById('submissionMessage');
+ const passedCount=topics.filter((t,i)=>passed(i)).length;
+
+ if(name.length<3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  output.textContent="Isi nama lengkap dan email yang valid.";
+  return;
+ }
+ if(passedCount!==22 || !finalResults || finalResults.passed!==true || finalResults.score<8){
+  output.textContent="Persyaratan kelulusan belum terpenuhi. Periksa kembali hasil belajar.";
+  return;
+ }
+
+ output.textContent="Mengirim pengajuan...";
+ const {data,error}=await web3Db.rpc("submit_web3_learning_completion",{
+  p_recipient_name:name,
+  p_contact_email:email,
+  p_topics_passed:passedCount,
+  p_final_score:finalResults.score
+ });
+
+ if(error){
+  output.textContent="Pengajuan gagal: "+error.message;
+  return;
+ }
+ output.textContent="Pengajuan berhasil dikirim. Status: MENUNGGU PEMERIKSAAN ADMIN.";
+ document.getElementById('certificateName').disabled=true;
+ document.getElementById('certificateEmail').disabled=true;
+}
+
+
 renderTopics();
+if(finalResults && finalResults.passed===true &&
+   finalResults.score>=8 &&
+   topics.filter((t,i)=>passed(i)).length===22){
+ document.getElementById('completionForm').style.display='block';
+}
 </script>
 </body>
 </html>
