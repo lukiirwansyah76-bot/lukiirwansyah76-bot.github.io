@@ -49,7 +49,17 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
   <div class="row"><span class="label">Jaringan</span><span class="value" id="network">—</span></div>
   <div class="row"><span class="label">Saldo native</span><span class="value" id="balance">—</span></div>
  </section>
- <div class="notice"><strong>Keamanan:</strong> WEB3 VISION WALLET pada tahap ini hanya membaca informasi publik melalui koneksi wallet. Kami tidak meminta atau menyimpan seed phrase, private key, password, maupun OTP. Tidak ada transaksi yang ditandatangani atau dikirim oleh halaman ini. Jangan pernah memasukkan seed phrase ke situs web.</div>
+
+<section class="panel">
+  <h2>Multi-Chain Portfolio</h2>
+  <p>Baca saldo native dari enam jaringan blockchain menggunakan alamat publik wallet yang terhubung.</p>
+  <button id="scanChainsBtn" onclick="scanMultiChain()" disabled>Periksa 6 Jaringan</button>
+  <div id="multiChainStatus" role="status">Hubungkan wallet terlebih dahulu.</div>
+  <div id="multiChainResults"></div>
+  <div class="notice">Pembacaan menggunakan RPC publik pihak ketiga. Saldo yang ditampilkan adalah saldo native, bukan nilai dalam USD. Ketersediaan RPC dapat berubah.</div>
+</section>
+
+<div class="notice"><strong>Keamanan:</strong> WEB3 VISION WALLET pada tahap ini hanya membaca informasi publik melalui koneksi wallet. Kami tidak meminta atau menyimpan seed phrase, private key, password, maupun OTP. Tidak ada transaksi yang ditandatangani atau dikirim oleh halaman ini. Jangan pernah memasukkan seed phrase ke situs web.</div>
  <div class="notice">Jika tombol koneksi tidak menemukan wallet, buka halaman ini melalui browser bawaan aplikasi wallet yang mendukung Ethereum Provider, misalnya MetaMask. Browser biasa mungkin belum menyediakan koneksi wallet.</div>
 </main>
 <footer>© 2026 WEB3 VISION · Wallet connection tahap awal</footer>
@@ -108,6 +118,7 @@ async function connectWallet(){
   if(!accounts||!accounts.length)throw new Error('Tidak ada akun yang dipilih.');
   currentAccount=accounts[0];
   await readWallet();
+    document.getElementById('scanChainsBtn').disabled=false;
   if(provider.on){
    provider.on('accountsChanged',async accounts=>{
     currentAccount=accounts&&accounts.length?accounts[0]:null;
@@ -118,6 +129,7 @@ async function connectWallet(){
      document.getElementById('network').textContent='—';
      document.getElementById('balance').textContent='—';
      document.getElementById('refreshBtn').disabled=true;
+     document.getElementById('scanChainsBtn').disabled=true;
      showStatus('Akun tidak lagi dibagikan oleh wallet.');
     }
    });
@@ -131,6 +143,86 @@ async function refreshWallet(){
  try{await readWallet();}
  catch(error){showStatus('Gagal membaca saldo: '+error.message,true);}
 }
+
+const multiChains = [
+  {name:'Ethereum', symbol:'ETH', rpc:'https://ethereum-rpc.publicnode.com'},
+  {name:'BNB Smart Chain', symbol:'BNB', rpc:'https://bsc-rpc.publicnode.com'},
+  {name:'Polygon', symbol:'POL', rpc:'https://polygon-bor-rpc.publicnode.com'},
+  {name:'Arbitrum One', symbol:'ETH', rpc:'https://arbitrum-one-rpc.publicnode.com'},
+  {name:'Optimism', symbol:'ETH', rpc:'https://optimism-rpc.publicnode.com'},
+  {name:'Base', symbol:'ETH', rpc:'https://base-rpc.publicnode.com'}
+];
+
+async function rpcBalance(chain, address) {
+  const response = await fetch(chain.rpc, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      jsonrpc:'2.0',
+      id:1,
+      method:'eth_getBalance',
+      params:[address,'latest']
+    })
+  });
+
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message || 'RPC error');
+  if (!data.result) throw new Error('Data saldo tidak tersedia');
+
+  return formatWei(data.result);
+}
+
+async function scanMultiChain() {
+  if (!currentAccount) {
+    showStatus('Hubungkan wallet terlebih dahulu.', true);
+    return;
+  }
+
+  const btn = document.getElementById('scanChainsBtn');
+  const status = document.getElementById('multiChainStatus');
+  const results = document.getElementById('multiChainResults');
+
+  btn.disabled = true;
+  status.textContent = 'Memeriksa saldo 6 jaringan...';
+  results.replaceChildren();
+
+  const rows = multiChains.map(chain => {
+    const row = document.createElement('div');
+    row.className = 'row';
+
+    const name = document.createElement('span');
+    name.className = 'label';
+    name.textContent = chain.name;
+
+    const value = document.createElement('span');
+    value.className = 'value';
+    value.textContent = 'Memuat...';
+
+    row.append(name, value);
+    results.appendChild(row);
+
+    return {chain, value};
+  });
+
+  let success = 0;
+
+  await Promise.all(rows.map(async item => {
+    try {
+      const balance = await rpcBalance(item.chain, currentAccount);
+      item.value.textContent = balance + ' ' + item.chain.symbol;
+      success++;
+    } catch (error) {
+      item.value.textContent = 'Tidak tersedia';
+      item.value.title = error.message;
+    }
+  }));
+
+  status.textContent = success + ' dari 6 jaringan berhasil diperiksa.';
+  btn.disabled = !currentAccount;
+}
+
 </script>
 </body>
 </html>
