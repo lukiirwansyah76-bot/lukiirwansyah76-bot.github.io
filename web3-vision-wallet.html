@@ -59,6 +59,16 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
   <div class="notice">Pembacaan menggunakan RPC publik pihak ketiga. Saldo yang ditampilkan adalah saldo native, bukan nilai dalam USD. Ketersediaan RPC dapat berubah.</div>
 </section>
 
+
+<section class="panel">
+  <h2>Token Portfolio</h2>
+  <p>Periksa saldo USDT, USDC, dan USDT0 pada enam jaringan yang didukung.</p>
+  <button id="scanTokensBtn" onclick="scanTokens()" disabled>Periksa Saldo Token</button>
+  <div id="tokenStatus" role="status">Hubungkan wallet terlebih dahulu.</div>
+  <div id="tokenResults"></div>
+  <div class="notice">Saldo dibaca langsung melalui kontrak token pada jaringan masing-masing. Token dengan simbol sama belum tentu memiliki penerbit atau status yang sama.</div>
+</section>
+
 <div class="notice"><strong>Keamanan:</strong> WEB3 VISION WALLET pada tahap ini hanya membaca informasi publik melalui koneksi wallet. Kami tidak meminta atau menyimpan seed phrase, private key, password, maupun OTP. Tidak ada transaksi yang ditandatangani atau dikirim oleh halaman ini. Jangan pernah memasukkan seed phrase ke situs web.</div>
  <div class="notice">Jika tombol koneksi tidak menemukan wallet, buka halaman ini melalui browser bawaan aplikasi wallet yang mendukung Ethereum Provider, misalnya MetaMask. Browser biasa mungkin belum menyediakan koneksi wallet.</div>
 </main>
@@ -119,6 +129,7 @@ async function connectWallet(){
   currentAccount=accounts[0];
   await readWallet();
     document.getElementById('scanChainsBtn').disabled=false;
+    document.getElementById('scanTokensBtn').disabled=false;
   if(provider.on){
    provider.on('accountsChanged',async accounts=>{
     currentAccount=accounts&&accounts.length?accounts[0]:null;
@@ -130,6 +141,7 @@ async function connectWallet(){
      document.getElementById('balance').textContent='—';
      document.getElementById('refreshBtn').disabled=true;
      document.getElementById('scanChainsBtn').disabled=true;
+     document.getElementById('scanTokensBtn').disabled=true;
      showStatus('Akun tidak lagi dibagikan oleh wallet.');
     }
    });
@@ -220,6 +232,115 @@ async function scanMultiChain() {
   }));
 
   status.textContent = success + ' dari 6 jaringan berhasil diperiksa.';
+  btn.disabled = !currentAccount;
+}
+
+
+const tokenContracts = [
+  {chain:'Ethereum', symbol:'USDT', decimals:6, address:'0xdAC17F958D2ee523a2206206994597C13D831ec7', rpc:'https://ethereum-rpc.publicnode.com'},
+  {chain:'Ethereum', symbol:'USDC', decimals:6, address:'0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', rpc:'https://ethereum-rpc.publicnode.com'},
+
+  {chain:'BNB Chain', symbol:'USDT (Peg)', decimals:18, address:'0x55d398326f99059fF775485246999027B3197955', rpc:'https://bsc-rpc.publicnode.com'},
+  {chain:'BNB Chain', symbol:'USDC (Peg)', decimals:18, address:'0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d', rpc:'https://bsc-rpc.publicnode.com'},
+
+  {chain:'Polygon', symbol:'USDT0', decimals:6, address:'0xc2132D05D31c914a87C6611C10748AEb04B58e8F', rpc:'https://polygon-bor-rpc.publicnode.com'},
+  {chain:'Polygon', symbol:'USDC', decimals:6, address:'0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359', rpc:'https://polygon-bor-rpc.publicnode.com'},
+
+  {chain:'Arbitrum', symbol:'USDT0', decimals:6, address:'0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9', rpc:'https://arbitrum-one-rpc.publicnode.com'},
+  {chain:'Arbitrum', symbol:'USDC', decimals:6, address:'0xaf88d065e77c8cC2239327C5EDb3A432268e5831', rpc:'https://arbitrum-one-rpc.publicnode.com'},
+
+  {chain:'Optimism', symbol:'USDT', decimals:6, address:'0x94b008aA00579c1307B0EF2c499aD98a8ce58e58', rpc:'https://optimism-rpc.publicnode.com'},
+  {chain:'Optimism', symbol:'USDC', decimals:6, address:'0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85', rpc:'https://optimism-rpc.publicnode.com'},
+
+  {chain:'Base', symbol:'USDT', decimals:6, address:'0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2', rpc:'https://base-rpc.publicnode.com'},
+  {chain:'Base', symbol:'USDC', decimals:6, address:'0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', rpc:'https://base-rpc.publicnode.com'}
+];
+
+function formatTokenAmount(hex, decimals) {
+  const amount = BigInt(hex);
+  const unit = 10n ** BigInt(decimals);
+  const whole = amount / unit;
+  const fraction = (amount % unit)
+    .toString()
+    .padStart(decimals, '0')
+    .slice(0, 6)
+    .replace(/0+$/, '');
+
+  return whole.toString() + (fraction ? '.' + fraction : '');
+}
+
+async function readTokenBalance(token, account) {
+  const paddedAddress = account.toLowerCase().replace('0x', '').padStart(64, '0');
+
+  const response = await fetch(token.rpc, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'eth_call',
+      params: [{
+        to: token.address,
+        data: '0x70a08231' + paddedAddress
+      }, 'latest']
+    })
+  });
+
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message || 'RPC error');
+  if (!data.result || data.result === '0x') throw new Error('Data token tidak tersedia');
+
+  return formatTokenAmount(data.result, token.decimals);
+}
+
+async function scanTokens() {
+  if (!currentAccount) {
+    showStatus('Hubungkan wallet terlebih dahulu.', true);
+    return;
+  }
+
+  const btn = document.getElementById('scanTokensBtn');
+  const status = document.getElementById('tokenStatus');
+  const results = document.getElementById('tokenResults');
+
+  btn.disabled = true;
+  status.textContent = 'Memeriksa 12 kontrak token...';
+  results.replaceChildren();
+
+  const rows = tokenContracts.map(token => {
+    const row = document.createElement('div');
+    row.className = 'row';
+
+    const name = document.createElement('span');
+    name.className = 'label';
+    name.textContent = token.chain + ' · ' + token.symbol;
+
+    const value = document.createElement('span');
+    value.className = 'value';
+    value.textContent = 'Memuat...';
+
+    row.append(name, value);
+    results.appendChild(row);
+
+    return {token, value};
+  });
+
+  let success = 0;
+
+  await Promise.all(rows.map(async item => {
+    try {
+      const amount = await readTokenBalance(item.token, currentAccount);
+      item.value.textContent = amount + ' ' + item.token.symbol;
+      success++;
+    } catch (error) {
+      item.value.textContent = 'Tidak tersedia';
+      item.value.title = error.message;
+    }
+  }));
+
+  status.textContent = success + ' dari 12 kontrak berhasil dibaca.';
   btn.disabled = !currentAccount;
 }
 
