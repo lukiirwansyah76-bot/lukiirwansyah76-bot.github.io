@@ -1,0 +1,136 @@
+
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WEB3 VISION WALLET - Hubungkan wallet Web3 eksternal dan lihat saldo blockchain dengan aman.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/web3-vision-wallet.html">
+<title>WEB3 VISION WALLET | Wallet Connect</title>
+<style>
+:root{--bg:#071326;--panel:#0d1d35;--line:#1b3555;--cyan:#39dcff;--text:#eaf5ff;--muted:#91a9c4;--green:#32d69a;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px max(18px,calc((100% - 900px)/2));border-bottom:1px solid var(--line);background:#091a30}
+.brand{font-size:20px;font-weight:800;letter-spacing:1px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}a{color:var(--cyan);text-decoration:none;font-size:13px}
+main{max-width:900px;margin:auto;padding:25px 16px 50px}
+.hero,.panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.hero{background:linear-gradient(130deg,#102849,#0b1930)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:29px;margin:12px 0}h2{font-size:19px;margin-top:0}
+p{color:var(--muted);line-height:1.65}
+button{background:var(--cyan);color:#061426;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.panel{margin-top:16px}.row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}.label{color:var(--muted);font-size:13px}.value{font-weight:bold;overflow-wrap:anywhere;text-align:right}
+#status{font-size:13px;margin-top:14px;color:var(--muted)}
+.notice{margin-top:16px;padding:15px;border-left:3px solid var(--cyan);background:#0c2039;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){h1{font-size:25px}.hero,.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">◈ WEB3 <span>VISION</span> WALLET</div>
+ <nav><a href="index.html">Beranda</a><a href="ecosystem.html">Ekosistem</a><a href="web3-vision-trade.html">TRADE</a><a href="security-first.html">Keamanan</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">NON-CUSTODIAL WALLET CONNECTION</div>
+  <h1>Hubungkan Wallet Web3 Kamu</h1>
+  <p>Hubungkan wallet eksternal yang sudah kamu miliki untuk membaca alamat publik, jaringan blockchain, dan saldo aset native. Persetujuan koneksi dilakukan melalui aplikasi wallet kamu.</p>
+  <div class="actions"><button id="connectBtn" onclick="connectWallet()">Hubungkan Wallet</button><button id="refreshBtn" onclick="refreshWallet()" disabled>Perbarui Saldo</button></div>
+  <div id="status" aria-live="polite">Belum ada wallet yang terhubung.</div>
+ </section>
+ <section class="panel">
+  <h2>Informasi Wallet</h2>
+  <div class="row"><span class="label">Status koneksi</span><span class="value" id="connection">Belum terhubung</span></div>
+  <div class="row"><span class="label">Alamat publik</span><span class="value" id="address">—</span></div>
+  <div class="row"><span class="label">Jaringan</span><span class="value" id="network">—</span></div>
+  <div class="row"><span class="label">Saldo native</span><span class="value" id="balance">—</span></div>
+ </section>
+ <div class="notice"><strong>Keamanan:</strong> WEB3 VISION WALLET pada tahap ini hanya membaca informasi publik melalui koneksi wallet. Kami tidak meminta atau menyimpan seed phrase, private key, password, maupun OTP. Tidak ada transaksi yang ditandatangani atau dikirim oleh halaman ini. Jangan pernah memasukkan seed phrase ke situs web.</div>
+ <div class="notice">Jika tombol koneksi tidak menemukan wallet, buka halaman ini melalui browser bawaan aplikasi wallet yang mendukung Ethereum Provider, misalnya MetaMask. Browser biasa mungkin belum menyediakan koneksi wallet.</div>
+</main>
+<footer>© 2026 WEB3 VISION · Wallet connection tahap awal</footer>
+<script>
+let provider=null;
+let currentAccount=null;
+const networks={
+ '0x1':['Ethereum Mainnet','ETH'],
+ '0x38':['BNB Smart Chain','BNB'],
+ '0x89':['Polygon','POL'],
+ '0xa4b1':['Arbitrum One','ETH'],
+ '0xa':['Optimism','ETH'],
+ '0x2105':['Base','ETH']
+};
+function showStatus(message,isError=false){
+ const el=document.getElementById('status');
+ el.textContent=message;
+ el.style.color=isError?'var(--red)':'var(--muted)';
+}
+function shortAddress(address){
+ return address ? address.slice(0,8)+'...'+address.slice(-6) : '—';
+}
+function formatWei(hex){
+ const wei=BigInt(hex);
+ const unit=10n**18n;
+ const whole=wei/unit;
+ const fraction=(wei%unit).toString().padStart(18,'0').slice(0,6).replace(/0+$/,'');
+ return whole.toString()+(fraction?'.'+fraction:'');
+}
+async function readWallet(){
+ if(!provider||!currentAccount)return;
+ const [chainId,balanceHex]=await Promise.all([
+  provider.request({method:'eth_chainId'}),
+  provider.request({method:'eth_getBalance',params:[currentAccount,'latest']})
+ ]);
+ const network=networks[chainId]||['Jaringan tidak dikenal ('+chainId+')','ETH'];
+ document.getElementById('connection').textContent='Terhubung';
+ document.getElementById('address').textContent=shortAddress(currentAccount);
+ document.getElementById('address').title=currentAccount;
+ document.getElementById('network').textContent=network[0];
+ document.getElementById('balance').textContent=formatWei(balanceHex)+' '+network[1];
+ document.getElementById('refreshBtn').disabled=false;
+ showStatus('Alamat dan saldo berhasil dibaca dari wallet.');
+}
+async function connectWallet(){
+ if(!window.ethereum){
+  showStatus('Wallet provider tidak ditemukan. Buka halaman ini dari browser aplikasi wallet yang mendukung koneksi Web3.',true);
+  return;
+ }
+ provider=window.ethereum;
+ const button=document.getElementById('connectBtn');
+ button.disabled=true;
+ showStatus('Menunggu persetujuan koneksi dari aplikasi wallet...');
+ try{
+  const accounts=await provider.request({method:'eth_requestAccounts'});
+  if(!accounts||!accounts.length)throw new Error('Tidak ada akun yang dipilih.');
+  currentAccount=accounts[0];
+  await readWallet();
+  if(provider.on){
+   provider.on('accountsChanged',async accounts=>{
+    currentAccount=accounts&&accounts.length?accounts[0]:null;
+    if(currentAccount){await readWallet().catch(e=>showStatus(e.message,true));}
+    else{
+     document.getElementById('connection').textContent='Tidak terhubung';
+     document.getElementById('address').textContent='—';
+     document.getElementById('network').textContent='—';
+     document.getElementById('balance').textContent='—';
+     document.getElementById('refreshBtn').disabled=true;
+     showStatus('Akun tidak lagi dibagikan oleh wallet.');
+    }
+   });
+   provider.on('chainChanged',()=>readWallet().catch(e=>showStatus(e.message,true)));
+  }
+ }catch(error){
+  showStatus(error.code===4001?'Koneksi ditolak oleh pengguna.':('Koneksi gagal: '+error.message),true);
+ }finally{button.disabled=false;}
+}
+async function refreshWallet(){
+ try{await readWallet();}
+ catch(error){showStatus('Gagal membaca saldo: '+error.message,true);}
+}
+</script>
+</body>
+</html>
