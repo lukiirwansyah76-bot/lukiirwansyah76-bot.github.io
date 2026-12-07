@@ -2024,7 +2024,7 @@ function renderBitcoinTrend(points){
 
 async function loadMarketIntelligence(marketData){
   if(Date.now()-extraLastLoaded<300000) return;
-  extraLastLoaded=Date.now();
+
 
   try{
     const [globalRes,chartRes]=await Promise.all([
@@ -2037,6 +2037,7 @@ async function loadMarketIntelligence(marketData){
     const chartJson=await chartRes.json();
     renderMarketStats(globalJson.data,marketData);
     renderBitcoinTrend(chartJson.prices);
+    extraLastLoaded=Date.now();
   }catch(error){
     if(stats) stats.innerHTML='<div class="market-stat"><span>Ringkasan global</span><strong>Belum tersedia</strong></div>';
     if(chart) chart.innerHTML='<div class="trend-placeholder">Grafik sementara tidak tersedia. Harga utama tetap dapat dipantau di atas.</div>';
@@ -2050,7 +2051,7 @@ let fearLastLoaded=0;
 
 async function loadFearGreed(){
   if(Date.now()-fearLastLoaded<900000) return;
-  fearLastLoaded=Date.now();
+
 
   const valueEl=document.getElementById('fear-greed-value');
   const labelEl=document.getElementById('fear-greed-label');
@@ -2069,6 +2070,7 @@ async function loadFearGreed(){
       throw Error('Data sentimen tidak valid');
     }
 
+    fearLastLoaded=Date.now();
     if(valueEl) valueEl.textContent=String(score);
     if(labelEl) labelEl.textContent=item.value_classification || 'Sentimen pasar';
     if(barEl) barEl.style.width=score+'%';
@@ -2090,7 +2092,11 @@ if(busy)return;
 busy=true;
 refresh.disabled=true;
 refresh.textContent='Memuat...';
-status.textContent='Memperbarui harga market...';
+status.textContent='Memperbarui data market...';
+
+// Fear & Greed berjalan terpisah dari CoinGecko.
+const fearTask=loadFearGreed();
+let marketLoaded=false;
 
 try{
 const ids=coins.map(c=>c[0]).join(',');
@@ -2099,20 +2105,29 @@ const response=await fetch(url,{cache:'no-store'});
 if(!response.ok)throw Error('HTTP '+response.status);
 const data=await response.json();
 if(!Array.isArray(data)||!data.length)throw Error('Data kosong');
+
 render(data);
+marketLoaded=true;
 await loadMarketIntelligence(data);
-await loadFearGreed();
-status.textContent='● Diperbarui · '+new Date().toLocaleTimeString('id-ID');
+
 }catch(error){
-status.textContent='Data belum tersedia. Periksa koneksi atau coba kembali.';
 if(grid.textContent.includes('Memuat')){
 grid.innerHTML='<div class="coin-card">Market sementara tidak dapat dimuat. Silakan refresh.</div>';
 }
-}finally{
+status.textContent='Harga utama sementara tidak tersedia. Fitur sentimen tetap berjalan.';
+}
+
+await fearTask;
+
+if(marketLoaded){
+status.textContent='● Diperbarui · '+new Date().toLocaleTimeString('id-ID');
+}else{
+status.textContent='Harga utama belum tersedia. Coba refresh kembali.';
+}
+
 busy=false;
 refresh.disabled=false;
 refresh.textContent='↻ Refresh Market';
-}
 }
 
 refresh.addEventListener('click',load);
