@@ -346,6 +346,22 @@ footer strong{color:#39dcff}
 #web3-live-market .market-stat strong{font-size:14px}
 #web3-live-market #btc-trend-chart{height:135px}
 }
+
+#web3-live-market .market-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#web3-live-market .sentiment-card,#web3-live-market .events-card{background:#10233e;border:1px solid #294563;border-radius:14px;padding:16px;min-width:0}
+#web3-live-market .extra-card-heading{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#39dcff}
+#web3-live-market .sentiment-card h3,#web3-live-market .events-card h3{font-size:15px;margin:9px 0;color:#edf7ff}
+#web3-live-market .sentiment-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+#web3-live-market #fear-greed-value{font-size:34px;line-height:1;font-weight:800;color:#edf7ff}
+#web3-live-market #fear-greed-label{font-size:13px;color:#b5c9dd}
+#web3-live-market .sentiment-track{height:9px;border-radius:20px;background:#263e59;overflow:hidden;margin:14px 0 9px}
+#web3-live-market #fear-greed-bar{height:100%;width:0;background:linear-gradient(90deg,#ff7185,#f6c85f,#35d99a);border-radius:20px;transition:width .5s}
+#web3-live-market .sentiment-card small,#web3-live-market .events-card small{display:block;color:#91abc5;font-size:10px;line-height:1.6;margin-top:9px}
+#web3-live-market .sentiment-card a,#web3-live-market .events-card a{display:inline-block;color:#39dcff;font-size:12px;font-weight:700;text-decoration:none;margin-top:10px}
+#web3-live-market .events-card p{color:#b5c9dd;font-size:12px;line-height:1.65;margin:10px 0}
+@media(max-width:700px){
+#web3-live-market .market-extra-grid{grid-template-columns:1fr}
+}
 @media(max-width:700px){#web3-live-market{padding:19px 14px;margin:25px auto}#web3-live-market .market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#web3-live-market .coin-card{padding:13px}#web3-live-market .coin-price{font-size:16px}}
 @media(max-width:350px){#web3-live-market .market-grid{grid-template-columns:1fr}}
 </style>
@@ -478,6 +494,30 @@ Advertise With Us
   <p class="market-insight" id="market-insight" aria-live="polite">
     Ringkasan pasar akan diperbarui bersama data global.
   </p>
+
+  <div class="market-extra-grid">
+    <div class="sentiment-card">
+      <div class="extra-card-heading">MARKET SENTIMENT</div>
+      <h3>Fear &amp; Greed Index</h3>
+      <div class="sentiment-score">
+        <strong id="fear-greed-value">Memuat...</strong>
+        <span id="fear-greed-label">Mengambil sentimen pasar</span>
+      </div>
+      <div class="sentiment-track"><div id="fear-greed-bar"></div></div>
+      <small id="fear-greed-date">Menunggu data terbaru...</small>
+      <a href="https://alternative.me/crypto/fear-and-greed-index/"
+         target="_blank" rel="noopener">Sumber data: Alternative.me ↗</a>
+    </div>
+    <div class="events-card">
+      <div class="extra-card-heading">WEB3 EVENTS</div>
+      <h3>Crypto Events Calendar</h3>
+      <p>Lihat jadwal listing, token unlock, upgrade jaringan, konferensi, dan kegiatan ekosistem crypto.</p>
+      <a href="https://coindar.org/en/" target="_blank" rel="noopener">
+        Jelajahi Kalender Event ↗
+      </a>
+      <small>Informasi event disediakan oleh Coindar. Periksa sumber proyek sebelum mengambil keputusan.</small>
+    </div>
+  </div>
 </div>
 <div class="market-foot">
 Data harga dan perubahan 24 jam dari CoinGecko. Data dapat terlambat atau tidak tersedia. Bukan saran investasi.
@@ -2005,6 +2045,45 @@ async function loadMarketIntelligence(marketData){
   }
 }
 
+
+let fearLastLoaded=0;
+
+async function loadFearGreed(){
+  if(Date.now()-fearLastLoaded<900000) return;
+  fearLastLoaded=Date.now();
+
+  const valueEl=document.getElementById('fear-greed-value');
+  const labelEl=document.getElementById('fear-greed-label');
+  const barEl=document.getElementById('fear-greed-bar');
+  const dateEl=document.getElementById('fear-greed-date');
+
+  try{
+    const response=await fetch('https://api.alternative.me/fng/?limit=1&format=json',{cache:'no-store'});
+    if(!response.ok) throw Error('Fear & Greed API tidak tersedia');
+
+    const json=await response.json();
+    const item=json?.data?.[0];
+    const score=Number(item?.value);
+
+    if(!item || !Number.isFinite(score) || score<0 || score>100){
+      throw Error('Data sentimen tidak valid');
+    }
+
+    if(valueEl) valueEl.textContent=String(score);
+    if(labelEl) labelEl.textContent=item.value_classification || 'Sentimen pasar';
+    if(barEl) barEl.style.width=score+'%';
+
+    if(dateEl){
+      const date=new Date(Number(item.timestamp)*1000);
+      dateEl.textContent='Data harian · '+date.toLocaleDateString('id-ID');
+    }
+  }catch(error){
+    if(valueEl) valueEl.textContent='—';
+    if(labelEl) labelEl.textContent='Data sementara tidak tersedia';
+    if(dateEl) dateEl.textContent='Silakan coba lagi nanti.';
+  }
+}
+
 let busy=false;
 async function load(){
 if(busy)return;
@@ -2022,6 +2101,7 @@ const data=await response.json();
 if(!Array.isArray(data)||!data.length)throw Error('Data kosong');
 render(data);
 await loadMarketIntelligence(data);
+await loadFearGreed();
 status.textContent='● Diperbarui · '+new Date().toLocaleTimeString('id-ID');
 }catch(error){
 status.textContent='Data belum tersedia. Periksa koneksi atau coba kembali.';
