@@ -305,6 +305,28 @@ footer strong{color:#39dcff}
 @media(max-width:480px){.hub-grid{grid-template-columns:1fr}.hub-heading{align-items:start}.hub-index{display:none}.hero{padding:65px 16px}.hero h1{letter-spacing:-1.5px}.hero-lead{font-size:15px}.hero-proof{gap:10px;flex-direction:column;margin-top:28px}.hub-card{min-height:190px}}
 </style>
 
+
+<style id="web3-live-market-style">
+#web3-live-market{margin:42px auto;padding:26px;background:linear-gradient(145deg,#0d1c35,#101f3d);border:1px solid #25466a;border-radius:20px;color:#eaf5ff}
+#web3-live-market .market-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+#web3-live-market .market-kicker{color:#39dcff;font-size:11px;letter-spacing:2px;font-weight:800}
+#web3-live-market h2{font-size:clamp(23px,4vw,32px);margin:9px 0}
+#web3-live-market .market-sub,#web3-live-market .market-status{color:#9fb4cc;font-size:13px}
+#web3-live-market .market-refresh{background:#123c56;color:#39dcff;border:1px solid #39dcff;padding:11px 17px;border-radius:9px;font-weight:700;cursor:pointer}
+#web3-live-market .market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:23px}
+#web3-live-market .coin-card{background:#132744;border:1px solid #294563;border-radius:13px;padding:17px;min-width:0}
+#web3-live-market .coin-name{font-size:14px;font-weight:800}
+#web3-live-market .coin-symbol{color:#8ea9c5;font-size:11px}
+#web3-live-market .coin-price{font-size:19px;font-weight:800;margin:15px 0 8px;overflow-wrap:anywhere}
+#web3-live-market .coin-change{font-size:12px;font-weight:700}
+#web3-live-market .positive{color:#35d99a}
+#web3-live-market .negative{color:#ff7185}
+#web3-live-market .market-foot{border-top:1px solid #294563;margin-top:20px;padding-top:15px;color:#92a9c2;font-size:11px;line-height:1.7}
+#web3-live-market .market-link{color:#39dcff}
+@media(max-width:700px){#web3-live-market{padding:19px 14px;margin:25px auto}#web3-live-market .market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#web3-live-market .coin-card{padding:13px}#web3-live-market .coin-price{font-size:16px}}
+@media(max-width:350px){#web3-live-market .market-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 <header>
@@ -395,6 +417,26 @@ Advertise With Us
 <span>CURIOUS TODAY. BUILDING TOMORROW.</span>
 <a href="advertising.html">Building a Web3 project? <b>Partner with us ↗</b></a>
 </div>
+
+<section class="wrap" id="web3-live-market">
+<div class="market-top">
+<div>
+<div class="market-kicker">WEB3 VISION / MARKET INTELLIGENCE</div>
+<h2>Crypto Live Market</h2>
+<p class="market-sub">Pantau pergerakan aset digital dalam Rupiah.</p>
+<div class="market-status" id="market-status" aria-live="polite">Menghubungkan ke data market...</div>
+</div>
+<button class="market-refresh" id="market-refresh" type="button">↻ Refresh Market</button>
+</div>
+<div class="market-grid" id="market-grid" aria-live="polite">
+<div class="coin-card">Memuat data market...</div>
+</div>
+<div class="market-foot">
+Data harga dan perubahan 24 jam dari CoinGecko. Data dapat terlambat atau tidak tersedia. Bukan saran investasi.
+<br><a class="market-link" href="https://www.coingecko.com/" target="_blank" rel="noopener">Data provider: CoinGecko</a>
+</div>
+</section>
+
 </section>
 
 <section class="wrap" id="explore">
@@ -1777,6 +1819,81 @@ Advertise With Us
 })();
 </script>
 
+
+
+<script id="web3-live-market-script">
+(function(){
+const grid=document.getElementById('market-grid');
+const status=document.getElementById('market-status');
+const refresh=document.getElementById('market-refresh');
+if(!grid||!status||!refresh)return;
+
+const coins=[
+['bitcoin','BTC','Bitcoin'],
+['ethereum','ETH','Ethereum'],
+['solana','SOL','Solana'],
+['binancecoin','BNB','BNB'],
+['ripple','XRP','XRP'],
+['dogecoin','DOGE','Dogecoin'],
+['cardano','ADA','Cardano'],
+['tether','USDT','Tether']
+];
+
+const money=new Intl.NumberFormat('id-ID',{
+style:'currency',currency:'IDR',maximumFractionDigits:0
+});
+
+function render(data){
+grid.innerHTML=coins.map(c=>{
+const item=data.find(x=>x.id===c[0]);
+if(!item)return '';
+const change=Number(item.price_change_percentage_24h);
+const valid=Number.isFinite(change);
+const up=valid&&change>=0;
+return `<article class="coin-card">
+<div class="coin-name">${c[2]}</div>
+<div class="coin-symbol">${c[1]}</div>
+<div class="coin-price">${money.format(item.current_price)}</div>
+<div class="coin-change ${up?'positive':'negative'}">
+${valid?(up?'▲ ':'▼ ')+Math.abs(change).toFixed(2)+'%':'Perubahan tidak tersedia'}
+</div></article>`;
+}).join('');
+}
+
+let busy=false;
+async function load(){
+if(busy)return;
+busy=true;
+refresh.disabled=true;
+refresh.textContent='Memuat...';
+status.textContent='Memperbarui harga market...';
+
+try{
+const ids=coins.map(c=>c[0]).join(',');
+const url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=idr&ids='+ids+'&order=market_cap_desc&per_page=8&page=1&sparkline=false&price_change_percentage=24h';
+const response=await fetch(url,{cache:'no-store'});
+if(!response.ok)throw Error('HTTP '+response.status);
+const data=await response.json();
+if(!Array.isArray(data)||!data.length)throw Error('Data kosong');
+render(data);
+status.textContent='● Diperbarui · '+new Date().toLocaleTimeString('id-ID');
+}catch(error){
+status.textContent='Data belum tersedia. Periksa koneksi atau coba kembali.';
+if(grid.textContent.includes('Memuat')){
+grid.innerHTML='<div class="coin-card">Market sementara tidak dapat dimuat. Silakan refresh.</div>';
+}
+}finally{
+busy=false;
+refresh.disabled=false;
+refresh.textContent='↻ Refresh Market';
+}
+}
+
+refresh.addEventListener('click',load);
+load();
+setInterval(load,60000);
+})();
+</script>
 
 </body>
 </html>
