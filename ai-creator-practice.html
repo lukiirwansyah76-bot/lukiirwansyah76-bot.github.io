@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<title>AI Creator Practice | LUKI DIGITAL VISION</title>
+<meta name="description" content="Latihan praktis AI untuk pemula: prompt engineering, riset ide, naskah video, workflow kreator, dan rancangan produk digital.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/ai-creator-practice.html">
+<style>
+:root{color-scheme:dark;--bg:#071326;--panel:#102944;--line:#294b68;--cyan:#39dcff;--muted:#b7c8da}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#123451,var(--bg) 58%);color:#f4f8ff;font:16px/1.7 Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+.wrap{width:min(1000px,92%);margin:auto}
+header{background:#091a30;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0}
+.brand{font-weight:bold;color:white}
+.brand span,h1 span,h2{color:var(--cyan)}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+.links a{font-size:14px;color:var(--muted)}
+.hero{padding:48px 0 30px}
+.eyebrow,.tag{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:1.5px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.15;margin:12px 0}
+.lead{max-width:780px;color:var(--muted)}
+section{margin:28px 0 40px}
+h2{font-size:25px}
+.lesson,.panel{padding:20px;margin:15px 0;background:linear-gradient(145deg,#122b47,#0c1e34);border:1px solid var(--line);border-radius:14px}
+.lesson p,.panel p{color:var(--muted)}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere;background:#061321;border:1px solid #28516e;border-radius:9px;padding:14px;color:#e8f4ff;font:13px/1.65 monospace}
+button,.btn{display:inline-block;padding:9px 13px;border-radius:8px;border:1px solid #286080;background:#102b46;color:var(--cyan);font-weight:bold;cursor:pointer}
+.btn.primary{background:var(--cyan);color:#061326}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.check{display:flex;gap:10px;margin:12px 0;color:var(--muted)}
+input{margin-top:6px;accent-color:var(--cyan)}
+.progress{height:10px;background:#061321;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:var(--cyan)}
+.note{padding:16px;background:#18283a;border-left:4px solid var(--cyan);border-radius:8px;color:var(--muted)}
+footer{padding:24px 0;margin-top:40px;border-top:1px solid var(--line);color:#9aacc0;font-size:13px}
+@media(max-width:600px){nav{flex-direction:column}.hero{padding-top:35px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="index.html">◈ LUKI <span>DIGITAL VISION</span></a>
+<div class="links">
+<a href="index.html">Beranda</a><a href="ecosystem.html">Ekosistem</a>
+<a href="ai-creator-studio.html">AI & Creator Studio</a>
+<a href="academy.html">Academy</a><a href="products.html">Produk Digital</a>
+</div>
+</nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">PRACTICE • CREATE • IMPROVE</div>
+<h1>AI Creator <span>Practice</span></h1>
+<p class="lead">Ruang latihan untuk mengubah pengetahuan AI menjadi hasil kerja: riset ide, prompt yang jelas, naskah konten, kalender publikasi, dan rancangan produk digital.</p>
+<div class="actions">
+<a class="btn primary" href="#latihan">Mulai latihan</a>
+<a class="btn" href="ai-creator-studio.html">Kembali ke Studio</a>
+</div>
+</section>
+
+<section id="latihan">
+<h2>Enam latihan inti</h2>
+<p class="lead">Ganti bagian dalam tanda kurung siku sesuai kebutuhan. Jangan masukkan password, seed phrase, data pelanggan, atau informasi pribadi sensitif.</p>
+
+<article class="lesson" id="latihan-1">
+<div class="tag">01 • IDE & RISET</div>
+<h3>Temukan ide konten yang berguna</h3>
+<p>Tentukan audiens, masalah mereka, dan manfaat konten. Gunakan AI untuk membantu menyusun pilihan, bukan mengarang fakta.</p>
+<div class="prompt" id="p1">Bertindaklah sebagai asisten riset konten. Audiens saya adalah [target audiens]. Topik utama: [topik]. Buat 10 ide konten yang menjawab masalah nyata audiens. Untuk setiap ide, berikan masalah, manfaat, format, dan fakta yang perlu saya verifikasi. Jangan mengarang data atau sumber.</div>
+<button type="button" data-copy="p1">Salin prompt</button>
+<p><strong>Tugas:</strong> Pilih satu ide dan jelaskan mengapa ide itu bermanfaat.</p>
+</article>
+
+<article class="lesson" id="latihan-2">
+<div class="tag">02 • PROMPT ENGINEERING</div>
+<h3>Menyusun instruksi AI yang terarah</h3>
+<p>Prompt yang baik menyebutkan peran, konteks, tujuan, batasan, dan format hasil.</p>
+<div class="prompt" id="p2">Peran: Kamu adalah [peran].
+Konteks: Saya membuat [proyek] untuk [audiens].
+Tujuan: Hasilkan [hasil yang diinginkan].
+Batasan: Gunakan bahasa Indonesia yang jelas, hindari klaim tanpa bukti, tandai informasi yang belum pasti, dan jangan menyalin karya orang lain.
+Format: Sajikan sebagai [daftar/tabel/naskah/langkah].
+Sebutkan informasi penting yang masih kurang sebelum menjawab.</div>
+<button type="button" data-copy="p2">Salin prompt</button>
+<p><strong>Tugas:</strong> Isi bagian dalam kurung siku dan uji prompt di alat AI pilihanmu.</p>
+</article>
+
+<article class="lesson" id="latihan-3">
+<div class="tag">03 • CREATOR WORKFLOW</div>
+<h3>Membuat naskah video pendek</h3>
+<p>Mulai dari satu pesan utama. Buat pembuka yang jujur, isi yang mudah dipahami, dan penutup yang relevan.</p>
+<div class="prompt" id="p3">Buat naskah video vertikal berdurasi [30/45/60] detik tentang [topik] untuk [audiens pemula]. Struktur: pembuka menarik tanpa clickbait, tiga poin utama, contoh sederhana, penutup dan ajakan wajar. Gunakan bahasa percakapan Indonesia. Sertakan teks layar dan ide visual setiap adegan. Jangan membuat statistik atau fakta yang tidak dapat diverifikasi.</div>
+<button type="button" data-copy="p3">Salin prompt</button>
+<p><strong>Tugas:</strong> Baca naskah, pangkas pengulangan, lalu periksa semua klaim.</p>
+</article>
+
+<article class="lesson" id="latihan-4">
+<div class="tag">04 • KALENDER KREATOR</div>
+<h3>Membangun jadwal publikasi</h3>
+<p>Buat jadwal yang realistis berdasarkan waktu dan kemampuan yang tersedia.</p>
+<div class="prompt" id="p4">Buat kalender konten 7 hari untuk [platform] dengan tema [tema]. Waktu produksi saya [waktu tersedia]. Buat tabel berisi hari, ide/judul, tujuan, format, bahan yang dibutuhkan, dan pemeriksaan sebelum publikasi. Variasikan edukasi, cerita proses, dan tanya jawab. Jadwal harus realistis untuk satu kreator.</div>
+<button type="button" data-copy="p4">Salin prompt</button>
+<p><strong>Tugas:</strong> Pilih tiga konten yang paling mungkin dibuat dan jadwalkan produksinya.</p>
+</article>
+
+<article class="lesson" id="latihan-5">
+<div class="tag">05 • DIGITAL PRODUCTS</div>
+<h3>Merancang produk digital sederhana</h3>
+<p>Mulai dari masalah yang jelas. Buat kerangka dan contoh isi sebelum mengembangkan produk lengkap.</p>
+<div class="prompt" id="p5">Bantu saya merancang produk digital tentang [topik/keahlian] untuk [audiens]. Masalah yang ingin dibantu: [masalah]. Usulkan tiga format realistis seperti checklist, template, workbook, atau ebook ringkas. Untuk pilihan terbaik, buat kerangka isi, hasil belajar realistis, bahan yang perlu saya buat sendiri, dan daftar pemeriksaan kualitas. Jangan menjanjikan pendapatan atau hasil tertentu.</div>
+<button type="button" data-copy="p5">Salin prompt</button>
+<p><strong>Tugas:</strong> Buat satu halaman contoh produk dan minta masukan sebelum mengembangkannya.</p>
+</article>
+
+<article class="lesson" id="latihan-6">
+<div class="tag">06 • RESPONSIBLE AI</div>
+<h3>Memeriksa fakta dan etika</h3>
+<p>AI dapat keliru atau menghasilkan referensi palsu. Penulis tetap bertanggung jawab atas hasil akhir.</p>
+<div class="prompt" id="p6">Tinjau draf berikut sebagai editor kritis: [tempel draf tanpa data sensitif]. Buat daftar klaim faktual yang perlu sumber, bagian ambigu, potensi bias, risiko privasi, dan saran perbaikan. Jangan menyatakan klaim benar hanya karena tertulis dalam draf. Tandai hal yang harus saya verifikasi sendiri.</div>
+<button type="button" data-copy="p6">Salin prompt</button>
+<p><strong>Tugas:</strong> Periksa minimal tiga klaim menggunakan sumber tepercaya sebelum publikasi.</p>
+</article>
+</section>
+
+<section>
+<h2>Checklist proyek pertamamu</h2>
+<p class="lead">Centang langkah yang sudah selesai. Progres disimpan di browser perangkat ini.</p>
+<div class="panel">
+<strong id="progressLabel">0 dari 6 langkah selesai</strong>
+<div class="progress"><div class="bar" id="progressBar"></div></div>
+<div id="projectChecks">
+<label class="check"><input type="checkbox" value="audience"> Menentukan audiens dan masalah.</label>
+<label class="check"><input type="checkbox" value="idea"> Memilih satu ide konten.</label>
+<label class="check"><input type="checkbox" value="prompt"> Menguji dan memperbaiki prompt.</label>
+<label class="check"><input type="checkbox" value="draft"> Membuat draf konten orisinal.</label>
+<label class="check"><input type="checkbox" value="verify"> Memeriksa fakta, hak cipta, dan privasi.</label>
+<label class="check"><input type="checkbox" value="publish"> Menyiapkan hasil akhir untuk ditinjau.</label>
+</div>
+<button type="button" id="resetProgress">Reset checklist</button>
+</div>
+</section>
+
+<section class="note"><strong>Gunakan AI secara bertanggung jawab.</strong> Jangan mengunggah informasi rahasia. Verifikasi fakta dan sumber. Hormati hak cipta. AI adalah alat bantu, bukan jaminan akurasi, pendapatan, atau keberhasilan.</section>
+<section><h2>Lanjutkan perjalananmu</h2><div class="actions">
+<a class="btn" href="ai-creator-studio.html">AI & Creator Studio</a>
+<a class="btn" href="video-center.html">Video Center</a>
+<a class="btn" href="products.html">Produk Digital</a>
+<a class="btn" href="academy.html">Digital Academy</a>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 LUKI DIGITAL VISION · AI • WEB3 • DIGITAL PRODUCTS • CREATOR</div></footer>
+
+<script>
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+ const value=document.getElementById(button.dataset.copy).innerText;
+ try{await navigator.clipboard.writeText(value);button.textContent="Tersalin ✓"}
+ catch(e){const area=document.createElement("textarea");area.value=value;document.body.appendChild(area);area.select();try{document.execCommand("copy");button.textContent="Tersalin ✓"}catch(err){button.textContent="Salin manual dari kotak"}area.remove()}
+ setTimeout(()=>button.textContent="Salin prompt",1800);
+}));
+const key="lukiDigitalVisionAiPracticeV1";
+const checks=[...document.querySelectorAll("#projectChecks input")];
+function render(){
+ const done=checks.filter(c=>c.checked).length;
+ document.getElementById("progressLabel").textContent=done+" dari "+checks.length+" langkah selesai";
+ document.getElementById("progressBar").style.width=(done/checks.length*100)+"%";
+ try{localStorage.setItem(key,JSON.stringify(checks.filter(c=>c.checked).map(c=>c.value)))}catch(e){}
+}
+function load(){
+ let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ checks.forEach(c=>c.checked=saved.includes(c.value));render();
+}
+checks.forEach(c=>c.addEventListener("change",render));
+document.getElementById("resetProgress").addEventListener("click",()=>{checks.forEach(c=>c.checked=false);render()});
+load();
+</script>
+</body>
+</html>
