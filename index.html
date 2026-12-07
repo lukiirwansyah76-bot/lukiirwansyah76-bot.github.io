@@ -323,6 +323,29 @@ footer strong{color:#39dcff}
 #web3-live-market .negative{color:#ff7185}
 #web3-live-market .market-foot{border-top:1px solid #294563;margin-top:20px;padding-top:15px;color:#92a9c2;font-size:11px;line-height:1.7}
 #web3-live-market .market-link{color:#39dcff}
+
+#web3-live-market .market-intelligence{margin-top:20px}
+#web3-live-market .intelligence-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#39dcff;font-size:10px;font-weight:800;letter-spacing:1.5px}
+#web3-live-market .intelligence-heading small{color:#8ea9c5;font-size:11px;font-weight:500;letter-spacing:0}
+#web3-live-market .market-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+#web3-live-market .market-stat{background:#132744;border:1px solid #294563;border-radius:12px;padding:14px;min-width:0}
+#web3-live-market .market-stat span{display:block;color:#91abc5;font-size:11px;line-height:1.4}
+#web3-live-market .market-stat strong{display:block;color:#edf7ff;font-size:15px;margin-top:8px;overflow-wrap:anywhere}
+#web3-live-market .trend-panel{margin-top:14px;background:#10233e;border:1px solid #294563;border-radius:14px;padding:16px}
+#web3-live-market .trend-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#web3-live-market .trend-heading b{display:block;font-size:14px}
+#web3-live-market .trend-heading small{display:block;color:#91abc5;font-size:11px;margin-top:4px}
+#web3-live-market #btc-trend-change{font-size:12px;font-weight:800;color:#35d99a}
+#web3-live-market #btc-trend-chart{height:155px;margin-top:10px;overflow:hidden}
+#web3-live-market #btc-trend-chart svg{width:100%;height:100%;display:block;overflow:visible}
+#web3-live-market .trend-placeholder{color:#91abc5;font-size:12px;padding:55px 5px;text-align:center}
+#web3-live-market .market-insight{margin:13px 2px 0;color:#b5c9dd;font-size:12px;line-height:1.65}
+@media(max-width:700px){
+#web3-live-market .market-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#web3-live-market .market-stat{padding:12px}
+#web3-live-market .market-stat strong{font-size:14px}
+#web3-live-market #btc-trend-chart{height:135px}
+}
 @media(max-width:700px){#web3-live-market{padding:19px 14px;margin:25px auto}#web3-live-market .market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#web3-live-market .coin-card{padding:13px}#web3-live-market .coin-price{font-size:16px}}
 @media(max-width:350px){#web3-live-market .market-grid{grid-template-columns:1fr}}
 </style>
@@ -430,6 +453,31 @@ Advertise With Us
 </div>
 <div class="market-grid" id="market-grid" aria-live="polite">
 <div class="coin-card">Memuat data market...</div>
+</div>
+
+<div class="market-intelligence">
+  <div class="intelligence-heading">
+    <span>GLOBAL MARKET SNAPSHOT</span>
+    <small>Ringkasan data pasar</small>
+  </div>
+  <div class="market-stats" id="market-stats" aria-live="polite">
+    <div class="market-stat"><span>Total market cap</span><strong>Memuat...</strong></div>
+    <div class="market-stat"><span>Volume 24 jam</span><strong>Memuat...</strong></div>
+    <div class="market-stat"><span>Dominasi BTC</span><strong>Memuat...</strong></div>
+    <div class="market-stat"><span>Aset naik (8 aset)</span><strong>Memuat...</strong></div>
+  </div>
+  <div class="trend-panel">
+    <div class="trend-heading">
+      <div><b>Bitcoin · Tren 24 Jam</b><small>Pergerakan harga BTC dalam Rupiah</small></div>
+      <span id="btc-trend-change">Memuat grafik...</span>
+    </div>
+    <div id="btc-trend-chart" role="img" aria-label="Grafik pergerakan harga Bitcoin selama 24 jam">
+      <div class="trend-placeholder">Mengambil data grafik...</div>
+    </div>
+  </div>
+  <p class="market-insight" id="market-insight" aria-live="polite">
+    Ringkasan pasar akan diperbarui bersama data global.
+  </p>
 </div>
 <div class="market-foot">
 Data harga dan perubahan 24 jam dari CoinGecko. Data dapat terlambat atau tidak tersedia. Bukan saran investasi.
@@ -1860,6 +1908,103 @@ ${valid?(up?'▲ ':'▼ ')+Math.abs(change).toFixed(2)+'%':'Perubahan tidak ters
 }).join('');
 }
 
+
+const stats=document.getElementById('market-stats');
+const chart=document.getElementById('btc-trend-chart');
+const trendChange=document.getElementById('btc-trend-change');
+const insight=document.getElementById('market-insight');
+let extraLastLoaded=0;
+
+function compactRupiah(n){
+  if(!Number.isFinite(n)) return '—';
+  if(n>=1e12) return 'Rp '+(n/1e12).toFixed(2)+' T';
+  if(n>=1e9) return 'Rp '+(n/1e9).toFixed(2)+' M';
+  return money.format(n);
+}
+
+function renderMarketStats(globalData,marketData){
+  const positive=marketData.filter(x=>{
+    const v=x.price_change_percentage_24h;
+    return typeof v==='number' && v>0;
+  }).length;
+  const cap=globalData?.total_market_cap?.idr;
+  const volume=globalData?.total_volume?.idr;
+  const dominance=globalData?.market_cap_percentage?.btc;
+
+  if(stats){
+    stats.innerHTML=[
+      ['Total market cap',compactRupiah(cap)],
+      ['Volume 24 jam',compactRupiah(volume)],
+      ['Dominasi BTC',Number.isFinite(dominance)?dominance.toFixed(1)+'%':'—'],
+      ['Aset naik (8 aset)',positive+'/8']
+    ].map(x=>'<div class="market-stat"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('');
+  }
+
+  if(insight){
+    const breadth=positive>=6
+      ? 'Mayoritas aset dalam daftar bergerak positif.'
+      : positive>=4
+      ? 'Pergerakan aset dalam daftar relatif berimbang.'
+      : 'Mayoritas aset dalam daftar bergerak negatif.';
+    const dom=Number.isFinite(dominance)
+      ? ' Dominasi Bitcoin sekitar '+dominance.toFixed(1)+'% dari kapitalisasi pasar.'
+      : '';
+    insight.textContent=breadth+dom+' Ini ringkasan statistik, bukan sinyal beli atau jual.';
+  }
+}
+
+function renderBitcoinTrend(points){
+  if(!chart || !Array.isArray(points) || points.length<2) return;
+
+  const values=points.map(p=>Number(p[1])).filter(Number.isFinite);
+  if(values.length<2) return;
+
+  const min=Math.min(...values);
+  const max=Math.max(...values);
+  const range=max-min || 1;
+  const w=720,h=150,pad=8;
+  const coords=values.map((v,i)=>[
+    pad+i/(values.length-1)*(w-pad*2),
+    h-pad-((v-min)/range)*(h-pad*2)
+  ]);
+  const line=coords.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area='M '+coords[0][0]+' '+(h-pad)+' L '+
+    coords.map(p=>p[0]+' '+p[1]).join(' L ')+' L '+
+    coords[coords.length-1][0]+' '+(h-pad)+' Z';
+  const change=((values[values.length-1]-values[0])/values[0])*100;
+  const color=change>=0?'#35d99a':'#ff7185';
+
+  chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="Grafik harga Bitcoin 24 jam"><defs><linearGradient id="btcTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".28"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#btcTrendFill)"/><polyline points="'+line+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  if(trendChange){
+    trendChange.style.color=color;
+    trendChange.textContent=(change>=0?'▲ ':'▼ ')+Math.abs(change).toFixed(2)+'% · 24 jam';
+  }
+}
+
+async function loadMarketIntelligence(marketData){
+  if(Date.now()-extraLastLoaded<300000) return;
+  extraLastLoaded=Date.now();
+
+  try{
+    const [globalRes,chartRes]=await Promise.all([
+      fetch('https://api.coingecko.com/api/v3/global',{cache:'no-store'}),
+      fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=idr&days=1',{cache:'no-store'})
+    ]);
+    if(!globalRes.ok || !chartRes.ok) throw Error('Data tambahan tidak tersedia');
+
+    const globalJson=await globalRes.json();
+    const chartJson=await chartRes.json();
+    renderMarketStats(globalJson.data,marketData);
+    renderBitcoinTrend(chartJson.prices);
+  }catch(error){
+    if(stats) stats.innerHTML='<div class="market-stat"><span>Ringkasan global</span><strong>Belum tersedia</strong></div>';
+    if(chart) chart.innerHTML='<div class="trend-placeholder">Grafik sementara tidak tersedia. Harga utama tetap dapat dipantau di atas.</div>';
+    if(trendChange) trendChange.textContent='Data belum tersedia';
+    if(insight) insight.textContent='Data ringkasan global atau grafik belum tersedia dari penyedia. Silakan coba lagi nanti.';
+  }
+}
+
 let busy=false;
 async function load(){
 if(busy)return;
@@ -1876,6 +2021,7 @@ if(!response.ok)throw Error('HTTP '+response.status);
 const data=await response.json();
 if(!Array.isArray(data)||!data.length)throw Error('Data kosong');
 render(data);
+await loadMarketIntelligence(data);
 status.textContent='● Diperbarui · '+new Date().toLocaleTimeString('id-ID');
 }catch(error){
 status.textContent='Data belum tersedia. Periksa koneksi atau coba kembali.';
