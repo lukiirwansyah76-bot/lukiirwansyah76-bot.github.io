@@ -24,7 +24,7 @@ content = r'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Materi lanjutan WEB3 Academy tentang Solidity, EVM, dApp, testing dan keamanan smart contract.">
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/academy-advanced.html">
-<title>Advanced Web3 Learning | WEB3 VISION</title>
+<title>Advanced Web3 Learning | LUKI DIGITAL VISION</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071326;color:#eaf5ff;font-family:Arial,sans-serif;line-height:1.7}
@@ -163,12 +163,12 @@ contract Counter {
 
 <section class="hero">
 <h2>Langkah Selanjutnya</h2>
-<p>Lanjutkan belajar melalui materi keamanan WEB3 VISION dan Video Center.</p>
+<p>Lanjutkan belajar melalui materi keamanan LUKI DIGITAL VISION dan Video Center.</p>
 <a href="security-first.html">Materi Security First</a> ·
 <a href="video-center.html">Buka Video Center</a>
 </section>
 </main>
-<footer><small>© 2026 WEB3 VISION | Education & Information. Materi edukasi, bukan nasihat investasi atau jaminan keamanan.</small></footer>
+<footer><small>© 2026 LUKI DIGITAL VISION | Education & Information. Materi edukasi, bukan nasihat investasi atau jaminan keamanan.</small></footer>
 <script>
 const key="web3vision_advanced_course_v1";
 function data(){try{return JSON.parse(localStorage.getItem(key)||'{"modules":[],"passed":false}')}catch(e){return {modules:[],passed:false}}}

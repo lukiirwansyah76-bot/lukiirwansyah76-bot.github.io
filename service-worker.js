@@ -1,4 +1,4 @@
-/* WEB3 VISION PWA */
+/* LUKI DIGITAL VISION PWA */
 const CACHE_NAME = "web3-vision-pwa-v2";
 const CORE_ASSETS = ["/", "/offline.html", "/assets/web3-vision-icon.svg"];
 
@@ -51,7 +51,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Hanya cache aset statis dari domain WEB3 VISION.
+  // Hanya cache aset statis dari domain LUKI DIGITAL VISION.
   if (/\.(css|js|png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);

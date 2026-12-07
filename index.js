@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071326">
-<title>WEB3 VISION | Future of Digital Technology</title>
-<meta name="description" content="Jelajahi dunia crypto, blockchain, Web3 dan peluang digital bersama WEB3 VISION.">
+<title>LUKI DIGITAL VISION | Future of Digital Technology</title>
+<meta name="description" content="Jelajahi dunia crypto, blockchain, Web3 dan peluang digital bersama LUKI DIGITAL VISION.">
 
 <style>
 *{box-sizing:border-box}
@@ -163,7 +163,7 @@ nav{gap:12px}
 <section class="wrap">
 <div class="feature">
 <h2 class="section-title">Teknologi Terus Berkembang</h2>
-<p>WEB3 VISION hadir sebagai ruang eksplorasi untuk memahami teknologi terdesentralisasi. Mulai dari konsep dasar hingga perkembangan ekosistem Web3.</p>
+<p>LUKI DIGITAL VISION hadir sebagai ruang eksplorasi untuk memahami teknologi terdesentralisasi. Mulai dari konsep dasar hingga perkembangan ekosistem Web3.</p>
 </div>
 </section>
 
@@ -178,15 +178,15 @@ Jangan pernah membagikan seed phrase atau private key. Periksa situs dan akun re
 <section class="wrap" id="contact">
 <h2 class="section-title">Terhubung dengan Kami</h2>
 <p>Punya pertanyaan atau peluang kolaborasi?</p>
-<a class="btn" href="mailto:Webvision103@gmail.com">Hubungi WEB3 VISION</a>
+<a class="btn" href="mailto:Webvision103@gmail.com">Hubungi LUKI DIGITAL VISION</a>
 </section>
 </main>
 
 <footer>
 <div class="wrap">
-<strong>◈ WEB3 VISION</strong>
+<strong>◈ LUKI DIGITAL VISION</strong>
 <p>Belajar • Berbagi • Berkembang</p>
-<p>© 2026 WEB3 VISION. All Rights Reserved.</p>
+<p>© 2026 LUKI DIGITAL VISION. All Rights Reserved.</p>
 </div>
 </footer>
 

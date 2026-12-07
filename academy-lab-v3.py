@@ -87,12 +87,12 @@ def make_page(t, lang):
     template = '''<!DOCTYPE html>
 <html lang="{{LANG}}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive WEB3 VISION smart contract practice lab.">
+<meta name="description" content="Interactive LUKI DIGITAL VISION smart contract practice lab.">
 <link rel="canonical" href="{{CANONICAL}}">
 <link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/academy-lab.html">
 <link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/academy-lab.html">
 <link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/academy-lab.html">
-<title>{{TITLE}} | WEB3 VISION</title>
+<title>{{TITLE}} | LUKI DIGITAL VISION</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071326;color:#eaf5ff;font:16px Arial;line-height:1.7}
 header,main,footer{max-width:950px;margin:auto;padding:20px}a{color:#39dcff}
@@ -122,7 +122,7 @@ Bob: 50</div></section>
 <section class="panel"><h2>{{LOG}}</h2><div class="output" id="log">{{RESETMSG}}</div>
 <button id="reset">{{RESET}}</button></section>
 <section class="panel"><a href="academy-advanced.html">{{BACK2}}</a></section>
-</main><footer><small>© 2026 WEB3 VISION | Educational content only. Not a security audit.</small></footer>
+</main><footer><small>© 2026 LUKI DIGITAL VISION | Educational content only. Not a security audit.</small></footer>
 <script>
 (()=> {
 const initial={Alice:100,Bob:50};let balances={...initial};
