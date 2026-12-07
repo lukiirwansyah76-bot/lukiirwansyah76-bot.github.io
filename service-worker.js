@@ -1,5 +1,5 @@
 /* LUKI DIGITAL VISION PWA */
-const CACHE_NAME = "web3-vision-pwa-v2";
+const CACHE_NAME = "luki-digital-vision-pwa-v3";
 const CORE_ASSETS = ["/", "/offline.html", "/assets/web3-vision-icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -15,7 +15,7 @@ self.addEventListener("activate", (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key.startsWith("web3-vision-pwa-") && key !== CACHE_NAME)
+          .filter((key) => (key.startsWith("web3-vision-pwa-") || key.startsWith("luki-digital-vision-pwa-")) && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
