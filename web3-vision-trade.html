@@ -126,13 +126,13 @@ loading="lazy" allowfullscreen></iframe>
 <p>Hitung ukuran posisi berdasarkan modal dan batas kerugian yang direncanakan.</p>
 <div class="calc-grid">
 <label>Modal (IDR)<input id="riskCapital" type="number" min="1" value="1000000"></label>
-<label>Harga masuk (IDR)<input id="entryPrice" type="number" min="1" placeholder="Contoh: 1500000000"></label>
+<label>Harga masuk <span id="riskAssetLabel">(Bitcoin · BTC)</span><input id="entryPrice" type="number" min="0.00000001" step="any" placeholder="Otomatis dari harga market"></label>
 <label>Risiko modal (%)<input id="riskPercent" type="number" min="0.1" max="5" step="0.1" value="1"></label>
 <label>Jarak Stop Loss (%)<input id="stopPercent" type="number" min="0.1" max="49" step="0.1" value="3"></label>
 <label>Arah posisi<select id="tradeDirection"><option value="long">Long</option><option value="short">Short</option></select></label>
 </div>
 <div class="actions"><button type="button" onclick="calculateRisk()">Hitung Risiko</button><button type="button" class="secondary" onclick="resetRisk()">Reset</button></div>
-<div class="result-box" id="riskResult" aria-live="polite">Masukkan harga masuk, lalu tekan Hitung Risiko.</div>
+<div class="result-box" id="riskResult" aria-live="polite">Harga masuk akan mengikuti aset yang dipilih dari tabel market. Anda tetap dapat mengubahnya secara manual.</div>
 </div>
 </section>
 
@@ -175,6 +175,8 @@ const ASSETS = [
 ];
 
 let selectedAsset = 'bitcoin';
+const latestMarketPrices = Object.create(null);
+let riskPriceManuallyEdited = false;
 
 const rupiah = n => new Intl.NumberFormat('id-ID',{
 style:'currency',currency:'IDR',maximumFractionDigits:0
@@ -229,6 +231,12 @@ document.getElementById('tradingChart').src=
 'https://s.tradingview.com/widgetembed/?'+params.toString();
 
 loadAnalysis(id);
+const marketPrice=latestMarketPrices[id];
+if(Number.isFinite(marketPrice)&&marketPrice>0){
+ document.getElementById('entryPrice').value=String(marketPrice);
+ document.getElementById('riskAssetLabel').textContent='('+asset.name+' · '+asset.symbol+')';
+ riskPriceManuallyEdited=false;
+}
 
 document.querySelectorAll('.market-row').forEach(row=>{
 row.classList.toggle('selected',row.dataset.asset===id);
@@ -309,7 +317,11 @@ async function loadAnalysis(id){
   document.getElementById('signalDescription').textContent='Coba lagi nanti';
  }
 }
+document.getElementById('entryPrice').addEventListener('input',()=>{riskPriceManuallyEdited=true;});
+
 function calculateRisk(){
+ const selected=ASSETS.find(a=>a.id===selectedAsset);
+ document.getElementById('riskAssetLabel').textContent=selected?'('+selected.name+' · '+selected.symbol+')':'';
  const capital=Number(document.getElementById('riskCapital').value);
  const entry=Number(document.getElementById('entryPrice').value);
  const risk=Number(document.getElementById('riskPercent').value);
@@ -334,7 +346,11 @@ function calculateRisk(){
 }
 function resetRisk(){
  document.getElementById('riskCapital').value=1000000;
- document.getElementById('entryPrice').value='';
+ const currentPrice=latestMarketPrices[selectedAsset];
+ document.getElementById('entryPrice').value=Number.isFinite(currentPrice)&&currentPrice>0?String(currentPrice):'';
+ const selected=ASSETS.find(a=>a.id===selectedAsset);
+ document.getElementById('riskAssetLabel').textContent=selected?'('+selected.name+' · '+selected.symbol+')':'';
+ riskPriceManuallyEdited=false;
  document.getElementById('riskPercent').value=1;
  document.getElementById('stopPercent').value=3;
  document.getElementById('tradeDirection').value='long';
@@ -370,6 +386,7 @@ rows.replaceChildren();
 data.forEach(coin=>{
 const asset=ASSETS.find(a=>a.id===coin.id);
 if(!asset) return;
+if(isUsableNumber(coin.current_price)&&Number(coin.current_price)>0){latestMarketPrices[asset.id]=Number(coin.current_price);}
 
 const changeValid=isUsableNumber(coin.price_change_percentage_24h);
 const change=changeValid?Number(coin.price_change_percentage_24h):NaN;
@@ -425,6 +442,9 @@ status.textContent=
 'Data berhasil dimuat ('+rows.children.length+'/'+ASSETS.length+' aset). Pilih aset untuk melihat grafik.';
 
 selectAsset(selectedAsset);
+if(!riskPriceManuallyEdited&&Number.isFinite(latestMarketPrices[selectedAsset])){
+ document.getElementById('entryPrice').value=String(latestMarketPrices[selectedAsset]);
+}
 
 }catch(error){
 if(requestId!==marketRequestId)return;
