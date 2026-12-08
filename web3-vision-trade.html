@@ -321,7 +321,9 @@ function resetRisk(){
  document.getElementById('riskResult').textContent='Masukkan harga masuk, lalu tekan Hitung Risiko.';
 }
 
+let marketRequestId=0;
 async function loadMarket(){
+const requestId=++marketRequestId;
 const status=document.getElementById('status');
 const rows=document.getElementById('marketRows');
 
@@ -334,7 +336,8 @@ const url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=idr&ids='
 +'&order=market_cap_desc&per_page=10&page=1&sparkline=false';
 
 const response=await fetch(url,{
-headers:{accept:'application/json'}
+headers:{accept:'application/json'},
+cache:'no-store'
 });
 
 if(!response.ok){
@@ -342,6 +345,7 @@ throw new Error('HTTP '+response.status+' dari CoinGecko');
 }
 
 const data=await response.json();
+if(requestId!==marketRequestId)return;
 
 if(!Array.isArray(data)||!data.length){
 throw new Error('Data pasar belum tersedia');
@@ -375,12 +379,12 @@ assetCell.appendChild(pick);
 
 row.append(
 assetCell,
-makeCell(rupiah(coin.current_price)),
+makeCell(Number.isFinite(Number(coin.current_price))?rupiah(coin.current_price):'—'),
 makeCell(
-(change>=0?'+':'')+change.toFixed(2)+'%',
-change>=0?'up':'down'
+Number.isFinite(Number(coin.price_change_percentage_24h))?((change>=0?'+':'')+change.toFixed(2)+'%'):'—',
+Number.isFinite(Number(coin.price_change_percentage_24h))?(change>=0?'up':'down'):'muted'
 ),
-makeCell(rupiah(coin.market_cap))
+makeCell(Number.isFinite(Number(coin.market_cap))?rupiah(coin.market_cap):'—')
 );
 
 row.addEventListener('click',event=>{
@@ -408,13 +412,15 @@ status.textContent=
 selectAsset(selectedAsset);
 
 }catch(error){
+if(requestId!==marketRequestId)return;
+if(rows.querySelector('.market-row')){
+status.textContent='Pembaruan gagal ('+error.message+'). Menampilkan data terakhir yang berhasil dimuat.';
+return;
+}
 status.textContent='Data belum tersedia: '+error.message;
 rows.replaceChildren();
-
 const row=document.createElement('tr');
-const cell=makeCell(
-'Data pasar sementara tidak tersedia. Silakan coba kembali.'
-);
+const cell=makeCell('Data pasar sementara tidak tersedia. Silakan coba kembali.');
 cell.colSpan=4;
 row.appendChild(cell);
 rows.appendChild(row);
