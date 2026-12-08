@@ -55,6 +55,18 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 .calc-grid input,.calc-grid select{width:100%;margin-top:7px;padding:12px;border:1px solid #1b3555;border-radius:8px;background:#071326;color:#eaf5ff}
 .result-box{margin-top:15px;padding:16px;background:#0c2039;border-radius:10px;line-height:1.8;overflow-wrap:anywhere}
 
+
+.watch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.watch-list,.history-list{display:grid;gap:8px}
+.watch-item,.history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 12px;background:#091a30;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.watch-item small,.history-item small{display:block;color:var(--muted);margin-top:4px}
+.inline-form{display:flex;gap:9px;flex-wrap:wrap;align-items:end}
+.inline-form label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+.inline-form input,.inline-form select{min-width:130px;padding:11px;border:1px solid var(--line);border-radius:8px;background:#071326;color:var(--text)}
+.performance-table{min-width:520px}
+.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#172d49;color:var(--muted)}
+.empty-state{padding:14px;color:var(--muted);font-size:13px;text-align:center}
+
 </style>
 </head>
 <body>
@@ -82,7 +94,47 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
     <div class="stat"><small>Jumlah aset ditampilkan</small><strong id="assetCount">—</strong></div>
     <div class="stat"><small>Mata uang tampilan</small><strong>IDR</strong></div>
     <div class="stat"><small>Sumber informasi</small><strong>CoinGecko</strong></div>
-  </section>  <section id="market">
+  </section>
+<section id="watchlist-section">
+<div class="section-title"><h2>Watchlist Aset</h2><span class="tag">Tersimpan di perangkat</span></div>
+<div class="panel">
+<div class="watch-actions"><strong id="watchlistCount">0 aset dipantau</strong><button type="button" class="secondary" onclick="toggleWatchlist(selectedAsset)" id="watchToggle">＋ Pantau aset terpilih</button></div>
+<div id="watchlistItems" class="watch-list" style="margin-top:12px"><div class="empty-state">Belum ada aset di watchlist. Pilih aset lalu tekan Pantau.</div></div>
+</div>
+</section>
+<section id="price-alerts">
+<div class="section-title"><h2>Price Alert & Notifikasi Market</h2><span class="tag">Lokal di perangkat</span></div>
+<div class="panel">
+<p>Buat batas harga untuk aset. Peringatan diperiksa saat data market berhasil diperbarui.</p>
+<div class="inline-form">
+<label>Aset<select id="alertAsset"></select></label>
+<label>Kondisi<select id="alertCondition"><option value="above">Harga naik ke / di atas</option><option value="below">Harga turun ke / di bawah</option></select></label>
+<label>Target harga (IDR)<input id="alertTarget" type="number" min="1" step="any" placeholder="Contoh: 1500000000"></label>
+<button type="button" onclick="addPriceAlert()">＋ Buat Alert</button>
+</div>
+<div id="alertItems" class="watch-list" style="margin-top:14px"><div class="empty-state">Belum ada price alert.</div></div>
+<div class="divider" style="height:1px;background:var(--line);margin:18px 0"></div>
+<p><strong>Notifikasi pergerakan market</strong><br><span class="muted">Kirim notifikasi ketika perubahan 24 jam aset watchlist mencapai ambang yang dipilih.</span></p>
+<div class="inline-form">
+<label>Ambang perubahan 24 jam (%)<input id="marketMoveThreshold" type="number" min="1" max="50" step="1" value="5"></label>
+<button type="button" class="secondary" onclick="saveMarketThreshold()">Simpan ambang</button>
+<button type="button" class="secondary" onclick="enableMarketNotifications()">Aktifkan notifikasi</button>
+</div>
+<p id="notificationStatus" class="muted" aria-live="polite">Notifikasi browser hanya aktif setelah Anda mengizinkan melalui tombol di atas.</p>
+</div>
+</section>
+<section id="performance">
+<div class="section-title"><h2>Performa Aset</h2><span class="tag">Perubahan 24 jam</span></div>
+<div class="table-wrap"><table class="performance-table"><thead><tr><th>Aset</th><th>Harga IDR</th><th>Perubahan 24J</th><th>Market Cap</th></tr></thead><tbody id="performanceRows"><tr><td colspan="4">Menunggu data market...</td></tr></tbody></table></div>
+<p class="notice">Perbandingan menggunakan data CoinGecko yang sama dengan tabel market. Perubahan 24 jam dan kapitalisasi pasar bukan jaminan performa mendatang.</p>
+</section>
+<section id="signal-history">
+<div class="section-title"><h2>Riwayat Sinyal Teknikal</h2><span class="tag">Maksimal 50 catatan</span></div>
+<div class="panel"><div id="signalHistoryItems" class="history-list"><div class="empty-state">Belum ada riwayat sinyal. Riwayat muncul setelah analisis teknikal berhasil.</div></div>
+<div class="actions"><button type="button" class="secondary" onclick="clearSignalHistory()">Hapus riwayat</button></div></div>
+</section>
+
+  <section id="market">
     <div class="section-title"><h2>Harga Crypto</h2><span id="updated" style="color:var(--muted);font-size:12px">Belum diperbarui</span></div>
     <div class="table-wrap">
       <table>
@@ -221,6 +273,8 @@ const assetChanged=id!==selectedAsset;
 selectedAsset=id;
 document.getElementById('chartAsset').textContent=
 asset.name+' · '+asset.symbol+'/USDT';
+const alertSelect=document.getElementById('alertAsset');if(alertSelect)alertSelect.value=id;
+updateWatchButton();
 
 const params=new URLSearchParams({
 symbol:asset.tv,
@@ -329,6 +383,7 @@ async function loadAnalysis(id){
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
+  recordSignal(id,decision,reason);
   status.textContent='Data terakhir '+new Date(Number(latestPoint[0])).toLocaleString('id-ID')+' · histori hingga 365 hari';
  }catch(error){
   if(requestId!==analysisRequestId)return;
@@ -384,6 +439,149 @@ function resetRisk(){
  document.getElementById('stopPercent').value=3;
  document.getElementById('tradeDirection').value='long';
  document.getElementById('riskResult').textContent='Masukkan harga masuk, lalu tekan Hitung Risiko.';
+}
+
+
+const STORAGE_KEYS={watch:'wv_trade_watchlist_v1',alerts:'wv_trade_alerts_v1',history:'wv_trade_signal_history_v1',threshold:'wv_trade_market_threshold_v1'};
+function readLocal(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v;}catch(_){return fallback;}}
+function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
+let watchlist=readLocal(STORAGE_KEYS.watch,[]);
+let priceAlerts=readLocal(STORAGE_KEYS.alerts,[]);
+let signalHistory=readLocal(STORAGE_KEYS.history,[]);
+let marketThreshold=Number(readLocal(STORAGE_KEYS.threshold,5))||5;
+let lastMarketSnapshot=Object.create(null);
+function initTradeExtras(){
+ const select=document.getElementById('alertAsset');
+ select.replaceChildren();
+ ASSETS.forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.name+' ('+a.symbol+')';select.appendChild(o);});
+ select.value=selectedAsset;
+ document.getElementById('marketMoveThreshold').value=marketThreshold;
+ renderWatchlist();renderPriceAlerts();renderSignalHistory();updateWatchButton();
+}
+function toggleWatchlist(id){
+ if(!ASSETS.some(a=>a.id===id))return;
+ if(watchlist.includes(id))watchlist=watchlist.filter(x=>x!==id);else watchlist.push(id);
+ writeLocal(STORAGE_KEYS.watch,watchlist);renderWatchlist();updateWatchButton();
+}
+function updateWatchButton(){
+ const active=watchlist.includes(selectedAsset);
+ const b=document.getElementById('watchToggle');if(b)b.textContent=active?'✓ Dalam watchlist':'＋ Pantau aset terpilih';
+ const c=document.getElementById('watchlistCount');if(c)c.textContent=watchlist.length+' aset dipantau';
+}
+function renderWatchlist(){
+ const host=document.getElementById('watchlistItems');if(!host)return;host.replaceChildren();
+ document.getElementById('watchlistCount').textContent=watchlist.length+' aset dipantau';
+ if(!watchlist.length){const e=document.createElement('div');e.className='empty-state';e.textContent='Belum ada aset di watchlist. Pilih aset lalu tekan Pantau.';host.appendChild(e);return;}
+ watchlist.forEach(id=>{
+ const a=ASSETS.find(x=>x.id===id);if(!a)return;
+ const item=document.createElement('div');item.className='watch-item';
+ const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=a.name+' · '+a.symbol;
+ const small=document.createElement('small');small.textContent=latestMarketPrices[id]?rupiah(latestMarketPrices[id]):'Menunggu harga';
+ info.append(strong,small);
+ const actions=document.createElement('div');actions.className='watch-actions';
+ const view=document.createElement('button');view.className='secondary';view.textContent='Lihat';view.onclick=()=>{selectAsset(id);document.getElementById('market').scrollIntoView({behavior:'smooth'});};
+ const remove=document.createElement('button');remove.className='secondary';remove.textContent='Hapus';remove.onclick=()=>toggleWatchlist(id);
+ actions.append(view,remove);item.append(info,actions);host.appendChild(item);
+ });
+}
+function renderPriceAlerts(){
+ const host=document.getElementById('alertItems');if(!host)return;host.replaceChildren();
+ if(!priceAlerts.length){const e=document.createElement('div');e.className='empty-state';e.textContent='Belum ada price alert.';host.appendChild(e);return;}
+ priceAlerts.forEach(alert=>{
+ const a=ASSETS.find(x=>x.id===alert.asset);if(!a)return;
+ const item=document.createElement('div');item.className='watch-item';
+ const info=document.createElement('div');const strong=document.createElement('strong');
+ strong.textContent=a.name+' '+(alert.condition==='above'?'≥ ':'≤ ')+rupiah(alert.target);
+ const small=document.createElement('small');small.textContent=alert.fired?'Sudah terpicu':'Menunggu harga menyentuh target';
+ info.append(strong,small);
+ const remove=document.createElement('button');remove.className='secondary';remove.textContent='Hapus';remove.onclick=()=>{priceAlerts=priceAlerts.filter(x=>x.id!==alert.id);writeLocal(STORAGE_KEYS.alerts,priceAlerts);renderPriceAlerts();};
+ item.append(info,remove);host.appendChild(item);
+ });
+}
+function addPriceAlert(){
+ const asset=document.getElementById('alertAsset').value;
+ const target=Number(document.getElementById('alertTarget').value);
+ const condition=document.getElementById('alertCondition').value;
+ if(!ASSETS.some(a=>a.id===asset)||!Number.isFinite(target)||target<=0){document.getElementById('notificationStatus').textContent='Masukkan target harga yang valid.';return;}
+ priceAlerts.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),asset,target,condition,fired:false});
+ writeLocal(STORAGE_KEYS.alerts,priceAlerts);renderPriceAlerts();document.getElementById('alertTarget').value='';
+ document.getElementById('notificationStatus').textContent='Price alert berhasil disimpan di perangkat ini.';
+}
+function notifyUser(title,body){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{new Notification(title,{body,tag:'wv-trade-'+title.slice(0,30)});}catch(_){}
+}
+function checkPriceAlerts(data){
+ let changed=false;
+ priceAlerts.forEach(alert=>{
+ if(alert.fired)return;
+ const coin=data.find(c=>c.id===alert.asset);if(!coin||!isUsableNumber(coin.current_price))return;
+ const price=Number(coin.current_price);
+ const hit=alert.condition==='above'?price>=alert.target:price<=alert.target;
+ if(hit){alert.fired=true;changed=true;const a=ASSETS.find(x=>x.id===alert.asset);
+ const message=(a?a.name:alert.asset)+' mencapai '+rupiah(price);
+ notifyUser('WEB3 VISION TRADE · Price Alert',message);
+ }
+ });
+ if(changed){writeLocal(STORAGE_KEYS.alerts,priceAlerts);renderPriceAlerts();}
+}
+function saveMarketThreshold(){
+ const n=Number(document.getElementById('marketMoveThreshold').value);
+ if(!Number.isFinite(n)||n<1||n>50){document.getElementById('notificationStatus').textContent='Ambang harus antara 1% dan 50%.';return;}
+ marketThreshold=n;writeLocal(STORAGE_KEYS.threshold,n);
+ document.getElementById('notificationStatus').textContent='Ambang pergerakan market disimpan: '+n+'%.';
+}
+async function enableMarketNotifications(){
+ if(!('Notification' in window)){document.getElementById('notificationStatus').textContent='Browser ini tidak mendukung notifikasi.';return;}
+ try{const permission=await Notification.requestPermission();document.getElementById('notificationStatus').textContent=permission==='granted'?'Notifikasi diizinkan. Alert diperiksa saat data market diperbarui.': 'Izin notifikasi tidak diberikan. Alert tetap tersimpan dan terlihat di halaman.';}
+ catch(_){document.getElementById('notificationStatus').textContent='Izin notifikasi tidak dapat diminta di browser ini.';}
+}
+function checkMarketMovements(data){
+ if(!watchlist.length)return;
+ data.forEach(coin=>{
+ if(!watchlist.includes(coin.id)||!isUsableNumber(coin.price_change_percentage_24h))return;
+ const change=Number(coin.price_change_percentage_24h);
+ const previous=lastMarketSnapshot[coin.id];
+ if(previous!==undefined&&Math.abs(change)>=marketThreshold&&Math.abs(previous)<marketThreshold){
+ const a=ASSETS.find(x=>x.id===coin.id);
+ notifyUser('WEB3 VISION TRADE · Pergerakan Market',(a?a.name:coin.id)+' berubah '+change.toFixed(2)+'% dalam 24 jam.');
+ }
+ lastMarketSnapshot[coin.id]=change;
+ });
+}
+function renderPerformance(data){
+ const host=document.getElementById('performanceRows');host.replaceChildren();
+ data.forEach(coin=>{
+ const a=ASSETS.find(x=>x.id===coin.id);if(!a)return;
+ const change=Number(coin.price_change_percentage_24h);
+ const row=document.createElement('tr');
+ row.append(makeCell(a.name+' · '+a.symbol),makeCell(isUsableNumber(coin.current_price)?rupiah(coin.current_price):'—'),
+ makeCell(Number.isFinite(change)?((change>=0?'+':'')+change.toFixed(2)+'%'):'—',Number.isFinite(change)?(change>=0?'up':'down'):'muted'),
+ makeCell(isUsableNumber(coin.market_cap)?rupiah(coin.market_cap):'—'));
+ host.appendChild(row);
+ });
+ if(!host.children.length){const row=document.createElement('tr');const cell=makeCell('Data performa belum tersedia');cell.colSpan=4;row.appendChild(cell);host.appendChild(row);}
+}
+function recordSignal(assetId,signal,reason){
+ const key=new Date().toISOString().slice(0,10)+'_'+assetId;
+ if(signalHistory.some(x=>x.key===key))return;
+ const a=ASSETS.find(x=>x.id===assetId);
+ signalHistory.unshift({key,asset:assetId,name:a?a.name:assetId,signal,reason:String(reason||'').slice(0,150),time:new Date().toISOString()});
+ signalHistory=signalHistory.slice(0,50);writeLocal(STORAGE_KEYS.history,signalHistory);renderSignalHistory();
+}
+function renderSignalHistory(){
+ const host=document.getElementById('signalHistoryItems');if(!host)return;host.replaceChildren();
+ if(!signalHistory.length){const e=document.createElement('div');e.className='empty-state';e.textContent='Belum ada riwayat sinyal. Riwayat muncul setelah analisis teknikal berhasil.';host.appendChild(e);return;}
+ signalHistory.forEach(item=>{
+ const row=document.createElement('div');row.className='history-item';
+ const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=item.name+' · '+item.signal;
+ const small=document.createElement('small');small.textContent=new Date(item.time).toLocaleString('id-ID')+' — '+item.reason;
+ info.append(strong,small);const badge=document.createElement('span');badge.className='pill';badge.textContent=item.signal;row.append(info,badge);host.appendChild(row);
+ });
+}
+function clearSignalHistory(){
+ if(!confirm('Hapus seluruh riwayat sinyal yang tersimpan di perangkat ini?'))return;
+ signalHistory=[];writeLocal(STORAGE_KEYS.history,signalHistory);renderSignalHistory();
 }
 
 let marketRequestId=0;
@@ -470,6 +668,10 @@ document.getElementById('updated').textContent=
 status.textContent=
 'Data berhasil dimuat ('+rows.children.length+'/'+ASSETS.length+' aset). Pilih aset untuk melihat grafik.';
 
+renderPerformance(data);
+checkPriceAlerts(data);
+checkMarketMovements(data);
+renderWatchlist();
 selectAsset(selectedAsset);
 if(!riskPriceManuallyEdited&&Number.isFinite(latestMarketPrices[selectedAsset])){
  document.getElementById('entryPrice').value=String(latestMarketPrices[selectedAsset]);
@@ -491,6 +693,7 @@ rows.appendChild(row);
 }
 }
 
+initTradeExtras();
 loadMarket();
 </script>
 </body>
