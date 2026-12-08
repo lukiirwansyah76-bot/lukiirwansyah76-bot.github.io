@@ -115,6 +115,10 @@ loading="lazy" allowfullscreen></iframe>
 <div class="analysis-card"><small>MACD</small><strong id="macdValue">—</strong><small id="macdDescription">Belum tersedia</small></div>
 <div class="analysis-card"><small>Tren EMA 20 / 50 / 200</small><strong id="emaTrendValue">—</strong><small id="emaTrendDescription">Menunggu data harian</small></div>
 <div class="analysis-card"><small>Indikasi teknikal</small><strong id="signalValue" class="signal-hold">—</strong><small id="signalDescription">Menunggu analisis</small></div>
+<div class="analysis-card"><small>Konfirmasi indikator</small><strong id="confirmationValue">—</strong><small id="confirmationDescription">Menunggu analisis</small></div>
+<div class="analysis-card"><small>Support 20 hari</small><strong id="supportValue">—</strong><small id="supportDescription">Estimasi dari harga penutupan</small></div>
+<div class="analysis-card"><small>Resistance 20 hari</small><strong id="resistanceValue">—</strong><small id="resistanceDescription">Estimasi dari harga penutupan</small></div>
+<div class="analysis-card"><small>Volatilitas 30 hari</small><strong id="volatilityValue">—</strong><small id="volatilityDescription">Simpangan baku return harian</small></div>
 </div>
 <div class="actions"><button type="button" onclick="loadAnalysis(selectedAsset)">↻ Analisis Ulang</button></div>
 <p class="notice">RSI, MACD, dan EMA dihitung dari data historis harian CoinGecko (hingga 365 hari). Jika data historis tidak cukup atau API gagal, sinyal tidak ditampilkan. Sinyal otomatis hanya alat bantu analisis, bukan kepastian arah harga atau instruksi transaksi.</p>
@@ -286,6 +290,13 @@ async function loadAnalysis(id){
   const ema50=emaSeries(prices,50).at(-1);
   const ema200=emaSeries(prices,200).at(-1);
   const latestPrice=prices.at(-1);
+  const recent20=prices.slice(-20);
+  const support20=Math.min(...recent20),resistance20=Math.max(...recent20);
+  const recent31=prices.slice(-31);
+  const dailyReturns=[];
+  for(let i=1;i<recent31.length;i++)dailyReturns.push((recent31[i]/recent31[i-1])-1);
+  const meanReturn=dailyReturns.reduce((a,b)=>a+b,0)/dailyReturns.length;
+  const dailyVolatility=Math.sqrt(dailyReturns.reduce((sum,value)=>sum+Math.pow(value-meanReturn,2),0)/dailyReturns.length)*100;
   const fast=emaSeries(prices,12),slow=emaSeries(prices,26);
   const macdValues=[];
   for(let i=0;i<prices.length;i++)if(fast[i]!==null&&slow[i]!==null)macdValues.push(fast[i]-slow[i]);
@@ -300,6 +311,16 @@ async function loadAnalysis(id){
   document.getElementById('macdDescription').textContent=(macd>signal?'MACD di atas':'MACD di bawah/menyentuh')+' garis signal · histogram '+(macd-signal>=0?'+':'')+(macd-signal).toFixed(2);
   const emaBull=latestPrice>ema20&&ema20>ema50&&ema50>ema200;
   const emaBear=latestPrice<ema20&&ema20<ema50&&ema50<ema200;
+  const bullishVotes=[rsi>=50,macd>signal,emaBull].filter(Boolean).length;
+  const bearishVotes=[rsi<50,macd<signal,emaBear].filter(Boolean).length;
+  document.getElementById('confirmationValue').textContent=Math.max(bullishVotes,bearishVotes)+'/3';
+  document.getElementById('confirmationDescription').textContent=bullishVotes>bearishVotes?'Konfirmasi bullish':bearishVotes>bullishVotes?'Konfirmasi bearish':'Belum ada dominasi';
+  document.getElementById('supportValue').textContent=rupiah(support20);
+  document.getElementById('supportDescription').textContent='Terendah dari 20 titik harga penutupan';
+  document.getElementById('resistanceValue').textContent=rupiah(resistance20);
+  document.getElementById('resistanceDescription').textContent='Tertinggi dari 20 titik harga penutupan';
+  document.getElementById('volatilityValue').textContent=dailyVolatility.toFixed(2)+'%';
+  document.getElementById('volatilityDescription').textContent='Volatilitas harian historis, bukan prediksi';
   document.getElementById('emaTrendValue').textContent=emaBull?'NAIK':emaBear?'TURUN':'CAMPURAN';
   document.getElementById('emaTrendDescription').textContent='Harga '+(latestPrice>=ema20?'di atas':'di bawah')+' EMA20 · EMA20 '+(ema20>=ema50?'di atas':'di bawah')+' EMA50 · EMA50 '+(ema50>=ema200?'di atas':'di bawah')+' EMA200';
   let decision='HOLD',reason='Belum ada konfirmasi gabungan RSI, MACD, dan tren EMA';
@@ -318,6 +339,11 @@ async function loadAnalysis(id){
   document.getElementById('emaTrendDescription').textContent='Data EMA belum tersedia';
   document.getElementById('signalValue').textContent='—';
   document.getElementById('signalDescription').textContent='Coba lagi nanti';
+  document.getElementById('confirmationValue').textContent='—';
+  document.getElementById('confirmationDescription').textContent='Data indikator belum tersedia';
+  document.getElementById('supportValue').textContent='—';
+  document.getElementById('resistanceValue').textContent='—';
+  document.getElementById('volatilityValue').textContent='—';
  }
 }
 document.getElementById('entryPrice').addEventListener('input',()=>{riskPriceManuallyEdited=true;});
