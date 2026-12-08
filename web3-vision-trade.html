@@ -445,9 +445,9 @@ function resetRisk(){
 const STORAGE_KEYS={watch:'wv_trade_watchlist_v1',alerts:'wv_trade_alerts_v1',history:'wv_trade_signal_history_v1',threshold:'wv_trade_market_threshold_v1'};
 function readLocal(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v;}catch(_){return fallback;}}
 function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
-let watchlist=readLocal(STORAGE_KEYS.watch,[]);
-let priceAlerts=readLocal(STORAGE_KEYS.alerts,[]);
-let signalHistory=readLocal(STORAGE_KEYS.history,[]);
+let watchlist=readLocal(STORAGE_KEYS.watch,[]);if(!Array.isArray(watchlist))watchlist=[];watchlist=watchlist.filter(id=>ASSETS.some(a=>a.id===id));
+let priceAlerts=readLocal(STORAGE_KEYS.alerts,[]);if(!Array.isArray(priceAlerts))priceAlerts=[];priceAlerts=priceAlerts.filter(a=>a&&ASSETS.some(x=>x.id===a.asset)&&Number.isFinite(Number(a.target))&&Number(a.target)>0&&(a.condition==='above'||a.condition==='below'));
+let signalHistory=readLocal(STORAGE_KEYS.history,[]);if(!Array.isArray(signalHistory))signalHistory=[];signalHistory=signalHistory.filter(x=>x&&typeof x.name==='string'&&typeof x.time==='string'&&['BUY','SELL','HOLD'].includes(x.signal)).slice(0,50);
 let marketThreshold=Number(readLocal(STORAGE_KEYS.threshold,5))||5;
 let lastMarketSnapshot=Object.create(null);
 function initTradeExtras(){
