@@ -107,16 +107,17 @@ loading="lazy" allowfullscreen></iframe>
 </section>
 
 <section id="technical-analysis">
-<div class="section-title"><h2>Analisis Teknikal</h2><span class="tag">RSI 14 · MACD 12/26/9</span></div>
+<div class="section-title"><h2>Analisis Teknikal</h2><span class="tag">RSI 14 · MACD 12/26/9 · EMA 20/50/200</span></div>
 <div class="panel">
 <div class="chart-head"><strong id="analysisAsset">Bitcoin</strong><span id="analysisStatus">Menunggu data historis...</span></div>
 <div class="analysis-grid">
 <div class="analysis-card"><small>RSI (14)</small><strong id="rsiValue">—</strong><small id="rsiDescription">Belum tersedia</small></div>
 <div class="analysis-card"><small>MACD</small><strong id="macdValue">—</strong><small id="macdDescription">Belum tersedia</small></div>
+<div class="analysis-card"><small>Tren EMA 20 / 50 / 200</small><strong id="emaTrendValue">—</strong><small id="emaTrendDescription">Menunggu data harian</small></div>
 <div class="analysis-card"><small>Indikasi teknikal</small><strong id="signalValue" class="signal-hold">—</strong><small id="signalDescription">Menunggu analisis</small></div>
 </div>
 <div class="actions"><button type="button" onclick="loadAnalysis(selectedAsset)">↻ Analisis Ulang</button></div>
-<p class="notice">Indikator dihitung dari data historis CoinGecko. Sinyal otomatis hanya alat bantu analisis, bukan kepastian arah harga atau instruksi transaksi.</p>
+<p class="notice">RSI, MACD, dan EMA dihitung dari data historis harian CoinGecko (hingga 365 hari). Jika data historis tidak cukup atau API gagal, sinyal tidak ditampilkan. Sinyal otomatis hanya alat bantu analisis, bukan kepastian arah harga atau instruksi transaksi.</p>
 </div>
 </section>
 <section id="risk-calculator">
@@ -127,7 +128,7 @@ loading="lazy" allowfullscreen></iframe>
 <label>Modal (IDR)<input id="riskCapital" type="number" min="1" value="1000000"></label>
 <label>Harga masuk (IDR)<input id="entryPrice" type="number" min="1" placeholder="Contoh: 1500000000"></label>
 <label>Risiko modal (%)<input id="riskPercent" type="number" min="0.1" max="5" step="0.1" value="1"></label>
-<label>Jarak Stop Loss (%)<input id="stopPercent" type="number" min="0.1" max="50" step="0.1" value="3"></label>
+<label>Jarak Stop Loss (%)<input id="stopPercent" type="number" min="0.1" max="49" step="0.1" value="3"></label>
 <label>Arah posisi<select id="tradeDirection"><option value="long">Long</option><option value="short">Short</option></select></label>
 </div>
 <div class="actions"><button type="button" onclick="calculateRisk()">Hitung Risiko</button><button type="button" class="secondary" onclick="resetRisk()">Reset</button></div>
@@ -205,8 +206,9 @@ locale:'id'
 });
 
 document.getElementById('tradingChart').src=
-loadAnalysis(id);
 'https://s.tradingview.com/widgetembed/?'+params.toString();
+
+loadAnalysis(id);
 
 document.querySelectorAll('.market-row').forEach(row=>{
 row.classList.toggle('selected',row.dataset.asset===id);
@@ -242,13 +244,17 @@ async function loadAnalysis(id){
  status.textContent='Mengambil data historis...';
  document.getElementById('analysisAsset').textContent=asset.name;
  try{
-  const url='https://api.coingecko.com/api/v3/coins/'+encodeURIComponent(id)+'/market_chart?vs_currency=idr&days=14';
+  const url='https://api.coingecko.com/api/v3/coins/'+encodeURIComponent(id)+'/market_chart?vs_currency=idr&days=365';
   const response=await fetch(url,{headers:{accept:'application/json'}});
   if(!response.ok)throw new Error('Sumber data membalas HTTP '+response.status);
   const data=await response.json();
   const prices=(data.prices||[]).map(p=>Number(p[1])).filter(v=>Number.isFinite(v)&&v>0);
-  if(prices.length<60)throw new Error('Data historis belum cukup untuk indikator');
+  if(prices.length<200)throw new Error('Data harian belum cukup untuk EMA 200');
   const rsi=rsiWilder(prices,14);
+  const ema20=emaSeries(prices,20).at(-1);
+  const ema50=emaSeries(prices,50).at(-1);
+  const ema200=emaSeries(prices,200).at(-1);
+  const latestPrice=prices.at(-1);
   const fast=emaSeries(prices,12),slow=emaSeries(prices,26);
   const macdValues=[];
   for(let i=0;i<prices.length;i++)if(fast[i]!==null&&slow[i]!==null)macdValues.push(fast[i]-slow[i]);
@@ -256,23 +262,29 @@ async function loadAnalysis(id){
   const macd=macdValues.at(-1),signal=signalValues.at(-1);
   const prevMacd=macdValues.at(-2),prevSignal=signalValues.at(-2);
   if(requestId!==analysisRequestId)return;
-  if(!Number.isFinite(rsi)||!Number.isFinite(macd)||!Number.isFinite(signal))throw new Error('Perhitungan indikator tidak valid');
+  if(![rsi,macd,signal,ema20,ema50,ema200,latestPrice].every(Number.isFinite))throw new Error('Perhitungan indikator tidak valid');
   document.getElementById('rsiValue').textContent=rsi.toFixed(2);
   document.getElementById('rsiDescription').textContent=rsi<30?'Oversold (di bawah 30)':rsi>70?'Overbought (di atas 70)':'Zona netral';
   document.getElementById('macdValue').textContent=macd.toFixed(2);
-  document.getElementById('macdDescription').textContent=macd>signal?'MACD di atas garis signal':'MACD di bawah/menyentuh garis signal';
-  let decision='HOLD',reason='Belum ada konfirmasi gabungan RSI dan MACD';
-  if(rsi<35&&macd>signal&&prevMacd<=prevSignal){decision='BUY';reason='MACD bullish cross dan RSI belum overbought';}
-  else if(rsi>65&&macd<signal&&prevMacd>=prevSignal){decision='SELL';reason='MACD bearish cross dan RSI relatif tinggi';}
+  document.getElementById('macdDescription').textContent=(macd>signal?'MACD di atas':'MACD di bawah/menyentuh')+' garis signal · histogram '+(macd-signal>=0?'+':'')+(macd-signal).toFixed(2);
+  const emaBull=latestPrice>ema20&&ema20>ema50&&ema50>ema200;
+  const emaBear=latestPrice<ema20&&ema20<ema50&&ema50<ema200;
+  document.getElementById('emaTrendValue').textContent=emaBull?'NAIK':emaBear?'TURUN':'CAMPURAN';
+  document.getElementById('emaTrendDescription').textContent='Harga '+(latestPrice>=ema20?'di atas':'di bawah')+' EMA20 · EMA20 '+(ema20>=ema50?'di atas':'di bawah')+' EMA50 · EMA50 '+(ema50>=ema200?'di atas':'di bawah')+' EMA200';
+  let decision='HOLD',reason='Belum ada konfirmasi gabungan RSI, MACD, dan tren EMA';
+  if(rsi<35&&macd>signal&&prevMacd<=prevSignal&&emaBull){decision='BUY';reason='Bullish cross MACD, RSI belum overbought, dan tren EMA naik';}
+  else if(rsi>65&&macd<signal&&prevMacd>=prevSignal&&emaBear){decision='SELL';reason='Bearish cross MACD, RSI relatif tinggi, dan tren EMA turun';}
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
-  status.textContent='Diperbarui '+new Date().toLocaleString('id-ID')+' · data 14 hari';
+  status.textContent='Diperbarui '+new Date().toLocaleString('id-ID')+' · data historis 365 hari';
  }catch(error){
   if(requestId!==analysisRequestId)return;
   status.textContent='Analisis tidak tersedia: '+error.message;
   document.getElementById('rsiValue').textContent='—';
   document.getElementById('macdValue').textContent='—';
+  document.getElementById('emaTrendValue').textContent='—';
+  document.getElementById('emaTrendDescription').textContent='Data EMA belum tersedia';
   document.getElementById('signalValue').textContent='—';
   document.getElementById('signalDescription').textContent='Coba lagi nanti';
  }
@@ -284,8 +296,8 @@ function calculateRisk(){
  const stop=Number(document.getElementById('stopPercent').value);
  const direction=document.getElementById('tradeDirection').value;
  const out=document.getElementById('riskResult');
- if(![capital,entry,risk,stop].every(Number.isFinite)||capital<=0||entry<=0||risk<=0||risk>5||stop<=0||stop>50){
-  out.textContent='Input tidak valid. Modal dan harga harus positif; risiko maksimal 5% dan jarak Stop Loss maksimal 50%.';
+ if(![capital,entry,risk,stop].every(Number.isFinite)||capital<=0||entry<=0||risk<=0||risk>5||stop<=0||stop>49){
+  out.textContent='Input tidak valid. Modal dan harga harus positif; risiko maksimal 5% dan jarak Stop Loss maksimal 49%.';
   return;
  }
  const maxLoss=capital*risk/100;
@@ -295,9 +307,10 @@ function calculateRisk(){
  const quantity=position/entry;
  const stopPrice=direction==='long'?entry*(1-stop/100):entry*(1+stop/100);
  const targetPrice=direction==='long'?entry*(1+2*stop/100):entry*(1-2*stop/100);
+ const potentialProfit=quantity*Math.abs(targetPrice-entry);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
  const capNote=theoreticalPosition>capital?'Ukuran posisi dibatasi sebesar modal (tanpa leverage). ':'';
- out.textContent=capNote+'Nilai posisi: '+fmt(position)+' · Jumlah aset: '+quantity.toFixed(8)+' · Risiko perkiraan: '+fmt(actualRisk)+' · Stop Loss: '+fmt(stopPrice)+' · Target 1:2: '+fmt(targetPrice)+'. Belum termasuk biaya, slippage, pajak, dan risiko gap.';
+ out.textContent=capNote+'Nilai posisi: '+fmt(position)+' · Jumlah aset: '+quantity.toFixed(8)+' · Risiko perkiraan: '+fmt(actualRisk)+' · Stop Loss: '+fmt(stopPrice)+' · Target 1:2: '+fmt(targetPrice)+' · Potensi hasil kotor pada target: '+fmt(potentialProfit)+'. Belum termasuk biaya, slippage, pajak, dan risiko gap.';
 }
 function resetRisk(){
  document.getElementById('riskCapital').value=1000000;
