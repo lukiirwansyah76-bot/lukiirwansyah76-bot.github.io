@@ -27,7 +27,7 @@ button.secondary{background:#172d49;color:var(--text);border:1px solid var(--lin
 .table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:13px}
 table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
 th{color:var(--muted);font-weight:600}td{color:var(--text)}.coin{font-weight:bold}.symbol{color:var(--muted);margin-left:6px}
-.up{color:var(--green)}.down{color:var(--red)}
+.up{color:var(--green)}.down{color:var(--red)}.muted{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
 .locked{opacity:.85}.locked h3{margin-top:0}.tag{font-size:11px;color:#ffd27a;border:1px solid #735b2b;padding:5px 8px;border-radius:20px}
 .notice{margin-top:20px;padding:15px;border-left:3px solid var(--cyan);background:#0c2039;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.6}
@@ -180,6 +180,26 @@ const rupiah = n => new Intl.NumberFormat('id-ID',{
 style:'currency',currency:'IDR',maximumFractionDigits:0
 }).format(Number(n)||0);
 
+function isUsableNumber(value){
+return value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value));
+}
+
+async function fetchJsonWithTimeout(url,options={},timeoutMs=15000){
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),timeoutMs);
+try{
+const response=await fetch(url,{...options,signal:controller.signal});
+if(!response.ok){
+if(response.status===429)throw new Error('Batas permintaan CoinGecko tercapai. Tunggu sebentar sebelum mencoba lagi.');
+throw new Error('HTTP '+response.status+' dari CoinGecko');
+}
+return await response.json();
+}catch(error){
+if(error.name==='AbortError')throw new Error('Permintaan data melewati batas waktu 15 detik. Coba lagi nanti.');
+throw error;
+}finally{clearTimeout(timer);}
+}
+
 function makeCell(value, className){
 const cell=document.createElement('td');
 cell.textContent=value;
@@ -245,10 +265,10 @@ async function loadAnalysis(id){
  document.getElementById('analysisAsset').textContent=asset.name;
  try{
   const url='https://api.coingecko.com/api/v3/coins/'+encodeURIComponent(id)+'/market_chart?vs_currency=idr&days=365';
-  const response=await fetch(url,{headers:{accept:'application/json'}});
-  if(!response.ok)throw new Error('Sumber data membalas HTTP '+response.status);
-  const data=await response.json();
-  const prices=(data.prices||[]).map(p=>Number(p[1])).filter(v=>Number.isFinite(v)&&v>0);
+  const data=await fetchJsonWithTimeout(url,{headers:{accept:'application/json'}});
+  const validPoints=(data.prices||[]).filter(p=>Array.isArray(p)&&isUsableNumber(p[0])&&isUsableNumber(p[1])&&Number(p[1])>0);
+  const prices=validPoints.map(p=>Number(p[1]));
+  const latestPoint=validPoints.at(-1);
   if(prices.length<200)throw new Error('Data harian belum cukup untuk EMA 200');
   const rsi=rsiWilder(prices,14);
   const ema20=emaSeries(prices,20).at(-1);
@@ -277,7 +297,7 @@ async function loadAnalysis(id){
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
-  status.textContent='Diperbarui '+new Date().toLocaleString('id-ID')+' · data historis 365 hari';
+  status.textContent='Data terakhir '+new Date(Number(latestPoint[0])).toLocaleString('id-ID')+' · histori hingga 365 hari';
  }catch(error){
   if(requestId!==analysisRequestId)return;
   status.textContent='Analisis tidak tersedia: '+error.message;
@@ -335,16 +355,10 @@ const url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=idr&ids='
 +encodeURIComponent(ids)
 +'&order=market_cap_desc&per_page=10&page=1&sparkline=false';
 
-const response=await fetch(url,{
+const data=await fetchJsonWithTimeout(url,{
 headers:{accept:'application/json'},
 cache:'no-store'
 });
-
-if(!response.ok){
-throw new Error('HTTP '+response.status+' dari CoinGecko');
-}
-
-const data=await response.json();
 if(requestId!==marketRequestId)return;
 
 if(!Array.isArray(data)||!data.length){
@@ -357,7 +371,8 @@ data.forEach(coin=>{
 const asset=ASSETS.find(a=>a.id===coin.id);
 if(!asset) return;
 
-const change=Number(coin.price_change_percentage_24h||0);
+const changeValid=isUsableNumber(coin.price_change_percentage_24h);
+const change=changeValid?Number(coin.price_change_percentage_24h):NaN;
 const row=document.createElement('tr');
 row.className='market-row';
 row.dataset.asset=asset.id;
@@ -379,12 +394,12 @@ assetCell.appendChild(pick);
 
 row.append(
 assetCell,
-makeCell(Number.isFinite(Number(coin.current_price))?rupiah(coin.current_price):'—'),
+makeCell(isUsableNumber(coin.current_price)?rupiah(coin.current_price):'—'),
 makeCell(
-Number.isFinite(Number(coin.price_change_percentage_24h))?((change>=0?'+':'')+change.toFixed(2)+'%'):'—',
-Number.isFinite(Number(coin.price_change_percentage_24h))?(change>=0?'up':'down'):'muted'
+changeValid?((change>=0?'+':'')+change.toFixed(2)+'%'):'—',
+changeValid?(change>=0?'up':'down'):'muted'
 ),
-makeCell(Number.isFinite(Number(coin.market_cap))?rupiah(coin.market_cap):'—')
+makeCell(isUsableNumber(coin.market_cap)?rupiah(coin.market_cap):'—')
 );
 
 row.addEventListener('click',event=>{
@@ -407,7 +422,7 @@ document.getElementById('updated').textContent=
 'Update: '+new Date().toLocaleString('id-ID');
 
 status.textContent=
-'Data berhasil dimuat. Pilih aset untuk melihat grafik.';
+'Data berhasil dimuat ('+rows.children.length+'/'+ASSETS.length+' aset). Pilih aset untuk melihat grafik.';
 
 selectAsset(selectedAsset);
 
