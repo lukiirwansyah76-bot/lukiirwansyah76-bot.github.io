@@ -1,17 +1,24 @@
 {
   "id": "/",
-  "name": "LUKI DIGITAL VISION",
-  "short_name": "LUKI DIGITAL VISION",
-  "description": "Belajar Web3, blockchain, crypto, dan teknologi digital bersama LUKI DIGITAL VISION.",
+  "name": "WEB3 VISION",
+  "short_name": "WEB3 VISION",
+  "description": "Aplikasi Web3, blockchain, edukasi crypto, dan inovasi digital dari LUKI DIGITAL VISION.",
   "lang": "id",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#071326",
   "theme_color": "#071326",
-  "categories": ["education", "news", "technology"],
+  "categories": [
+    "education",
+    "news",
+    "technology"
+  ],
   "icons": [
     {
       "src": "/assets/web3-vision-icon.svg",
