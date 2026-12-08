@@ -212,6 +212,7 @@ return cell;
 function selectAsset(id){
 const asset=ASSETS.find(a=>a.id===id);
 if(!asset) return;
+const assetChanged=id!==selectedAsset;
 
 selectedAsset=id;
 document.getElementById('chartAsset').textContent=
@@ -233,9 +234,11 @@ document.getElementById('tradingChart').src=
 loadAnalysis(id);
 const marketPrice=latestMarketPrices[id];
 if(Number.isFinite(marketPrice)&&marketPrice>0){
- document.getElementById('entryPrice').value=String(marketPrice);
  document.getElementById('riskAssetLabel').textContent='('+asset.name+' · '+asset.symbol+')';
- riskPriceManuallyEdited=false;
+ if(assetChanged||!riskPriceManuallyEdited){
+  document.getElementById('entryPrice').value=String(marketPrice);
+  riskPriceManuallyEdited=false;
+ }
 }
 
 document.querySelectorAll('.market-row').forEach(row=>{
