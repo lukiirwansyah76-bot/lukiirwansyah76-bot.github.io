@@ -44,6 +44,17 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 
 #status{font-size:12px;color:var(--muted)}
 @media(max-width:600px){h1{font-size:25px}.hero{padding:19px}}
+
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.analysis-card{background:#0d1d35;border:1px solid #1b3555;border-radius:12px;padding:15px;min-width:0}
+.analysis-card small{display:block;color:#91a9c4;line-height:1.5}
+.analysis-card strong{display:block;font-size:21px;margin:7px 0;overflow-wrap:anywhere}
+.signal-buy{color:#32d69a}.signal-sell{color:#ff7185}.signal-hold{color:#ffd27a}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.calc-grid label{display:block;color:#91a9c4;font-size:13px}
+.calc-grid input,.calc-grid select{width:100%;margin-top:7px;padding:12px;border:1px solid #1b3555;border-radius:8px;background:#071326;color:#eaf5ff}
+.result-box{margin-top:15px;padding:16px;background:#0c2039;border-radius:10px;line-height:1.8;overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -94,6 +105,36 @@ loading="lazy" allowfullscreen></iframe>
 </div>
 <p class="notice">Grafik berasal dari TradingView menggunakan pasangan USDT. Harganya dapat berbeda dari referensi IDR pada tabel.</p>
 </section>
+
+<section id="technical-analysis">
+<div class="section-title"><h2>Analisis Teknikal</h2><span class="tag">RSI 14 · MACD 12/26/9</span></div>
+<div class="panel">
+<div class="chart-head"><strong id="analysisAsset">Bitcoin</strong><span id="analysisStatus">Menunggu data historis...</span></div>
+<div class="analysis-grid">
+<div class="analysis-card"><small>RSI (14)</small><strong id="rsiValue">—</strong><small id="rsiDescription">Belum tersedia</small></div>
+<div class="analysis-card"><small>MACD</small><strong id="macdValue">—</strong><small id="macdDescription">Belum tersedia</small></div>
+<div class="analysis-card"><small>Indikasi teknikal</small><strong id="signalValue" class="signal-hold">—</strong><small id="signalDescription">Menunggu analisis</small></div>
+</div>
+<div class="actions"><button type="button" onclick="loadAnalysis(selectedAsset)">↻ Analisis Ulang</button></div>
+<p class="notice">Indikator dihitung dari data historis CoinGecko. Sinyal otomatis hanya alat bantu analisis, bukan kepastian arah harga atau instruksi transaksi.</p>
+</div>
+</section>
+<section id="risk-calculator">
+<div class="section-title"><h2>Kalkulator Risiko Trading</h2><span class="tag">Simulasi posisi</span></div>
+<div class="panel">
+<p>Hitung ukuran posisi berdasarkan modal dan batas kerugian yang direncanakan.</p>
+<div class="calc-grid">
+<label>Modal (IDR)<input id="riskCapital" type="number" min="1" value="1000000"></label>
+<label>Harga masuk (IDR)<input id="entryPrice" type="number" min="1" placeholder="Contoh: 1500000000"></label>
+<label>Risiko modal (%)<input id="riskPercent" type="number" min="0.1" max="5" step="0.1" value="1"></label>
+<label>Jarak Stop Loss (%)<input id="stopPercent" type="number" min="0.1" max="50" step="0.1" value="3"></label>
+<label>Arah posisi<select id="tradeDirection"><option value="long">Long</option><option value="short">Short</option></select></label>
+</div>
+<div class="actions"><button type="button" onclick="calculateRisk()">Hitung Risiko</button><button type="button" class="secondary" onclick="resetRisk()">Reset</button></div>
+<div class="result-box" id="riskResult" aria-live="polite">Masukkan harga masuk, lalu tekan Hitung Risiko.</div>
+</div>
+</section>
+
 <section id="trade">
     <div class="section-title"><h2>Layanan Trading</h2><span class="tag">Dalam pengembangan</span></div>
     <div class="grid">
@@ -164,11 +205,107 @@ locale:'id'
 });
 
 document.getElementById('tradingChart').src=
+loadAnalysis(id);
 'https://s.tradingview.com/widgetembed/?'+params.toString();
 
 document.querySelectorAll('.market-row').forEach(row=>{
 row.classList.toggle('selected',row.dataset.asset===id);
 });
+}
+
+
+let analysisRequestId=0;
+function emaSeries(values,period){
+ const out=new Array(values.length).fill(null);
+ if(values.length<period)return out;
+ const k=2/(period+1);
+ let prev=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+ out[period-1]=prev;
+ for(let i=period;i<values.length;i++){prev=values[i]*k+prev*(1-k);out[i]=prev;}
+ return out;
+}
+function rsiWilder(values,period=14){
+ if(values.length<=period)return null;
+ let gain=0,loss=0;
+ for(let i=1;i<=period;i++){const d=values[i]-values[i-1];if(d>0)gain+=d;else loss-=d;}
+ let avgGain=gain/period,avgLoss=loss/period;
+ for(let i=period+1;i<values.length;i++){const d=values[i]-values[i-1];avgGain=(avgGain*(period-1)+Math.max(d,0))/period;avgLoss=(avgLoss*(period-1)+Math.max(-d,0))/period;}
+ if(avgLoss===0)return avgGain===0?50:100;
+ if(avgGain===0)return 0;
+ return 100-100/(1+avgGain/avgLoss);
+}
+async function loadAnalysis(id){
+ const requestId=++analysisRequestId;
+ const asset=ASSETS.find(a=>a.id===id);
+ if(!asset)return;
+ const status=document.getElementById('analysisStatus');
+ status.textContent='Mengambil data historis...';
+ document.getElementById('analysisAsset').textContent=asset.name;
+ try{
+  const url='https://api.coingecko.com/api/v3/coins/'+encodeURIComponent(id)+'/market_chart?vs_currency=idr&days=14';
+  const response=await fetch(url,{headers:{accept:'application/json'}});
+  if(!response.ok)throw new Error('Sumber data membalas HTTP '+response.status);
+  const data=await response.json();
+  const prices=(data.prices||[]).map(p=>Number(p[1])).filter(v=>Number.isFinite(v)&&v>0);
+  if(prices.length<60)throw new Error('Data historis belum cukup untuk indikator');
+  const rsi=rsiWilder(prices,14);
+  const fast=emaSeries(prices,12),slow=emaSeries(prices,26);
+  const macdValues=[];
+  for(let i=0;i<prices.length;i++)if(fast[i]!==null&&slow[i]!==null)macdValues.push(fast[i]-slow[i]);
+  const signalValues=emaSeries(macdValues,9);
+  const macd=macdValues.at(-1),signal=signalValues.at(-1);
+  const prevMacd=macdValues.at(-2),prevSignal=signalValues.at(-2);
+  if(requestId!==analysisRequestId)return;
+  if(!Number.isFinite(rsi)||!Number.isFinite(macd)||!Number.isFinite(signal))throw new Error('Perhitungan indikator tidak valid');
+  document.getElementById('rsiValue').textContent=rsi.toFixed(2);
+  document.getElementById('rsiDescription').textContent=rsi<30?'Oversold (di bawah 30)':rsi>70?'Overbought (di atas 70)':'Zona netral';
+  document.getElementById('macdValue').textContent=macd.toFixed(2);
+  document.getElementById('macdDescription').textContent=macd>signal?'MACD di atas garis signal':'MACD di bawah/menyentuh garis signal';
+  let decision='HOLD',reason='Belum ada konfirmasi gabungan RSI dan MACD';
+  if(rsi<35&&macd>signal&&prevMacd<=prevSignal){decision='BUY';reason='MACD bullish cross dan RSI belum overbought';}
+  else if(rsi>65&&macd<signal&&prevMacd>=prevSignal){decision='SELL';reason='MACD bearish cross dan RSI relatif tinggi';}
+  const el=document.getElementById('signalValue');
+  el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
+  document.getElementById('signalDescription').textContent=reason;
+  status.textContent='Diperbarui '+new Date().toLocaleString('id-ID')+' · data 14 hari';
+ }catch(error){
+  if(requestId!==analysisRequestId)return;
+  status.textContent='Analisis tidak tersedia: '+error.message;
+  document.getElementById('rsiValue').textContent='—';
+  document.getElementById('macdValue').textContent='—';
+  document.getElementById('signalValue').textContent='—';
+  document.getElementById('signalDescription').textContent='Coba lagi nanti';
+ }
+}
+function calculateRisk(){
+ const capital=Number(document.getElementById('riskCapital').value);
+ const entry=Number(document.getElementById('entryPrice').value);
+ const risk=Number(document.getElementById('riskPercent').value);
+ const stop=Number(document.getElementById('stopPercent').value);
+ const direction=document.getElementById('tradeDirection').value;
+ const out=document.getElementById('riskResult');
+ if(![capital,entry,risk,stop].every(Number.isFinite)||capital<=0||entry<=0||risk<=0||risk>5||stop<=0||stop>50){
+  out.textContent='Input tidak valid. Modal dan harga harus positif; risiko maksimal 5% dan jarak Stop Loss maksimal 50%.';
+  return;
+ }
+ const maxLoss=capital*risk/100;
+ const theoreticalPosition=maxLoss/(stop/100);
+ const position=Math.min(capital,theoreticalPosition);
+ const actualRisk=position*stop/100;
+ const quantity=position/entry;
+ const stopPrice=direction==='long'?entry*(1-stop/100):entry*(1+stop/100);
+ const targetPrice=direction==='long'?entry*(1+2*stop/100):entry*(1-2*stop/100);
+ const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+ const capNote=theoreticalPosition>capital?'Ukuran posisi dibatasi sebesar modal (tanpa leverage). ':'';
+ out.textContent=capNote+'Nilai posisi: '+fmt(position)+' · Jumlah aset: '+quantity.toFixed(8)+' · Risiko perkiraan: '+fmt(actualRisk)+' · Stop Loss: '+fmt(stopPrice)+' · Target 1:2: '+fmt(targetPrice)+'. Belum termasuk biaya, slippage, pajak, dan risiko gap.';
+}
+function resetRisk(){
+ document.getElementById('riskCapital').value=1000000;
+ document.getElementById('entryPrice').value='';
+ document.getElementById('riskPercent').value=1;
+ document.getElementById('stopPercent').value=3;
+ document.getElementById('tradeDirection').value='long';
+ document.getElementById('riskResult').textContent='Masukkan harga masuk, lalu tekan Hitung Risiko.';
 }
 
 async function loadMarket(){
