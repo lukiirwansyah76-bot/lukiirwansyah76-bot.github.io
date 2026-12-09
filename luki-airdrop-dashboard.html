@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="Dashboard anggota LUKI AIRDROP untuk profil, misi komunitas, pengiriman bukti, dan referral.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/luki-airdrop-dashboard.html">
+<title>Member Dashboard — LUKI AIRDROP</title>
+<style>
+:root{color-scheme:dark;--bg:#071326;--panel:#0d2039;--panel2:#102b49;--line:#1b4565;--cyan:#39dcff;--text:#f4f8ff;--muted:#b9c8d9;--gold:#f2c879;--red:#ff9d9d;--green:#8be0b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -12%,#17436a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{width:min(1000px,92%);margin:auto}header{border-bottom:1px solid var(--line);background:#071326ed}.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;letter-spacing:1px;color:var(--cyan);text-decoration:none}.nav a{color:var(--muted);text-decoration:none;font-size:13px}.hero{padding:38px 0 22px}.eyebrow{color:var(--cyan);letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:8px 0}.muted{color:var(--muted)}.notice{border:1px solid #7c6330;background:#2b2417;color:#ffe2a8;padding:12px 15px;border-radius:12px;font-size:13px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.card h2{font-size:18px;margin:0 0 12px;color:var(--cyan)}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,textarea,select{width:100%;background:#07182d;color:var(--text);border:1px solid #28516f;border-radius:9px;padding:11px;font:inherit}textarea{min-height:75px;resize:vertical}button,.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--cyan);color:#04111f;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin-top:10px}button.secondary,.btn.secondary{background:#183653;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.status{font-size:12px;color:var(--muted);padding:3px 8px;border:1px solid var(--line);border-radius:99px}.mission{border-top:1px solid var(--line);padding:13px 0}.mission:first-child{border-top:0}.mission h3{margin:0 0 4px;font-size:16px}.mission p{margin:4px 0;color:var(--muted);font-size:13px}.message{margin:12px 0;padding:10px 12px;border-radius:9px;background:#102b49;color:var(--muted);font-size:13px;white-space:pre-wrap}.message.error{color:var(--red);border:1px solid #793f4c}.message.success{color:var(--green);border:1px solid #28654b}.hidden{display:none!important}.small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.copyline{display:flex;gap:8px;align-items:center}.copyline code{overflow-wrap:anywhere;background:#07182d;padding:8px;border-radius:8px;flex:1}footer{border-top:1px solid var(--line);padding:22px 0;color:#91a6bb;font-size:12px;margin-top:30px}@media(max-width:680px){.grid{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column;padding:12px 0}.hero{padding-top:28px}}
+</style>
+<script src="luki-airdrop-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="luki-airdrop.html">◈ LUKI AIRDROP</a><nav><a href="luki-airdrop.html">Beranda Proyek</a>　<a href="airdrop.html">Airdrop Radar</a>　<a href="index.html">LUKI DIGITAL VISION</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">MEMBER AREA</div><h1>Dashboard Komunitas</h1><p class="muted">Kelola profil, lihat misi aktif, kirim bukti kontribusi, dan gunakan kode referral.</p></section>
+<div id="setupNotice" class="notice">Backend belum dikonfigurasi. Dashboard ini baru dapat digunakan setelah URL dan publishable/anon key dari proyek Supabase khusus LUKI AIRDROP dimasukkan ke file konfigurasi. Jangan gunakan service_role key.</div>
+<section id="authCard" class="card">
+<h2>Masuk atau buat akun</h2>
+<div class="grid">
+<div><h3>Masuk</h3><form id="loginForm"><label>Email</label><input id="loginEmail" type="email" autocomplete="email" required><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button type="submit">Masuk</button></form></div>
+<div><h3>Daftar anggota</h3><form id="signupForm"><label>Nama tampilan</label><input id="signupName" maxlength="40" required><label>Email</label><input id="signupEmail" type="email" autocomplete="email" required><label>Password (minimal 8 karakter)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required><button type="submit">Buat akun</button></form></div>
+</div><div id="authMessage" class="message" aria-live="polite">Status: menunggu konfigurasi backend.</div>
+</section>
+<section id="memberArea" class="hidden">
+<div class="row" style="justify-content:space-between;margin:16px 0"><div><strong id="memberEmail"></strong><div class="small">Akun anggota LUKI AIRDROP</div></div><button id="logoutBtn" class="secondary">Keluar</button></div>
+<div class="grid">
+<section class="card"><h2>Profil & referral</h2><label>Nama tampilan</label><div class="row"><input id="displayName" maxlength="40"><button id="saveProfileBtn">Simpan</button></div><label>Kode referral Anda</label><div class="copyline"><code id="myReferral">—</code><button id="copyReferralBtn" class="secondary">Salin</button></div><label>Masukkan kode undangan</label><input id="claimCode" placeholder="Contoh: LUKI-AB12CD34"><button id="claimReferralBtn">Klaim referral</button><div id="profileMessage" class="message" aria-live="polite"></div></section>
+<section class="card"><h2>Ringkasan aktivitas</h2><p class="muted">Status pengiriman misi Anda:</p><div id="activitySummary">Memuat…</div><p class="small">Poin atau status misi bukan jaminan token, uang, maupun reward.</p></section>
+</div>
+<div class="grid">
+<section class="card"><h2>Misi aktif</h2><div id="missionList"><p class="muted">Memuat misi…</p></div></section>
+<section class="card"><h2>Riwayat pengiriman</h2><div id="submissionList"><p class="muted">Memuat riwayat…</p></div></section>
+</div>
+</section>
+<div id="globalMessage" class="message" aria-live="polite"></div>
+</main>
+<footer><div class="wrap">◈ LUKI AIRDROP · Learn • Contribute • Grow<br>Jangan pernah membagikan seed phrase, private key, OTP, atau password kepada siapa pun. Hubungi <a href="mailto:Webvision103@gmail.com" style="color:var(--cyan)">tim LUKI</a> jika menemukan masalah keamanan.</div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const say = (id, text, kind='') => { const el=$(id); el.textContent=text; el.className='message '+kind; };
+  const cfg = window.LUKI_AIRDROP_CONFIG || {};
+  const ready = !!(window.supabase && cfg.supabaseUrl && cfg.supabaseAnonKey);
+  $('setupNotice').classList.toggle('hidden', ready);
+  const authCard=$('authCard'), memberArea=$('memberArea');
+  let client=null, currentUser=null, missions=[];
+  if (!ready) {
+    $('loginForm').querySelector('button').disabled=true;
+    $('signupForm').querySelector('button').disabled=true;
+    say('authMessage','Backend belum aktif. Konfigurasikan URL dan publishable/anon key Supabase khusus LUKI AIRDROP.','error');
+    return;
+  }
+  client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+  const fail = (id,err) => say(id,err?.message || String(err),'error');
+  async function ensureProfile(user, name) {
+    let {data,error}=await client.from('luki_airdrop_profiles').select('*').eq('user_id',user.id).maybeSingle();
+    if(error) throw error;
+    if(!data){
+      const payload={user_id:user.id,display_name:(name || user.user_metadata?.display_name || user.email?.split('@')[0] || 'Member').slice(0,40)};
+      const inserted=await client.from('luki_airdrop_profiles').insert(payload).select('*').single();
+      if(inserted.error) throw inserted.error;
+      data=inserted.data;
+    }
+    return data;
+  }
+  async function refresh() {
+    const {data:{user},error}=await client.auth.getUser();
+    if(error) throw error;
+    currentUser=user;
+    authCard.classList.toggle('hidden',!!user);
+    memberArea.classList.toggle('hidden',!user);
+    if(!user) return;
+    $('memberEmail').textContent=user.email || 'Anggota';
+    const profile=await ensureProfile(user);
+    $('displayName').value=profile.display_name;
+    $('myReferral').textContent=profile.referral_code;
+    await Promise.all([loadMissions(),loadSubmissions(),loadReferrals()]);
+  }
+  async function loadMissions() {
+    const {data,error}=await client.from('luki_airdrop_missions').select('id,slug,title,description,category,points,ends_at').eq('status','active').order('created_at',{ascending:false});
+    if(error) throw error;
+    missions=data||[];
+    $('missionList').innerHTML='';
+    if(!missions.length){$('missionList').textContent='Belum ada misi aktif. Misi akan muncul setelah tim meninjau dan mengaktifkannya.';return;}
+    missions.forEach(m=>{
+      const article=document.createElement('article');article.className='mission';
+      const h=document.createElement('h3');h.textContent=m.title;
+      const p=document.createElement('p');p.textContent=m.description;
+      const meta=document.createElement('div');meta.className='small';meta.textContent='Kategori: '+m.category+' · Nilai poin rancangan: '+m.points;
+      const form=document.createElement('form');form.dataset.mission=String(m.id);
+      const note=document.createElement('textarea');note.placeholder='Catatan kontribusi (opsional)';note.maxLength=1000;
+      const proof=document.createElement('input');proof.type='url';proof.placeholder='URL bukti publik (opsional)';proof.maxLength=500;
+      const btn=document.createElement('button');btn.type='submit';btn.textContent='Kirim bukti';
+      form.append(note,proof,btn);article.append(h,p,meta,form);$('missionList').append(article);
+    });
+  }
+  async function loadSubmissions() {
+    const {data,error}=await client.from('luki_airdrop_submissions').select('id,mission_id,status,note,proof_url,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+    if(error) throw error;
+    const lookup=new Map(missions.map(m=>[m.id,m.title]));
+    $('submissionList').innerHTML='';
+    if(!data?.length){$('submissionList').textContent='Belum ada pengiriman bukti.';return;}
+    data.forEach(s=>{
+      const p=document.createElement('p');p.className='mission';
+      const title=lookup.get(s.mission_id)||('Misi #'+s.mission_id);
+      p.textContent=title+' — '+s.status+' · '+new Date(s.created_at).toLocaleDateString('id-ID');
+      $('submissionList').append(p);
+    });
+    const counts=data.reduce((a,s)=>(a[s.status]=(a[s.status]||0)+1,a),{});
+    $('activitySummary').textContent='Menunggu: '+(counts.pending||0)+' · Disetujui: '+(counts.approved||0)+' · Ditolak: '+(counts.rejected||0);
+  }
+  async function loadReferrals(){
+    const {data,error}=await client.from('luki_airdrop_referrals').select('id,status').eq('referrer_id',currentUser.id);
+    if(error) throw error;
+    const el=document.createElement('p');el.className='small';el.textContent='Referral tercatat: '+(data?.length||0);
+    $('profileMessage').replaceChildren(el);
+  }
+  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();try{const {error}=await client.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;await refresh();say('globalMessage','Berhasil masuk.','success');}catch(err){fail('authMessage',err);}});
+  $('signupForm').addEventListener('submit',async e=>{e.preventDefault();try{const name=$('signupName').value.trim();const {data,error}=await client.auth.signUp({email:$('signupEmail').value.trim(),password:$('signupPassword').value,options:{data:{display_name:name}}});if(error)throw error;if(data.session){await ensureProfile(data.user,name);await refresh();}else{say('authMessage','Pendaftaran diterima. Periksa email untuk verifikasi, lalu masuk kembali.','success');}}catch(err){fail('authMessage',err);}});
+  $('logoutBtn').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){fail('globalMessage',error);return;}await refresh();say('globalMessage','Anda sudah keluar.','success');});
+  $('saveProfileBtn').addEventListener('click',async()=>{try{const name=$('displayName').value.trim();if(!name)throw new Error('Nama tidak boleh kosong.');const {error}=await client.from('luki_airdrop_profiles').update({display_name:name}).eq('user_id',currentUser.id);if(error)throw error;say('profileMessage','Profil berhasil diperbarui.','success');}catch(err){fail('profileMessage',err);}});
+  $('copyReferralBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('myReferral').textContent);say('profileMessage','Kode referral disalin.','success');}catch(_){say('profileMessage','Salin kode secara manual: '+$('myReferral').textContent);}});
+  $('claimReferralBtn').addEventListener('click',async()=>{try{const code=$('claimCode').value.trim();if(!code)throw new Error('Masukkan kode referral.');const {data,error}=await client.rpc('luki_airdrop_claim_referral',{p_referral_code:code});if(error)throw error;say('profileMessage',data||'Referral terkirim untuk ditinjau.','success');$('claimCode').value='';await loadReferrals();}catch(err){fail('profileMessage',err);}});
+  $('missionList').addEventListener('submit',async e=>{if(!e.target.matches('form[data-mission]'))return;e.preventDefault();const form=e.target;try{const id=Number(form.dataset.mission);const note=form.querySelector('textarea').value.trim()||null;const proof=form.querySelector('input').value.trim()||null;const {error}=await client.from('luki_airdrop_submissions').insert({mission_id:id,user_id:currentUser.id,note,proof_url:proof,status:'pending'});if(error)throw error;say('globalMessage','Bukti berhasil dikirim dan menunggu pemeriksaan.','success');await loadSubmissions();}catch(err){fail('globalMessage',err);}});
+  client.auth.onAuthStateChange((_event)=>{refresh().catch(err=>fail('globalMessage',err));});
+  refresh().catch(err=>fail('globalMessage',err));
+})();
+</script>
+</body>
+</html>
