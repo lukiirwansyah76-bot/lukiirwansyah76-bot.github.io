@@ -176,6 +176,7 @@ loading="lazy" allowfullscreen></iframe>
 <div class="analysis-card"><small>MACD</small><strong id="macdValue">—</strong><small id="macdDescription">Belum tersedia</small></div>
 <div class="analysis-card"><small>Tren EMA 20 / 50 / 200</small><strong id="emaTrendValue">—</strong><small id="emaTrendDescription">Menunggu data harian</small></div>
 <div class="analysis-card"><small>Indikasi teknikal</small><strong id="signalValue" class="signal-hold">—</strong><small id="signalDescription">Menunggu analisis</small></div>
+<div class="analysis-card"><small>Skor keselarasan indikator</small><strong id="alignmentScore">—</strong><small id="alignmentDescription">Bukan probabilitas profit</small></div>
 <div class="analysis-card"><small>Konfirmasi indikator</small><strong id="confirmationValue">—</strong><small id="confirmationDescription">Menunggu analisis</small></div>
 <div class="analysis-card"><small>Support 20 hari</small><strong id="supportValue">—</strong><small id="supportDescription">Estimasi dari harga penutupan</small></div>
 <div class="analysis-card"><small>Resistance 20 hari</small><strong id="resistanceValue">—</strong><small id="resistanceDescription">Estimasi dari harga penutupan</small></div>
@@ -403,13 +404,24 @@ async function loadAnalysis(id){
   document.getElementById('volatilityDescription').textContent='Volatilitas harian historis, bukan prediksi';
   document.getElementById('emaTrendValue').textContent=emaBull?'NAIK':emaBear?'TURUN':'CAMPURAN';
   document.getElementById('emaTrendDescription').textContent='Harga '+(latestPrice>=ema20?'di atas':'di bawah')+' EMA20 · EMA20 '+(ema20>=ema50?'di atas':'di bawah')+' EMA50 · EMA50 '+(ema50>=ema200?'di atas':'di bawah')+' EMA200';
-  let decision='HOLD',reason='Belum ada konfirmasi gabungan RSI, MACD, dan tren EMA';
-  if(rsi<35&&macd>signal&&prevMacd<=prevSignal&&emaBull){decision='BUY';reason='Bullish cross MACD, RSI belum overbought, dan tren EMA naik';}
-  else if(rsi>65&&macd<signal&&prevMacd>=prevSignal&&emaBear){decision='SELL';reason='Bearish cross MACD, RSI relatif tinggi, dan tren EMA turun';}
+  const macdHist=macd-signal;
+  const rsiScore=rsi>=50?Math.min(1,(rsi-50)/20):Math.max(-1,(rsi-50)/20);
+  const emaScore=emaBull?1:emaBear?-1:latestPrice>ema20?0.35:latestPrice<ema20?-0.35:0;
+  const macdScore=macdHist>0?Math.min(1,Math.abs(macdHist)/Math.max(Math.abs(macd),Math.abs(signal),1)*8):macdHist<0?-Math.min(1,Math.abs(macdHist)/Math.max(Math.abs(macd),Math.abs(signal),1)*8):0;
+  const crossScore=macd>signal&&prevMacd<=prevSignal?1:macd<signal&&prevMacd>=prevSignal?-1:0;
+  const alignmentRaw=(rsiScore*25)+(emaScore*35)+(macdScore*30)+(crossScore*10);
+  const alignment=Math.round(Math.max(-100,Math.min(100,alignmentRaw)));
+  const alignmentAbs=Math.abs(alignment);
+  const alignmentLabel=alignmentAbs>=70?'Kuat':alignmentAbs>=40?'Sedang':alignmentAbs>=20?'Lemah':'Netral';
+  document.getElementById('alignmentScore').textContent=(alignment>0?'+':'')+alignment+'/100';
+  document.getElementById('alignmentDescription').textContent=alignmentLabel+' · '+(alignment>0?'condong bullish':alignment<0?'condong bearish':'belum dominan')+'; bukan probabilitas profit';
+  let decision='HOLD',reason='Indikator belum cukup selaras untuk sinyal arah';
+  if(alignment>=55&&rsi<70){decision='BUY';reason='Keselarasan bullish cukup kuat; RSI belum masuk zona overbought';}
+  else if(alignment<=-55&&rsi>30){decision='SELL';reason='Keselarasan bearish cukup kuat; RSI belum masuk zona oversold';}
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
-  recordSignal(id,decision,reason);
+  recordSignal(id,decision,reason+' (skor '+alignment+'/100)');
   status.textContent='Data terakhir '+new Date(Number(latestPoint[0])).toLocaleString('id-ID')+' · histori hingga 365 hari';
  }catch(error){
   if(requestId!==analysisRequestId)return;
@@ -420,6 +432,8 @@ async function loadAnalysis(id){
   document.getElementById('emaTrendDescription').textContent='Data EMA belum tersedia';
   document.getElementById('signalValue').textContent='—';
   document.getElementById('signalDescription').textContent='Coba lagi nanti';
+  document.getElementById('alignmentScore').textContent='—';
+  document.getElementById('alignmentDescription').textContent='Data indikator belum tersedia';
   document.getElementById('confirmationValue').textContent='—';
   document.getElementById('confirmationDescription').textContent='Data indikator belum tersedia';
   document.getElementById('supportValue').textContent='—';
