@@ -172,7 +172,7 @@ declare
   v_mission_id bigint;
   v_points integer;
 begin
-  if v_admin is null or (auth.jwt() -> 'app_metadata' ->> 'role') <> 'admin' then
+  if v_admin is null or (auth.jwt() -> 'app_metadata' ->> 'role') is distinct from 'admin' then
     raise exception 'Admin authorization required';
   end if;
   if p_decision not in ('approved','rejected') then
