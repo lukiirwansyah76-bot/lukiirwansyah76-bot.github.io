@@ -609,6 +609,13 @@ function clearSignalHistory(){
 }
 
 let marketRequestId=0;
+function isFreshMarketQuote(coin,maxAgeHours=48){
+ if(!coin||!isUsableNumber(coin.current_price)||Number(coin.current_price)<=0)return false;
+ const updated=Date.parse(coin.last_updated||'');
+ if(!Number.isFinite(updated))return false;
+ const age=Date.now()-updated;
+ return age>=-5*60*1000&&age<=maxAgeHours*60*60*1000;
+}
 async function loadMarket(){
 const requestId=++marketRequestId;
 const status=document.getElementById('status');
@@ -631,10 +638,13 @@ if(requestId!==marketRequestId)return;
 if(!Array.isArray(data)||!data.length){
 throw new Error('Data pasar belum tersedia');
 }
+const freshData=data.filter(coin=>isFreshMarketQuote(coin));
+if(!freshData.length)throw new Error('Semua kuotasi market tidak memiliki timestamp valid atau sudah lebih lama dari 48 jam.');
+Object.keys(latestMarketPrices).forEach(id=>delete latestMarketPrices[id]);
 
 rows.replaceChildren();
 
-data.forEach(coin=>{
+freshData.forEach(coin=>{
 const asset=ASSETS.find(a=>a.id===coin.id);
 if(!asset) return;
 if(isUsableNumber(coin.current_price)&&Number(coin.current_price)>0){latestMarketPrices[asset.id]=Number(coin.current_price);}
@@ -690,11 +700,11 @@ document.getElementById('updated').textContent=
 'Update: '+new Date().toLocaleString('id-ID');
 
 status.textContent=
-'Data berhasil dimuat ('+rows.children.length+'/'+ASSETS.length+' aset). Pilih aset untuk melihat grafik.';
+'Kuotasi valid '+rows.children.length+'/'+ASSETS.length+' aset · pembaruan maksimal 48 jam. Pilih aset untuk analisis.';
 
-renderPerformance(data);
-checkPriceAlerts(data);
-checkMarketMovements(data);
+renderPerformance(freshData);
+checkPriceAlerts(freshData);
+checkMarketMovements(freshData);
 renderWatchlist();
 selectAsset(selectedAsset);
 if(!riskPriceManuallyEdited&&Number.isFinite(latestMarketPrices[selectedAsset])){
