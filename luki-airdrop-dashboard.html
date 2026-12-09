@@ -31,7 +31,7 @@
 <div class="row" style="justify-content:space-between;margin:16px 0"><div><strong id="memberEmail"></strong><div class="small">Akun anggota LUKI AIRDROP</div></div><button id="logoutBtn" class="secondary">Keluar</button></div>
 <div class="grid">
 <section class="card"><h2>Profil & referral</h2><label>Nama tampilan</label><div class="row"><input id="displayName" maxlength="40"><button id="saveProfileBtn">Simpan</button></div><label>Kode referral Anda</label><div class="copyline"><code id="myReferral">—</code><button id="copyReferralBtn" class="secondary">Salin</button></div><label>Masukkan kode undangan</label><input id="claimCode" placeholder="Contoh: LUKI-AB12CD34"><button id="claimReferralBtn">Klaim referral</button><div id="profileMessage" class="message" aria-live="polite"></div></section>
-<section class="card"><h2>Ringkasan aktivitas</h2><p class="muted">Status pengiriman misi Anda:</p><div id="activitySummary">Memuat…</div><p class="small">Poin atau status misi bukan jaminan token, uang, maupun reward.</p></section>
+<section class="card"><h2>Ringkasan aktivitas</h2><p class="muted">Status pengiriman misi Anda:</p><div id="activitySummary">Memuat…</div><p id="pointsSummary" class="small">Poin tercatat: memuat…</p><p class="small">Poin atau status misi bukan jaminan token, uang, maupun reward.</p></section>
 </div>
 <div class="grid">
 <section class="card"><h2>Misi aktif</h2><div id="missionList"><p class="muted">Memuat misi…</p></div></section>
@@ -80,7 +80,7 @@
     const profile=await ensureProfile(user);
     $('displayName').value=profile.display_name;
     $('myReferral').textContent=profile.referral_code;
-    await Promise.all([loadMissions(),loadSubmissions(),loadReferrals()]);
+    await Promise.all([loadMissions(),loadSubmissions(),loadReferrals(),loadLedger()]);
   }
   async function loadMissions() {
     const {data,error}=await client.from('luki_airdrop_missions').select('id,slug,title,description,category,points,ends_at').eq('status','active').order('created_at',{ascending:false});
@@ -115,6 +115,12 @@
     const counts=data.reduce((a,s)=>(a[s.status]=(a[s.status]||0)+1,a),{});
     $('activitySummary').textContent='Menunggu: '+(counts.pending||0)+' · Disetujui: '+(counts.approved||0)+' · Ditolak: '+(counts.rejected||0);
   }
+  async function loadLedger(){
+    const {data,error}=await client.from('luki_airdrop_point_ledger').select('points').eq('user_id',currentUser.id);
+    if(error) throw error;
+    const total=(data||[]).reduce((sum,row)=>sum+Number(row.points||0),0);
+    $('pointsSummary').textContent='Poin tercatat: '+total+' (catatan aktivitas, bukan nilai uang/token)';
+  }
   async function loadReferrals(){
     const {data,error}=await client.from('luki_airdrop_referrals').select('id,status').eq('referrer_id',currentUser.id);
     if(error) throw error;
@@ -127,7 +133,7 @@
   $('saveProfileBtn').addEventListener('click',async()=>{try{const name=$('displayName').value.trim();if(!name)throw new Error('Nama tidak boleh kosong.');const {error}=await client.from('luki_airdrop_profiles').update({display_name:name}).eq('user_id',currentUser.id);if(error)throw error;say('profileMessage','Profil berhasil diperbarui.','success');}catch(err){fail('profileMessage',err);}});
   $('copyReferralBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('myReferral').textContent);say('profileMessage','Kode referral disalin.','success');}catch(_){say('profileMessage','Salin kode secara manual: '+$('myReferral').textContent);}});
   $('claimReferralBtn').addEventListener('click',async()=>{try{const code=$('claimCode').value.trim();if(!code)throw new Error('Masukkan kode referral.');const {data,error}=await client.rpc('luki_airdrop_claim_referral',{p_referral_code:code});if(error)throw error;say('profileMessage',data||'Referral terkirim untuk ditinjau.','success');$('claimCode').value='';await loadReferrals();}catch(err){fail('profileMessage',err);}});
-  $('missionList').addEventListener('submit',async e=>{if(!e.target.matches('form[data-mission]'))return;e.preventDefault();const form=e.target;try{const id=Number(form.dataset.mission);const note=form.querySelector('textarea').value.trim()||null;const proof=form.querySelector('input').value.trim()||null;const {error}=await client.from('luki_airdrop_submissions').insert({mission_id:id,user_id:currentUser.id,note,proof_url:proof,status:'pending'});if(error)throw error;say('globalMessage','Bukti berhasil dikirim dan menunggu pemeriksaan.','success');await loadSubmissions();}catch(err){fail('globalMessage',err);}});
+  $('missionList').addEventListener('submit',async e=>{if(!e.target.matches('form[data-mission]'))return;e.preventDefault();const form=e.target;try{const id=Number(form.dataset.mission);const note=form.querySelector('textarea').value.trim()||null;const proof=form.querySelector('input').value.trim()||null;const {error}=await client.from('luki_airdrop_submissions').insert({mission_id:id,user_id:currentUser.id,note,proof_url:proof,status:'pending'});if(error)throw error;say('globalMessage','Bukti berhasil dikirim dan menunggu pemeriksaan.','success');await Promise.all([loadSubmissions(),loadLedger()]);}catch(err){fail('globalMessage',err);}});
   client.auth.onAuthStateChange((_event)=>{refresh().catch(err=>fail('globalMessage',err));});
   refresh().catch(err=>fail('globalMessage',err));
 })();
