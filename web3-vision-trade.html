@@ -181,6 +181,7 @@ loading="lazy" allowfullscreen></iframe>
 <div class="analysis-card"><small>Support 20 hari</small><strong id="supportValue">—</strong><small id="supportDescription">Estimasi dari harga penutupan</small></div>
 <div class="analysis-card"><small>Resistance 20 hari</small><strong id="resistanceValue">—</strong><small id="resistanceDescription">Estimasi dari harga penutupan</small></div>
 <div class="analysis-card"><small>Volatilitas 30 hari</small><strong id="volatilityValue">—</strong><small id="volatilityDescription">Simpangan baku return harian</small></div>
+<div class="analysis-card"><small>Filter risiko pasar</small><strong id="marketRiskValue">—</strong><small id="marketRiskDescription">Menunggu data volatilitas</small></div>
 </div>
 <div class="actions"><button type="button" onclick="loadAnalysis(selectedAsset)">↻ Analisis Ulang</button></div>
 <p class="notice">RSI, MACD, dan EMA dihitung dari data historis harian CoinGecko (hingga 365 hari). Jika data historis tidak cukup atau API gagal, sinyal tidak ditampilkan. Sinyal otomatis hanya alat bantu analisis, bukan kepastian arah harga atau instruksi transaksi.</p>
@@ -418,6 +419,11 @@ async function loadAnalysis(id){
   let decision='HOLD',reason='Indikator belum cukup selaras untuk sinyal arah';
   if(alignment>=55&&rsi<70){decision='BUY';reason='Keselarasan bullish cukup kuat; RSI belum masuk zona overbought';}
   else if(alignment<=-55&&rsi>30){decision='SELL';reason='Keselarasan bearish cukup kuat; RSI belum masuk zona oversold';}
+  const riskLevel=dailyVolatility>=8?'TINGGI':dailyVolatility>=5?'MENINGKAT':dailyVolatility>=3?'SEDANG':'RELATIF RENDAH';
+  const riskDetail=dailyVolatility>=8?'Volatilitas ekstrem untuk filter ini; sinyal BUY/SELL ditahan':dailyVolatility>=5?'Pergerakan besar; kurangi ukuran posisi dan periksa Stop Loss':dailyVolatility>=3?'Risiko pergerakan sedang; tetap gunakan batas risiko':'Volatilitas historis relatif rendah; risiko tetap ada';
+  document.getElementById('marketRiskValue').textContent=riskLevel;
+  document.getElementById('marketRiskDescription').textContent=riskDetail+' · batas filter 8%';
+  if(dailyVolatility>=8){decision='HOLD';reason='Sinyal arah ditahan karena volatilitas historis 30 hari mencapai '+dailyVolatility.toFixed(2)+'% per hari';}
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
@@ -439,6 +445,8 @@ async function loadAnalysis(id){
   document.getElementById('supportValue').textContent='—';
   document.getElementById('resistanceValue').textContent='—';
   document.getElementById('volatilityValue').textContent='—';
+  document.getElementById('marketRiskValue').textContent='—';
+  document.getElementById('marketRiskDescription').textContent='Data volatilitas belum tersedia';
  }
 }
 document.getElementById('entryPrice').addEventListener('input',()=>{riskPriceManuallyEdited=true;});
