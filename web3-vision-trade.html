@@ -198,6 +198,7 @@ loading="lazy" allowfullscreen></iframe>
 <label>Harga masuk <span id="riskAssetLabel">(Bitcoin · BTC)</span><input id="entryPrice" type="number" min="0.00000001" step="any" placeholder="Otomatis dari harga market"></label>
 <label>Risiko modal (%)<input id="riskPercent" type="number" min="0.1" max="5" step="0.1" value="1"></label>
 <label>Jarak Stop Loss (%)<input id="stopPercent" type="number" min="0.1" max="49" step="0.1" value="3"></label>
+<div class="notice" style="grid-column:1/-1"><span id="adaptiveStopHint">Rekomendasi adaptif menunggu analisis volatilitas aset.</span><div class="actions"><button type="button" class="secondary" onclick="applyAdaptiveStop()">Gunakan rekomendasi Stop Loss</button></div></div>
 <label>Target Risk/Reward<input id="riskReward" type="number" min="1" max="5" step="0.1" value="2"></label>
 <label>Biaya + slippage pulang-pergi (%)<input id="tradeFriction" type="number" min="0" max="10" step="0.01" value="0.2"></label>
 <label>Arah posisi<select id="tradeDirection"><option value="long">Long</option><option value="short">Short</option></select></label>
@@ -248,6 +249,7 @@ const ASSETS = [
 let selectedAsset = 'bitcoin';
 const latestMarketPrices = Object.create(null);
 let riskPriceManuallyEdited = false;
+const analysisVolatilityByAsset=Object.create(null);
 
 const rupiah = n => new Intl.NumberFormat('id-ID',{
 style:'currency',currency:'IDR',maximumFractionDigits:0
@@ -381,6 +383,7 @@ async function loadAnalysis(id){
   for(let i=1;i<recent31.length;i++)dailyReturns.push((recent31[i]/recent31[i-1])-1);
   const meanReturn=dailyReturns.reduce((a,b)=>a+b,0)/dailyReturns.length;
   const dailyVolatility=Math.sqrt(dailyReturns.reduce((sum,value)=>sum+Math.pow(value-meanReturn,2),0)/dailyReturns.length)*100;
+  analysisVolatilityByAsset[id]=dailyVolatility;
   const fast=emaSeries(prices,12),slow=emaSeries(prices,26);
   const macdValues=[];
   for(let i=0;i<prices.length;i++)if(fast[i]!==null&&slow[i]!==null)macdValues.push(fast[i]-slow[i]);
@@ -465,6 +468,7 @@ async function loadAnalysis(id){
   document.getElementById('supportValue').textContent='—';
   document.getElementById('resistanceValue').textContent='—';
   document.getElementById('volatilityValue').textContent='—';
+  delete analysisVolatilityByAsset[id];
   document.getElementById('marketRiskValue').textContent='—';
   document.getElementById('marketRiskDescription').textContent='Data volatilitas belum tersedia';
   document.getElementById('marketRegimeValue').textContent='—';
@@ -475,6 +479,17 @@ async function loadAnalysis(id){
 }
 document.getElementById('entryPrice').addEventListener('input',()=>{riskPriceManuallyEdited=true;});
 
+function applyAdaptiveStop(){
+ const volatility=analysisVolatilityByAsset[selectedAsset];
+ const hint=document.getElementById('adaptiveStopHint');
+ if(!Number.isFinite(volatility)||volatility<=0){
+  hint.textContent='Belum ada volatilitas valid untuk aset ini. Jalankan analisis terlebih dahulu.';
+  return;
+ }
+ const suggested=Math.max(1,Math.min(15,volatility*2));
+ document.getElementById('stopPercent').value=suggested.toFixed(1);
+ hint.textContent='Rekomendasi '+suggested.toFixed(1)+'% = 2× volatilitas harian 30 hari ('+volatility.toFixed(2)+'%), dibatasi 1–15%. Ini heuristik historis, bukan ATR atau jaminan stop tidak tersentuh.';
+}
 function calculateRisk(){
  const selected=ASSETS.find(a=>a.id===selectedAsset);
  document.getElementById('riskAssetLabel').textContent=selected?'('+selected.name+' · '+selected.symbol+')':'';
@@ -515,6 +530,7 @@ function resetRisk(){
  riskPriceManuallyEdited=false;
  document.getElementById('riskPercent').value=1;
  document.getElementById('stopPercent').value=3;
+ document.getElementById('adaptiveStopHint').textContent='Rekomendasi adaptif menunggu analisis volatilitas aset.';
  document.getElementById('riskReward').value=2;
  document.getElementById('tradeFriction').value=0.2;
  document.getElementById('tradeDirection').value='long';
