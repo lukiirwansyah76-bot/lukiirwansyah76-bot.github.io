@@ -407,7 +407,7 @@ async function loadAnalysis(id){
   const macdHist=macd-signal;
   const rsiScore=rsi>=50?Math.min(1,(rsi-50)/20):Math.max(-1,(rsi-50)/20);
   const emaScore=emaBull?1:emaBear?-1:latestPrice>ema20?0.35:latestPrice<ema20?-0.35:0;
-  const macdScore=macdHist>0?Math.min(1,Math.abs(macdHist)/Math.max(Math.abs(macd),Math.abs(signal),1)*8):macdHist<0?-Math.min(1,Math.abs(macdHist)/Math.max(Math.abs(macd),Math.abs(signal),1)*8):0;
+  const macdScore=macdHist>0?Math.min(1,Math.abs(macdHist)/Math.max(Math.abs(macd),Math.abs(signal),1)*100):macdHist<0?-Math.min(1,Math.abs(macdHist)/Math.max(Math.abs(macd),Math.abs(signal),1)*8):0;
   const crossScore=macd>signal&&prevMacd<=prevSignal?1:macd<signal&&prevMacd>=prevSignal?-1:0;
   const alignmentRaw=(rsiScore*25)+(emaScore*35)+(macdScore*30)+(crossScore*10);
   const alignment=Math.round(Math.max(-100,Math.min(100,alignmentRaw)));
