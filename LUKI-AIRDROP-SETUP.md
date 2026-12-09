@@ -31,7 +31,7 @@ Use a dedicated Supabase project for LUKI AIRDROP. Do not reuse credentials from
 7. Configure email confirmation and test registration, verification, sign-in, sign-out, and password reset before public launch.
 8. Deploy the owner bootstrap function: `supabase functions deploy bootstrap-admin`.
 9. Set function secrets `LUKI_AIRDROP_OWNER_EMAIL` to the exact owner email and `LUKI_AIRDROP_BOOTSTRAP_SECRET` to a long random one-time secret. Supabase provides `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions; never copy the service-role key into the browser.
-10. While signed in as the owner on the exact GitHub Pages origin, call the function once with the user's access token and `x-bootstrap-secret` header. The function checks both the authenticated email and the one-time secret before setting `app_metadata.role = admin`.
+10. Open `/luki-airdrop-admin.html`, sign in with the owner account, enter the one-time secret in the Owner Activation panel, and submit. The page invokes the function using the signed-in session. The function checks both the authenticated email and the one-time secret before setting `app_metadata.role = admin`.
 11. Immediately unset `LUKI_AIRDROP_BOOTSTRAP_SECRET` after successful promotion, then sign out/in to refresh the admin claim. Never use editable `user_metadata` for authorization.
 12. Test with two ordinary accounts: each must only see its own profile, submissions, referrals, and point ledger. A normal member must not manage missions, approve submissions, or write points.
 13. Test an admin can create a draft mission, activate it, review a submission, and see exactly one ledger record after approval.
