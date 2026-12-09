@@ -105,7 +105,7 @@
     if(error) throw error;
     const lookup=new Map(missions.map(m=>[m.id,m.title]));
     $('submissionList').innerHTML='';
-    if(!data?.length){$('submissionList').textContent='Belum ada pengiriman bukti.';return;}
+    if(!data?.length){$('submissionList').textContent='Belum ada pengiriman bukti.';$('activitySummary').textContent='Menunggu: 0 · Disetujui: 0 · Ditolak: 0';return;}
     data.forEach(s=>{
       const p=document.createElement('p');p.className='mission';
       const title=lookup.get(s.mission_id)||('Misi #'+s.mission_id);
