@@ -4,6 +4,8 @@
 - Public project page: `/luki-airdrop.html`
 - Member dashboard: `/luki-airdrop-dashboard.html` (noindex)
 - Admin console: `/luki-airdrop-admin.html` (noindex; role-gated)
+- Privacy policy draft: `/luki-airdrop-privacy.html`
+- Terms of use draft: `/luki-airdrop-terms.html`
 - Public browser config placeholder: `/luki-airdrop-config.js`
 - Database schema: `/supabase/luki-airdrop-schema.sql`
 
