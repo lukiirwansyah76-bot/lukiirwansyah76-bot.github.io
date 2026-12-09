@@ -1,41 +1,46 @@
-# LUKI AIRDROP — Backend Setup
+# LUKI AIRDROP — Build and activation guide
 
-## Current implementation status
-- Public landing page: `/luki-airdrop.html`
-- Supabase schema draft: `/supabase/luki-airdrop-schema.sql`
-- Authentication UI, live database connection, admin review dashboard, and live reward accounting are not connected yet.
-- No token, reward amount, or distribution date is promised.
+## What is now in the repository
+- Public project page: `/luki-airdrop.html`
+- Member dashboard: `/luki-airdrop-dashboard.html` (noindex)
+- Admin console: `/luki-airdrop-admin.html` (noindex; role-gated)
+- Public browser config placeholder: `/luki-airdrop-config.js`
+- Database schema: `/supabase/luki-airdrop-schema.sql`
 
-## Important project separation
-Use a dedicated Supabase project for LUKI AIRDROP. Do not paste keys from the WEB3 VISION advertising project or the LUKI PLATFORM video project into this app. The SQL file creates tables prefixed with `luki_airdrop_` but should be reviewed and run only in the intended project.
+## What works in the front-end
+Once connected to the dedicated Supabase project, the member page supports email/password sign-up and sign-in, profile creation and display-name updates, active mission listing, one submission per mission, submission history, referral code display/copy, and one-time referral claiming.
+The admin console supports mission creation/editing, reviewing the latest submissions, approving/rejecting submissions, and writing approved mission points to an immutable ledger through a restricted database RPC.
 
-## Apply the schema
-1. Open the Supabase project intended specifically for LUKI AIRDROP.
-2. Open SQL Editor and create a new query.
-3. Copy the complete contents of `supabase/luki-airdrop-schema.sql`.
-4. Run it once, then inspect Table Editor for:
-   - `luki_airdrop_profiles`
-   - `luki_airdrop_missions`
-   - `luki_airdrop_submissions`
-   - `luki_airdrop_referrals`
-5. Confirm RLS is enabled on all four tables.
-6. Keep the service-role key private. It must never be placed in browser JavaScript or committed to GitHub.
+## What is NOT live yet
+The repository changes are committed, but no Supabase project has been provisioned or connected for LUKI AIRDROP. Therefore registration, login, mission submission, referral processing, admin review, and point accounting are not live yet. The two seed missions are drafts with zero points. There is no token, sale, guaranteed reward, or distribution date.
 
-## Admin authorization
-The policies use the server-controlled JWT claim `app_metadata.role = admin`. Never use user-editable `user_metadata` for admin authorization. Assign this claim only through a trusted server-side/admin process, then sign in again to refresh the JWT.
+## Critical activation requirement
+Use a dedicated Supabase project for LUKI AIRDROP. Do not reuse credentials from WEB3 VISION ADS or LUKI PLATFORM. The existing project references belong to other products and must remain separate.
 
-## Before opening registration
-- Configure and test Supabase Auth email settings.
-- Add the exact GitHub Pages origin to the Auth URL allow-list.
-- Implement the browser client using only the project's public anon/publishable key.
-- Add rate limiting / abuse controls for submissions and referrals.
-- Test member A cannot read or edit member B's profile, submissions, or referral records.
-- Test a normal member cannot activate missions, approve submissions, or change referral status.
-- Test an admin can review submissions and manage missions.
-- Publish clear privacy, terms, eligibility, and reward rules before any points or reward program becomes active.
+1. Create/open a dedicated Supabase project for LUKI AIRDROP.
+2. In SQL Editor, run the complete `supabase/luki-airdrop-schema.sql` file.
+3. In Project Settings → API, copy the Project URL and the publishable key (or legacy anon key).
+4. Put those two public values in `luki-airdrop-config.js`:
+   - `supabaseUrl`
+   - `supabaseAnonKey`
+5. Never put a `service_role` key in this file, browser code, or GitHub.
+6. In Supabase Auth URL Configuration, allow the exact GitHub Pages origin and set the site URL to `https://lukiirwansyah76-bot.github.io`.
+7. Configure email confirmation and test registration, verification, sign-in, sign-out, and password reset before public launch.
+8. Assign the admin claim only to the owner's account using a trusted server-side/admin process: `app_metadata.role = admin`. Never use editable `user_metadata` for authorization. Sign out/in after changing the claim.
+9. Test with two ordinary accounts: each must only see its own profile, submissions, referrals, and point ledger. A normal member must not manage missions, approve submissions, or write points.
+10. Test an admin can create a draft mission, activate it, review a submission, and see exactly one ledger record after approval.
+11. Publish privacy, terms, eligibility, anti-abuse, and reward rules before opening the program to the public.
 
-## Referral behavior
-The `luki_airdrop_claim_referral(text)` RPC records one referral per newly authenticated account, rejects self-referrals, and does not award points. Qualification and any reward decision must be separately reviewed and documented.
+## Database safeguards
+- Row Level Security is enabled on all project tables.
+- Members can submit only to active missions, and only once per mission.
+- Referral claims reject self-referrals and only record one referral per new account; referral does not automatically award points.
+- Members cannot directly update submission status or write the point ledger.
+- Only an admin claim in `app_metadata` can use the review RPC. Approval records mission points once, with a unique ledger row per submission.
+- Mission point values are activity accounting only; they do not represent cash, tokens, or a guaranteed reward.
 
-## Safety
-Never ask users for seed phrases, private keys, OTPs, or wallet recovery files. Do not require deposits or paid transactions to unlock a promised reward. Testnet activity and points do not guarantee tokens or income.
+## Known operational limits
+GitHub Pages is static hosting. It cannot safely hold service-role secrets or perform trusted admin provisioning. Do not attempt to solve this by exposing a secret in JavaScript. A secure server-side admin claim setup may require a trusted Supabase dashboard operation or a server-side function. The browser pages use only the public publishable/anon key and rely on database RLS/RPC for authorization.
+
+## Security policy
+Never ask participants for seed phrases, private keys, OTPs, passwords, or wallet recovery files. Do not require deposits or paid transactions to unlock promised rewards. Testnet activity and points do not guarantee tokens or income.
