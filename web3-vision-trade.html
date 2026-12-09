@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 </section>
 <section id="signal-history">
 <div class="section-title"><h2>Riwayat Sinyal Teknikal</h2><span class="tag">Maksimal 50 catatan</span></div>
-<div class="panel"><div id="signalHistoryItems" class="history-list"><div class="empty-state">Belum ada riwayat sinyal. Riwayat muncul setelah analisis teknikal berhasil.</div></div>
+<div class="panel"><div id="signalPerformanceSummary" class="notice">Evaluasi 7 hari menunggu sinyal BUY/SELL dan kuotasi market yang valid.</div><div id="signalHistoryItems" class="history-list"><div class="empty-state">Belum ada riwayat sinyal. Riwayat muncul setelah analisis teknikal berhasil.</div></div>
 <div class="actions"><button type="button" class="secondary" onclick="clearSignalHistory()">Hapus riwayat</button></div></div>
 </section>
 
@@ -450,7 +450,7 @@ async function loadAnalysis(id){
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
-  recordSignal(id,decision,reason+' (skor '+alignment+'/100)');
+  recordSignal(id,decision,reason+' (skor '+alignment+'/100)',latestPrice);
   status.textContent='Data terakhir '+new Date(Number(latestPoint[0])).toLocaleString('id-ID')+' · histori hingga 365 hari';
  }catch(error){
   if(requestId!==analysisRequestId)return;
@@ -658,21 +658,49 @@ function renderPerformance(data){
  });
  if(!host.children.length){const row=document.createElement('tr');const cell=makeCell('Data performa belum tersedia');cell.colSpan=4;row.appendChild(cell);host.appendChild(row);}
 }
-function recordSignal(assetId,signal,reason){
+function recordSignal(assetId,signal,reason,referencePrice){
  const key=new Date().toISOString().slice(0,10)+'_'+assetId;
  if(signalHistory.some(x=>x.key===key))return;
  const a=ASSETS.find(x=>x.id===assetId);
- signalHistory.unshift({key,asset:assetId,name:a?a.name:assetId,signal,reason:String(reason||'').slice(0,150),time:new Date().toISOString()});
+ const price=Number(referencePrice);
+ signalHistory.unshift({key,asset:assetId,name:a?a.name:assetId,signal,reason:String(reason||'').slice(0,150),time:new Date().toISOString(),entryPrice:Number.isFinite(price)&&price>0?price:null,horizonDays:7});
  signalHistory=signalHistory.slice(0,50);writeLocal(STORAGE_KEYS.history,signalHistory);renderSignalHistory();
+}
+function evaluateSignalHistory(marketData){
+ const quotes=Object.create(null);
+ marketData.forEach(coin=>{if(coin&&ASSETS.some(a=>a.id===coin.id)&&isFreshMarketQuote(coin))quotes[coin.id]=Number(coin.current_price);});
+ const now=Date.now(),horizon=7*24*60*60*1000;
+ let changed=false;
+ signalHistory.forEach(item=>{
+  if(!item||!['BUY','SELL'].includes(item.signal)||item.evaluatedAt||!Number.isFinite(Number(item.entryPrice))||Number(item.entryPrice)<=0)return;
+  const time=Date.parse(item.time),current=quotes[item.asset];
+  if(!Number.isFinite(time)||now-time<horizon||!Number.isFinite(current)||current<=0)return;
+  const rawReturn=(current/Number(item.entryPrice)-1)*100;
+  const favorableReturn=item.signal==='BUY'?rawReturn:-rawReturn;
+  item.currentPrice=current;
+  item.returnPct=Number(favorableReturn.toFixed(4));
+  item.evaluatedAt=new Date().toISOString();
+  item.outcome=favorableReturn>0.05?'BERHASIL':favorableReturn< -0.05?'TIDAK BERHASIL':'IMPAS';
+  changed=true;
+ });
+ if(changed){writeLocal(STORAGE_KEYS.history,signalHistory);renderSignalHistory();}
 }
 function renderSignalHistory(){
  const host=document.getElementById('signalHistoryItems');if(!host)return;host.replaceChildren();
+ const completed=signalHistory.filter(x=>x&&x.evaluatedAt&&['BUY','SELL'].includes(x.signal)&&Number.isFinite(Number(x.returnPct)));
+ const wins=completed.filter(x=>x.outcome==='BERHASIL').length;
+ const rate=completed.length?(wins/completed.length*100).toFixed(1):'—';
+ const summary=document.getElementById('signalPerformanceSummary');
+ if(summary)summary.textContent=completed.length?'Evaluasi 7 hari: '+completed.length+' sinyal selesai · '+wins+' berhasil · '+completed.filter(x=>x.outcome==='TIDAK BERHASIL').length+' tidak berhasil · '+completed.filter(x=>x.outcome==='IMPAS').length+' impas · tingkat keberhasilan '+rate+'%. HOLD dan sinyal belum genap 7 hari tidak dihitung.':'Belum ada evaluasi 7 hari yang selesai. Hanya BUY/SELL dengan harga referensi valid yang dihitung.';
  if(!signalHistory.length){const e=document.createElement('div');e.className='empty-state';e.textContent='Belum ada riwayat sinyal. Riwayat muncul setelah analisis teknikal berhasil.';host.appendChild(e);return;}
  signalHistory.forEach(item=>{
  const row=document.createElement('div');row.className='history-item';
  const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=item.name+' · '+item.signal;
- const small=document.createElement('small');small.textContent=new Date(item.time).toLocaleString('id-ID')+' — '+item.reason;
- info.append(strong,small);const badge=document.createElement('span');badge.className='pill';badge.textContent=item.signal;row.append(info,badge);host.appendChild(row);
+ const small=document.createElement('small');
+ const dateText=new Date(item.time).toLocaleString('id-ID');
+ const evaluation=item.evaluatedAt?' · '+item.outcome+' ('+(Number(item.returnPct)>0?'+':'')+Number(item.returnPct).toFixed(2)+'% arah sinyal)':item.signal==='HOLD'?' · Tidak dievaluasi (HOLD)':Number.isFinite(Number(item.entryPrice))?' · Menunggu evaluasi 7 hari':' · Catatan lama tanpa harga referensi';
+ small.textContent=dateText+' — '+item.reason+evaluation;
+ info.append(strong,small);const badge=document.createElement('span');badge.className='pill';badge.textContent=item.outcome||item.signal;row.append(info,badge);host.appendChild(row);
  });
 }
 function clearSignalHistory(){
@@ -774,6 +802,7 @@ document.getElementById('updated').textContent=
 status.textContent=
 'Kuotasi valid '+rows.children.length+'/'+ASSETS.length+' aset · pembaruan maksimal 48 jam. Pilih aset untuk analisis.';
 
+evaluateSignalHistory(freshData);
 renderPerformance(freshData);
 checkPriceAlerts(freshData);
 checkMarketMovements(freshData);
