@@ -194,6 +194,8 @@ loading="lazy" allowfullscreen></iframe>
 <label>Harga masuk <span id="riskAssetLabel">(Bitcoin · BTC)</span><input id="entryPrice" type="number" min="0.00000001" step="any" placeholder="Otomatis dari harga market"></label>
 <label>Risiko modal (%)<input id="riskPercent" type="number" min="0.1" max="5" step="0.1" value="1"></label>
 <label>Jarak Stop Loss (%)<input id="stopPercent" type="number" min="0.1" max="49" step="0.1" value="3"></label>
+<label>Target Risk/Reward<input id="riskReward" type="number" min="1" max="5" step="0.1" value="2"></label>
+<label>Biaya + slippage pulang-pergi (%)<input id="tradeFriction" type="number" min="0" max="10" step="0.01" value="0.2"></label>
 <label>Arah posisi<select id="tradeDirection"><option value="long">Long</option><option value="short">Short</option></select></label>
 </div>
 <div class="actions"><button type="button" onclick="calculateRisk()">Hitung Risiko</button><button type="button" class="secondary" onclick="resetRisk()">Reset</button></div>
@@ -434,23 +436,29 @@ function calculateRisk(){
  const entry=Number(document.getElementById('entryPrice').value);
  const risk=Number(document.getElementById('riskPercent').value);
  const stop=Number(document.getElementById('stopPercent').value);
+ const reward=Number(document.getElementById('riskReward').value);
+ const friction=Number(document.getElementById('tradeFriction').value);
  const direction=document.getElementById('tradeDirection').value;
  const out=document.getElementById('riskResult');
- if(![capital,entry,risk,stop].every(Number.isFinite)||capital<=0||entry<=0||risk<=0||risk>5||stop<=0||stop>49){
-  out.textContent='Input tidak valid. Modal dan harga harus positif; risiko maksimal 5% dan jarak Stop Loss maksimal 49%.';
+ if(![capital,entry,risk,stop,reward,friction].every(Number.isFinite)||capital<=0||entry<=0||risk<=0||risk>5||stop<=0||stop>49||reward<1||reward>5||friction<0||friction>10||(direction==='short'&&stop*reward>=99)){
+  out.textContent='Input tidak valid. Risiko maksimal 5%, Stop Loss 0,1–49%, target R:R 1–5, biaya + slippage 0–10%. Target short harus tetap di atas nol.';
   return;
  }
  const maxLoss=capital*risk/100;
- const theoreticalPosition=maxLoss/(stop/100);
+ const effectiveStopPct=stop+friction;
+ const theoreticalPosition=maxLoss/(effectiveStopPct/100);
  const position=Math.min(capital,theoreticalPosition);
- const actualRisk=position*stop/100;
+ const actualRisk=position*effectiveStopPct/100;
  const quantity=position/entry;
  const stopPrice=direction==='long'?entry*(1-stop/100):entry*(1+stop/100);
- const targetPrice=direction==='long'?entry*(1+2*stop/100):entry*(1-2*stop/100);
- const potentialProfit=quantity*Math.abs(targetPrice-entry);
+ const targetDistance=stop*reward;
+ const targetPrice=direction==='long'?entry*(1+targetDistance/100):entry*(1-targetDistance/100);
+ const grossProfit=quantity*Math.abs(targetPrice-entry);
+ const estimatedFrictionCost=position*friction/100;
+ const netProfit=grossProfit-estimatedFrictionCost;
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
  const capNote=theoreticalPosition>capital?'Ukuran posisi dibatasi sebesar modal (tanpa leverage). ':'';
- out.textContent=capNote+'Nilai posisi: '+fmt(position)+' · Jumlah aset: '+quantity.toFixed(8)+' · Risiko perkiraan: '+fmt(actualRisk)+' · Stop Loss: '+fmt(stopPrice)+' · Target 1:2: '+fmt(targetPrice)+' · Potensi hasil kotor pada target: '+fmt(potentialProfit)+'. Belum termasuk biaya, slippage, pajak, dan risiko gap.';
+ out.textContent=capNote+'Nilai posisi: '+fmt(position)+' · Jumlah aset: '+quantity.toFixed(8)+' · Risiko maksimum estimasi (termasuk biaya): '+fmt(actualRisk)+' · Stop Loss: '+fmt(stopPrice)+' · Target R:R 1:'+reward.toFixed(1)+': '+fmt(targetPrice)+' · Estimasi hasil bersih target: '+fmt(netProfit)+'. Biaya/slippage adalah estimasi input; belum termasuk pajak, funding, dan risiko gap.';
 }
 function resetRisk(){
  document.getElementById('riskCapital').value=1000000;
@@ -461,6 +469,8 @@ function resetRisk(){
  riskPriceManuallyEdited=false;
  document.getElementById('riskPercent').value=1;
  document.getElementById('stopPercent').value=3;
+ document.getElementById('riskReward').value=2;
+ document.getElementById('tradeFriction').value=0.2;
  document.getElementById('tradeDirection').value='long';
  document.getElementById('riskResult').textContent='Masukkan harga masuk, lalu tekan Hitung Risiko.';
 }
