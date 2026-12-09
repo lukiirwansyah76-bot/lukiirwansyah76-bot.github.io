@@ -334,6 +334,19 @@ function rsiWilder(values,period=14){
  if(avgGain===0)return 0;
  return 100-100/(1+avgGain/avgLoss);
 }
+function normalizeDailyPoints(rawPoints){
+ const byUtcDay=new Map();
+ const now=Date.now();
+ for(const point of (Array.isArray(rawPoints)?rawPoints:[])){
+  if(!Array.isArray(point)||!isUsableNumber(point[0])||!isUsableNumber(point[1]))continue;
+  const timestamp=Number(point[0]),price=Number(point[1]);
+  if(!Number.isFinite(timestamp)||timestamp<=0||timestamp>now+5*60*1000||!Number.isFinite(price)||price<=0)continue;
+  const day=new Date(timestamp).toISOString().slice(0,10);
+  const previous=byUtcDay.get(day);
+  if(!previous||timestamp>previous[0])byUtcDay.set(day,[timestamp,price]);
+ }
+ return [...byUtcDay.values()].sort((a,b)=>a[0]-b[0]);
+}
 async function loadAnalysis(id){
  const requestId=++analysisRequestId;
  const asset=ASSETS.find(a=>a.id===id);
@@ -344,10 +357,12 @@ async function loadAnalysis(id){
  try{
   const url='https://api.coingecko.com/api/v3/coins/'+encodeURIComponent(id)+'/market_chart?vs_currency=idr&days=365';
   const data=await fetchJsonWithTimeout(url,{headers:{accept:'application/json'}});
-  const validPoints=(data.prices||[]).filter(p=>Array.isArray(p)&&isUsableNumber(p[0])&&isUsableNumber(p[1])&&Number(p[1])>0);
-  const prices=validPoints.map(p=>Number(p[1]));
+  const validPoints=normalizeDailyPoints(data.prices);
+  const prices=validPoints.map(p=>p[1]);
   const latestPoint=validPoints.at(-1);
-  if(prices.length<200)throw new Error('Data harian belum cukup untuk EMA 200');
+  if(prices.length<200)throw new Error('Data harian unik belum cukup untuk EMA 200 ('+prices.length+'/200)');
+  const dataAgeHours=(Date.now()-Number(latestPoint[0]))/3600000;
+  if(!Number.isFinite(dataAgeHours)||dataAgeHours>72)throw new Error('Data historis terlalu lama ('+Math.round(dataAgeHours)+' jam). Sinyal ditahan demi keamanan.');
   const rsi=rsiWilder(prices,14);
   const ema20=emaSeries(prices,20).at(-1);
   const ema50=emaSeries(prices,50).at(-1);
