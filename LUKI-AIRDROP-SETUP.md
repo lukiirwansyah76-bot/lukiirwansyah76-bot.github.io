@@ -8,6 +8,7 @@
 - Terms of use draft: `/luki-airdrop-terms.html`
 - Public browser config placeholder: `/luki-airdrop-config.js`
 - Database schema: `/supabase/luki-airdrop-schema.sql`
+- Owner-only bootstrap function: `/supabase/functions/bootstrap-admin/index.ts`
 
 ## What works in the front-end
 Once connected to the dedicated Supabase project, the member page supports email/password sign-up and sign-in, profile creation and display-name updates, active mission listing, one submission per mission, submission history, referral code display/copy, and one-time referral claiming.
@@ -45,7 +46,7 @@ Use a dedicated Supabase project for LUKI AIRDROP. Do not reuse credentials from
 - Mission point values are activity accounting only; they do not represent cash, tokens, or a guaranteed reward.
 
 ## Known operational limits
-GitHub Pages is static hosting. It cannot safely hold service-role secrets or perform trusted admin provisioning. Do not attempt to solve this by exposing a secret in JavaScript. A secure server-side admin claim setup may require a trusted Supabase dashboard operation or a server-side function. The browser pages use only the public publishable/anon key and rely on database RLS/RPC for authorization.
+GitHub Pages is static hosting. It cannot safely hold service-role secrets or perform trusted admin provisioning. Do not attempt to solve this by exposing a secret in JavaScript. The repository includes an owner-only Edge Function for one-time admin bootstrap. It must be deployed and configured with a one-time secret before it can run. The browser pages use only the public publishable/anon key and rely on database RLS/RPC for authorization.
 
 ## Security policy
 Never ask participants for seed phrases, private keys, OTPs, passwords, or wallet recovery files. Do not require deposits or paid transactions to unlock promised rewards. Testnet activity and points do not guarantee tokens or income.
