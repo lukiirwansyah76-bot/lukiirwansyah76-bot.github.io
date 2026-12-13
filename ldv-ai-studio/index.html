@@ -370,11 +370,20 @@ $('comfy-check-server').onclick=async()=>{
   }
   const lines=['Server ComfyUI merespons.','Node workflow: '+classes.length+' jenis diperiksa.',missing.length?'Node tidak dikenal di server: '+missing.join(', '):'Semua class_type workflow dikenali server.'];
   lines.push(...modelChecks);
-  const devices=stats.devices||[];
-  if(devices.length)lines.push('Perangkat terdeteksi: '+devices.map(d=>(d.name||d.type||'GPU')+(d.vram_total?' · VRAM '+Math.round(d.vram_total/1073741824)+' GB':'')).join('; '));
-  else lines.push('Info perangkat tidak tersedia dalam format standar.');
+  const devices=stats.devices||[],gpuDevices=devices.filter(d=>Number(d.vram_total)>0);
+  if(gpuDevices.length){
+   gpuDevices.forEach(d=>{
+    const totalGb=Number(d.vram_total)/1073741824,freeGb=Number(d.vram_free)/1073741824;
+    lines.push('GPU: '+(d.name||d.type||'Perangkat akselerator')+' · VRAM total '+totalGb.toFixed(1)+' GB'+(Number(d.vram_free)>0?' · bebas '+freeGb.toFixed(1)+' GB':''));
+    if(totalGb>=8)lines.push('VRAM: memenuhi patokan awal resmi Wan 2.2 TI2V-5B dengan native offloading; tetap perlu uji render nyata.');
+    else lines.push('VRAM: di bawah patokan awal 8 GB yang disebut dokumentasi Wan 2.2 TI2V-5B; risiko lambat atau kehabisan memori lebih tinggi.');
+    if(Number(d.vram_free)>0&&freeGb<2)lines.push('Peringatan: VRAM bebas kurang dari 2 GB sebelum job; tutup proses GPU lain atau gunakan host yang lebih lega.');
+   });
+  }else if(devices.length)lines.push('Perangkat terdeteksi, tetapi tidak ada VRAM GPU yang dilaporkan oleh /system_stats.');
+  else lines.push('Info perangkat tidak tersedia dalam format standar /system_stats.');
   if(missing.length||modelChecks.some(x=>x.includes('TIDAK DITEMUKAN')))lines.push('Status: BELUM SIAP — pasang node/model yang hilang lalu periksa kembali.');
-  else lines.push('Status struktur dan file model: lolos pemeriksaan awal. Jalankan satu job pendek untuk menguji kompatibilitas dan kapasitas GPU.');
+  else if(!gpuDevices.length)lines.push('Status: BELUM BISA MENILAI GPU — server merespons, tetapi VRAM GPU tidak terdeteksi. Jalankan ComfyUI pada backend GPU.');
+  else lines.push('Status struktur, file model, dan inventaris GPU lolos pemeriksaan awal. Jalankan satu job pendek untuk membuktikan kompatibilitas dan kapasitas render.');
   root.textContent=lines.join('\n');
  }catch(e){root.textContent='Pemeriksaan server gagal: '+e.message+'. Pastikan server hidup, URL benar, HTTPS/CORS diizinkan, dan endpoint ComfyUI dapat diakses.'}
 };
