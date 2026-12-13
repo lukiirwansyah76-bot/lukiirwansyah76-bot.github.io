@@ -1,5 +1,6 @@
 (()=>{'use strict';
 let deferredPrompt=null;
+const scriptUrl=document.currentScript?.src||new URL('assets/pwa.js',location.href).href;
 const button=document.createElement('button');
 button.type='button';button.textContent=document.documentElement.lang==='en'?'Install app':'Pasang aplikasi';
 button.setAttribute('aria-label',button.textContent);
@@ -8,5 +9,5 @@ document.body.append(button);
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;button.style.display='block'});
 button.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;button.style.display='none'});
 window.addEventListener('appinstalled',()=>{button.style.display='none';deferredPrompt=null});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{const sw=new URL('../service-worker.js',document.currentScript?.src||location.href);navigator.serviceWorker.register(sw.href).catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{const sw=new URL('../service-worker.js',scriptUrl);navigator.serviceWorker.register(sw.href).catch(()=>{})})}
 })();
