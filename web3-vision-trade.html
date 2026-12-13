@@ -288,6 +288,7 @@ if(!asset) return;
 const assetChanged=id!==selectedAsset;
 
 selectedAsset=id;
+loadAnalysis(id);
 document.getElementById('chartAsset').textContent=
 asset.name+' · '+asset.symbol+'/USDT';
 const alertSelect=document.getElementById('alertAsset');if(alertSelect)alertSelect.value=id;
