@@ -1,0 +1,23 @@
+{
+  "id": "/ldv-finance/",
+  "name": "LDV Finance",
+  "short_name": "LDV Finance",
+  "description": "Financial education and personal money tools by LDV Finance.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#11100e",
+  "theme_color": "#11100e",
+  "categories": ["education", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
