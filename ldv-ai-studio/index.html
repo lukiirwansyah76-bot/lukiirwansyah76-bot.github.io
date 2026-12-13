@@ -39,7 +39,7 @@
 <div class="field"><label for="comfy-workflow">Workflow API JSON</label><textarea id="comfy-workflow" rows="7" placeholder="Tempel workflow API JSON dari ComfyUI di sini. Gunakan Save (API Format), bukan workflow canvas biasa."></textarea></div>
 <div class="field"><label for="comfy-prompt">Prompt video</label><textarea id="comfy-prompt" rows="4" placeholder="Tulis prompt adegan atau salin prompt dari Scene Director."></textarea></div><div class="field"><label for="comfy-character">Karakter tetap untuk adegan ini</label><select id="comfy-character"><option value="">Pilih karakter dari Character Bible…</option></select><div class="actions"><button class="btn secondary" id="comfy-load-character">Muat identitas + gambar karakter</button></div><p class="muted">Mengambil deskripsi dan gambar referensi tersimpan dari Character Bible. Gunakan karakter yang sama pada setiap adegan.</p></div><div class="field"><label for="comfy-reference-image">Gambar referensi karakter (opsional)</label><input id="comfy-reference-image" type="file" accept="image/png,image/jpeg,image/webp"><p class="muted">Gambar akan diunggah ke server ComfyUI sebagai input sementara untuk image-to-video. Pastikan Anda memiliki hak atas gambar tersebut.</p></div>
 <div class="actions"><button class="btn secondary" id="comfy-load-wan">Muat workflow Wan 2.2 5B</button><button class="btn secondary" id="comfy-download-wan">Unduh workflow JSON</button><button class="btn secondary" id="comfy-save">Simpan pengaturan</button><button class="btn secondary" id="comfy-test">Uji koneksi</button><button class="btn gold" id="comfy-send">Kirim job video</button></div>
-<div id="comfy-status" class="output" style="margin-top:12px">Belum terhubung. Isi alamat server dan workflow API terlebih dahulu.</div><div id="comfy-results" class="sub" style="margin-top:10px"></div>
+<div id="comfy-status" class="output" style="margin-top:12px">Belum terhubung. Isi alamat server dan workflow API terlebih dahulu.</div><div class="actions"><button class="btn secondary" id="comfy-validate">Periksa workflow</button></div><div id="comfy-diagnostics" class="output" style="margin-top:10px">Pemeriksaan workflow belum dijalankan.</div><div id="comfy-results" class="sub" style="margin-top:10px"></div>
 <p class="muted">Browser harus dapat menjangkau server dan izin CORS harus benar. Jangan tempel API key rahasia. Jangan membuka ComfyUI tanpa perlindungan ke internet.</p></div><div class="panel" style="margin-bottom:16px"><h2>🎬 Mesin video lokal — jalur hemat biaya</h2>
 <p class="sub">LDV menyiapkan prompt dan paket adegan. Untuk menghasilkan klip sungguhan, jalankan model video pada komputer dengan GPU lalu impor hasilnya ke perpustakaan aset.</p>
 <div class="notice"><b>Rekomendasi awal: Wan 2.2 TI2V-5B melalui ComfyUI.</b> Model berbobot terbuka dengan lisensi Apache 2.0. Ini bukan mesin yang berjalan di HP Android biasa; proses generasi memerlukan komputer/GPU yang memadai dan ruang penyimpanan model besar. Hasil video tetap perlu diperiksa sebelum dipakai secara komersial.</div>
@@ -148,6 +148,33 @@ const comfyDefaults={url:'',node:'',field:'text',workflow:''};
 function comfyConfig(){let url=$('comfy-url').value.trim();if(url.endsWith('/'))url=url.slice(0,-1);return {url,node:$('comfy-node').value.trim(),field:$('comfy-field').value.trim()||'text',workflow:$('comfy-workflow').value}}
 function refreshComfyCharacters(){const sel=$('comfy-character'),old=sel.value;sel.innerHTML='<option value="">Pilih karakter dari Character Bible…</option>'+characters.map((ch,i)=>'<option value="'+i+'">'+esc(ch.name)+'</option>').join('');if(old)sel.value=old}
 $('comfy-load-character').onclick=async()=>{const i=$('comfy-character').value;if(i===''){toast('Pilih karakter terlebih dahulu.');return}const ch=characters[Number(i)];const lock=['CHARACTER IDENTITY LOCK — '+ch.name,'This is the same recurring character in every shot. Preserve the exact same face, eye shape and color, skin/fur tone, hairstyle, age, body proportions, silhouette, outfit, accessories and color palette. Never redesign, recast, age up, or change clothing.','Character details: '+characterDescription(ch),'Act naturally with expressive but consistent facial animation. Maintain screen direction and scale between shots.'].join('\\n');$('comfy-prompt').value=lock+'\\n\\n'+$('comfy-prompt').value;if(ch.referenceAssetId){try{const all=await assetAll(),asset=all.find(a=>a.id===ch.referenceAssetId);if(!asset||!asset.blob)throw new Error('Gambar referensi tidak ditemukan di perpustakaan aset.');const file=new File([asset.blob],asset.name,{type:asset.type||'image/png'}),dt=new DataTransfer();dt.items.add(file);$('comfy-reference-image').files=dt.files;$('comfy-status').textContent='Identitas '+ch.name+' dimuat dan gambar referensi dipilih.'}catch(e){$('comfy-status').textContent='Identitas dimuat, tetapi gambar gagal dipilih: '+e.message}}else{$('comfy-status').textContent='Identitas '+ch.name+' dimuat. Karakter ini belum memiliki gambar referensi tersimpan.'}};
+function validateComfyWorkflow(){
+ const raw=$('comfy-workflow').value.trim(),target=$('comfy-node').value.trim(),field=$('comfy-field').value.trim()||'text';
+ const errors=[],warnings=[];
+ if(!raw){errors.push('Workflow API JSON masih kosong.');return {errors,warnings}}
+ let wf;try{wf=JSON.parse(raw)}catch(e){errors.push('JSON tidak valid: '+e.message);return {errors,warnings}}
+ if(!wf||typeof wf!=='object'||Array.isArray(wf)){errors.push('Akar workflow harus berupa object node API.');return {errors,warnings}}
+ const ids=Object.keys(wf);if(!ids.length)errors.push('Workflow tidak memiliki node.');
+ for(const [id,node] of Object.entries(wf)){
+  if(!node||typeof node!=='object'||!node.class_type)errors.push('Node '+id+' tidak memiliki class_type.');
+  if(!node||!node.inputs||typeof node.inputs!=='object')errors.push('Node '+id+' tidak memiliki inputs object.');
+  for(const [name,value] of Object.entries(node&&node.inputs||{})){
+   if(Array.isArray(value)&&value.length===2&&typeof value[0]==='string'&&/^(\\d+)$/.test(value[0])&&!wf[value[0]])errors.push('Referensi node '+id+'.'+name+' menunjuk node '+value[0]+' yang tidak ada.');
+  }
+ }
+ if(!target||!wf[target])errors.push('ID node prompt tidak ditemukan dalam workflow.');
+ else if(!wf[target].inputs||!(field in wf[target].inputs))errors.push('Input prompt "'+field+'" tidak ditemukan pada node '+target+'.');
+ const classes=ids.map(id=>wf[id]&&wf[id].class_type).filter(Boolean);
+ if(classes.includes('Wan22ImageToVideoLatent')&&!classes.includes('SaveVideo'))warnings.push('Workflow Wan tidak memiliki node SaveVideo; hasil mungkin tidak tersimpan sebagai video.');
+ if(classes.includes('Wan22ImageToVideoLatent')&&wf['56']&&wf['56'].inputs&&wf['56'].inputs.image==='example.png')warnings.push('Gambar referensi masih placeholder example.png. Unggah gambar referensi saat mengirim job atau siapkan input gambar yang valid.');
+ if(!classes.some(x=>/SaveVideo|SaveAnimatedWEBP|VHS_VideoCombine/.test(x)))warnings.push('Tidak terlihat node penyimpan video umum. Pastikan workflow menghasilkan file video.');
+ return {errors,warnings,nodeCount:ids.length,classes};
+}
+$('comfy-validate').onclick=()=>{
+ const d=validateComfyWorkflow(),root=$('comfy-diagnostics');
+ if(d.errors.length){root.textContent='BELUM SIAP — '+d.errors.join(' ')+(d.warnings.length?' Peringatan: '+d.warnings.join(' '):'');return}
+ root.textContent='STRUKTUR WORKFLOW LOLOS ('+d.nodeCount+' node). '+(d.warnings.length?'Perhatian: '+d.warnings.join(' '):'Tidak ditemukan masalah struktur dasar.')+' Ini belum membuktikan model tersedia atau GPU cukup; lakukan uji job kecil di server.';
+};
 function loadComfySettings(){try{return {...comfyDefaults,...JSON.parse(localStorage.getItem('ldv_comfy_settings')||'{}')}}catch(e){return comfyDefaults}}
 function saveComfySettings(){const c=comfyConfig();localStorage.setItem('ldv_comfy_settings',JSON.stringify(c));$('comfy-status').textContent='Pengaturan disimpan di browser ini.';return c}
 async function comfyJson(url,options={}){const response=await fetch(url,options);if(!response.ok)throw new Error('HTTP '+response.status+' — '+(await response.text()).slice(0,300));return response.json()}
