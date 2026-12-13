@@ -383,6 +383,7 @@ $('comfy-check-server').onclick=async()=>{
   else lines.push('Info perangkat tidak tersedia dalam format standar /system_stats.');
   if(missing.length||modelChecks.some(x=>x.includes('TIDAK DITEMUKAN')))lines.push('Status: BELUM SIAP — pasang node/model yang hilang lalu periksa kembali.');
   else if(!gpuDevices.length)lines.push('Status: BELUM BISA MENILAI GPU — server merespons, tetapi VRAM GPU tidak terdeteksi. Jalankan ComfyUI pada backend GPU.');
+  else if(gpuDevices.some(d=>Number(d.vram_total)<8*1073741824))lines.push('Status: GPU DI BAWAH PATOKAN AWAL — struktur dan model tersedia, tetapi VRAM belum memenuhi patokan 8 GB untuk Wan 2.2 TI2V-5B native offloading.');
   else lines.push('Status struktur, file model, dan inventaris GPU lolos pemeriksaan awal. Jalankan satu job pendek untuk membuktikan kompatibilitas dan kapasitas render.');
   root.textContent=lines.join('\n');
  }catch(e){root.textContent='Pemeriksaan server gagal: '+e.message+'. Pastikan server hidup, URL benar, HTTPS/CORS diizinkan, dan endpoint ComfyUI dapat diakses.'}
