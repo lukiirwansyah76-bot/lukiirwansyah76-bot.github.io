@@ -147,7 +147,7 @@ function renderLipSyncEditor(){
 $('lipsync-save-edits').onclick=()=>{
  if(!lipSyncDraftRows.length){toast('Ekspor panduan terlebih dahulu.');return}
  const byScene={};let invalid=0;
- lipSyncDraftRows.forEach((x,i)=>{const start=Number($('[data-lip-start="'+i+'"]').value),end=Number($('[data-lip-end="'+i+'"]').value);if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start){invalid++;return}const sc=scenes[x.sceneIndex];if(!sc)return;(byScene[x.sceneIndex]||(byScene[x.sceneIndex]=[]))[x.wordIndex]={start,end}});
+ lipSyncDraftRows.forEach((x,i)=>{const start=Number(document.querySelector('[data-lip-start="'+i+'"]').value),end=Number(document.querySelector('[data-lip-end="'+i+'"]').value);if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start){invalid++;return}const sc=scenes[x.sceneIndex];if(!sc)return;(byScene[x.sceneIndex]||(byScene[x.sceneIndex]=[]))[x.wordIndex]={start,end}});
  if(invalid){toast(invalid+' baris tidak valid. Pastikan selesai lebih besar dari mulai.');return}
  Object.entries(byScene).forEach(([si,items])=>{const sc=scenes[Number(si)];sc.lipSyncTiming=sc.lipSyncTiming||{};items.forEach((v,wi)=>{if(v)sc.lipSyncTiming[wi]=v})});
  save();toast('Koreksi timing disimpan. Ekspor ulang untuk file terbaru.');
