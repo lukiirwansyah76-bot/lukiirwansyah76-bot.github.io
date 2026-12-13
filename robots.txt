@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://lukiirwansyah76-bot.github.io/sitemap.xml
+Sitemap: https://lukiirwansyah76-bot.github.io/ldv-finance/sitemap.xml
