@@ -38,7 +38,7 @@
 <div class="two"><div class="field"><label for="comfy-node">ID node teks/prompt</label><input id="comfy-node" placeholder="Contoh: 6"></div><div class="field"><label for="comfy-field">Nama input prompt</label><input id="comfy-field" value="text" placeholder="Contoh: text"></div></div>
 <div class="field"><label for="comfy-workflow">Workflow API JSON</label><textarea id="comfy-workflow" rows="7" placeholder="Tempel workflow API JSON dari ComfyUI di sini. Gunakan Save (API Format), bukan workflow canvas biasa."></textarea></div>
 <div class="field"><label for="comfy-prompt">Prompt video</label><textarea id="comfy-prompt" rows="4" placeholder="Tulis prompt adegan atau salin prompt dari Scene Director."></textarea></div><div class="field"><label for="comfy-character">Karakter tetap untuk adegan ini</label><select id="comfy-character"><option value="">Pilih karakter dari Character Bible…</option></select><div class="actions"><button class="btn secondary" id="comfy-load-character">Muat identitas + gambar karakter</button></div><p class="muted">Mengambil deskripsi dan gambar referensi tersimpan dari Character Bible. Gunakan karakter yang sama pada setiap adegan.</p></div><div class="field"><label for="comfy-reference-image">Gambar referensi karakter (opsional)</label><input id="comfy-reference-image" type="file" accept="image/png,image/jpeg,image/webp"><p class="muted">Gambar akan diunggah ke server ComfyUI sebagai input sementara untuk image-to-video. Pastikan Anda memiliki hak atas gambar tersebut.</p></div>
-<div class="actions"><button class="btn secondary" id="comfy-load-wan">Muat workflow Wan 2.2 5B</button><button class="btn secondary" id="comfy-download-wan">Unduh workflow JSON</button><button class="btn secondary" id="comfy-save">Simpan pengaturan</button><button class="btn secondary" id="comfy-test">Uji koneksi</button><button class="btn gold" id="comfy-send">Kirim job video</button></div>
+<div class="actions"><button class="btn secondary" id="comfy-load-wan">Muat workflow Wan 2.2 5B</button><button class="btn secondary" id="comfy-download-wan">Unduh workflow JSON</button><button class="btn secondary" id="comfy-save">Simpan pengaturan</button><button class="btn secondary" id="comfy-test">Uji koneksi</button><button class="btn gold" id="comfy-send">Kirim job video</button><button class="btn secondary" id="comfy-batch">Render antrean adegan</button><button class="btn secondary" id="comfy-stop-batch" disabled>Hentikan antrean</button></div>
 <div id="comfy-status" class="output" style="margin-top:12px">Belum terhubung. Isi alamat server dan workflow API terlebih dahulu.</div><div class="actions"><button class="btn secondary" id="comfy-validate">Periksa workflow</button><button class="btn secondary" id="comfy-check-server">Periksa model di server</button></div><div id="comfy-diagnostics" class="output" style="margin-top:10px">Pemeriksaan workflow belum dijalankan.</div><div id="comfy-results" class="sub" style="margin-top:10px"></div>
 <p class="muted">Browser harus dapat menjangkau server dan izin CORS harus benar. Jangan tempel API key rahasia. Jangan membuka ComfyUI tanpa perlindungan ke internet.</p></div><div class="panel" style="margin-bottom:16px"><h2>🎬 Mesin video lokal — jalur hemat biaya</h2>
 <p class="sub">LDV menyiapkan prompt dan paket adegan. Untuk menghasilkan klip sungguhan, jalankan model video pada komputer dengan GPU lalu impor hasilnya ke perpustakaan aset.</p>
@@ -203,6 +203,72 @@ $('comfy-check-server').onclick=async()=>{
   root.textContent=lines.join('\\n');
  }catch(e){root.textContent='Pemeriksaan server gagal: '+e.message+'. Pastikan server hidup, URL benar, HTTPS/CORS diizinkan, dan endpoint ComfyUI dapat diakses.'}
 };
+let comfyBatchStop=false,comfyBatchRunning=false;
+function buildSceneVideoPrompt(sc,index){
+ const ch=(characters||[]).find(c=>c.name===(sc.characterLockName||sc.character));
+ return ['Create a polished cinematic animated film shot. Scene '+(index+1)+': '+sc.title,
+ 'Visual action: '+(sc.visual||'Follow the scene action naturally.'),
+ 'Character identity lock: preserve the exact same recurring character design, face, eye shape, hairstyle, age, proportions, outfit, accessories and palette. Never redesign or recast.',
+ 'Character bible: '+(ch?characterDescription(ch):(sc.character||'Use the established character design.')),
+ 'Location: '+(sc.location||'A coherent cinematic environment.'),
+ 'Dialogue: '+(sc.dialog||'No dialogue; communicate through natural expressions and action.'),
+ 'Camera: '+(sc.camera||'Medium shot')+'. Movement: '+(sc.movement||'Smooth controlled camera movement.'),
+ 'Duration target: '+(sc.duration||8)+' seconds.',
+ 'Sound ambience: '+(sc.sound||'Natural environment ambience.'),
+ 'Style: cinematic 3D animation, natural expressive acting, fluid motion, consistent lighting and coherent environment.',
+ 'Continuity: maintain screen direction, character scale, costume, props and lighting continuity with adjacent scenes.',
+ 'Avoid: flicker, jitter, face drift, costume changes, warped anatomy, extra limbs, text, subtitles, watermark.'].join('\\n');
+}
+async function runComfySceneJob(c,prompt,reference){
+ let workflow=JSON.parse(c.workflow);
+ if(!workflow[c.node]||!workflow[c.node].inputs||!(c.field in workflow[c.node].inputs))throw new Error('Node prompt tidak cocok dengan workflow.');
+ workflow[c.node].inputs[c.field]=prompt;
+ if(reference){
+  if(!workflow['56']||!workflow['55']||!workflow['55'].inputs)throw new Error('Workflow belum mendukung gambar referensi.');
+  const form=new FormData();form.append('image',reference,reference.name);form.append('type','input');form.append('overwrite','true');
+  const uploaded=await comfyJson(c.url+'/upload/image',{method:'POST',body:form});
+  if(!uploaded.name)throw new Error('Upload gambar referensi gagal.');
+  workflow['56'].inputs.image=uploaded.name;workflow['55'].inputs.start_image=['56',0];
+ }else{if(workflow['55']&&workflow['55'].inputs)delete workflow['55'].inputs.start_image;delete workflow['56']}
+ const queued=await comfyJson(c.url+'/prompt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:workflow,client_id:'ldv-ai-studio-batch'})});
+ if(!queued.prompt_id)throw new Error('Server tidak mengembalikan prompt_id.');
+ let found=null;
+ for(let n=0;n<180;n++){
+  if(comfyBatchStop)throw new Error('Antrean dihentikan pengguna. Job server yang sudah masuk mungkin tetap berjalan.');
+  await new Promise(resolve=>setTimeout(resolve,2000));
+  const history=await comfyJson(c.url+'/history/'+encodeURIComponent(queued.prompt_id));
+  const item=history[queued.prompt_id];if(item&&item.outputs&&Object.keys(item.outputs).length){found=item;break}
+ }
+ if(!found)throw new Error('Waktu tunggu 6 menit habis. Periksa antrean dan log ComfyUI.');
+ const files=[];
+ for(const [nodeId,out] of Object.entries(found.outputs))for(const key of ['videos','gifs','images'])for(const f of (out[key]||[]))files.push({...f,nodeId,kind:key});
+ if(!files.length)throw new Error('Job selesai tetapi output video/gambar tidak ditemukan.');
+ return {promptId:queued.prompt_id,files};
+}
+$('comfy-batch').onclick=async()=>{
+ if(comfyBatchRunning){toast('Antrean sedang berjalan.');return}
+ if(!scenes.length){toast('Buat storyboard terlebih dahulu.');return}
+ const c=comfyConfig(),d=validateComfyWorkflow();
+ if(!c.url||!c.workflow||!c.node){toast('Lengkapi alamat server dan workflow API.');return}
+ if(d.errors.length){$('comfy-diagnostics').textContent='Workflow belum valid: '+d.errors.join(' ');return}
+ if(!confirm('Kirim '+scenes.length+' adegan ke server ComfyUI secara berurutan? Setiap adegan memakai kredit/komputasi server jika berlaku.'))return;
+ comfyBatchRunning=true;comfyBatchStop=false;$('comfy-batch').disabled=true;$('comfy-stop-batch').disabled=false;$('comfy-results').textContent='';
+ const reference=$('comfy-reference-image').files[0]||null,results=[];
+ try{
+  for(let i=0;i<scenes.length;i++){
+   if(comfyBatchStop)break;
+   const sc=scenes[i];$('comfy-status').textContent='Antrean '+(i+1)+'/'+scenes.length+' — '+sc.title+' — mengirim job…';
+   try{
+    const result=await runComfySceneJob(c,buildSceneVideoPrompt(sc,i),reference);
+    results.push({scene:sc.title,...result});
+    $('comfy-results').innerHTML=results.map(r=>'<article class="scene"><b>'+esc(r.scene)+'</b><p class="muted">Job '+esc(r.promptId)+'</p>'+r.files.map(f=>{const u=c.url+'/view?filename='+encodeURIComponent(f.filename)+'&subfolder='+encodeURIComponent(f.subfolder||'')+'&type='+encodeURIComponent(f.type||'output');return '<p>'+esc(f.kind.toUpperCase())+' · <a href="'+esc(u)+'" target="_blank" rel="noopener">Buka hasil</a></p>'}).join('')+'</article>').join('');
+   }catch(e){results.push({scene:sc.title,error:e.message});$('comfy-results').innerHTML=results.map(r=>'<article class="scene"><b>'+esc(r.scene)+'</b><p>'+ (r.error?'GAGAL: '+esc(r.error):'Job '+esc(r.promptId))+'</p>'+ (r.files||[]).map(f=>{const u=c.url+'/view?filename='+encodeURIComponent(f.filename)+'&subfolder='+encodeURIComponent(f.subfolder||'')+'&type='+encodeURIComponent(f.type||'output');return '<p><a href="'+esc(u)+'" target="_blank" rel="noopener">Buka hasil '+esc(f.filename)+'</a></p>'}).join('')+'</article>').join('')}
+  }
+  const done=results.filter(x=>x.files).length,failed=results.length-done;
+  $('comfy-status').textContent='Antrean selesai. Berhasil: '+done+'; gagal/dihentikan: '+failed+'. Hasil ditampilkan per adegan.';
+ }finally{comfyBatchRunning=false;$('comfy-batch').disabled=false;$('comfy-stop-batch').disabled=true;comfyBatchStop=false}
+};
+$('comfy-stop-batch').onclick=()=>{comfyBatchStop=true;$('comfy-status').textContent='Menghentikan antrean setelah job aktif diperiksa…';};
 function loadComfySettings(){try{return {...comfyDefaults,...JSON.parse(localStorage.getItem('ldv_comfy_settings')||'{}')}}catch(e){return comfyDefaults}}
 function saveComfySettings(){const c=comfyConfig();localStorage.setItem('ldv_comfy_settings',JSON.stringify(c));$('comfy-status').textContent='Pengaturan disimpan di browser ini.';return c}
 async function comfyJson(url,options={}){const response=await fetch(url,options);if(!response.ok)throw new Error('HTTP '+response.status+' — '+(await response.text()).slice(0,300));return response.json()}
