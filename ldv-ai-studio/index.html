@@ -219,6 +219,27 @@ function buildSceneVideoPrompt(sc,index){
  'Continuity: maintain screen direction, character scale, costume, props and lighting continuity with adjacent scenes.',
  'Avoid: flicker, jitter, face drift, costume changes, warped anatomy, extra limbs, text, subtitles, watermark.'].join('\\n');
 }
+function renderComfyBatchResults(results,c){
+ const root=$('comfy-results');
+ root.innerHTML=results.map((r,ri)=>'<article class="scene"><b>'+esc(r.scene)+'</b>'+(r.error?'<p>GAGAL: '+esc(r.error)+'</p>':'<p class="muted">Job '+esc(r.promptId)+'</p>'+r.files.map((f,fi)=>'<p>'+esc(f.kind.toUpperCase())+' · '+esc(f.filename)+' <a href="'+esc(c.url+'/view?filename='+encodeURIComponent(f.filename)+'&subfolder='+encodeURIComponent(f.subfolder||'')+'&type='+encodeURIComponent(f.type||'output'))+'" target="_blank" rel="noopener">Buka hasil</a> <button class="tab" data-save-render="'+ri+':'+fi+'">Simpan ke aset LDV</button></p>').join(''))+'</article>').join('');
+ root.querySelectorAll('[data-save-render]').forEach(b=>b.onclick=async()=>{
+  const [ri,fi]=b.dataset.saveRender.split(':').map(Number),r=results[ri],f=r&&r.files[fi];if(!f)return;
+  if(!assetDb){toast('Penyimpanan aset belum siap. Muat ulang aplikasi.');return}
+  const url=c.url+'/view?filename='+encodeURIComponent(f.filename)+'&subfolder='+encodeURIComponent(f.subfolder||'')+'&type='+encodeURIComponent(f.type||'output');
+  b.disabled=true;b.textContent='Mengunduh…';
+  try{
+   const response=await fetch(url);if(!response.ok)throw new Error('HTTP '+response.status);
+   const blob=await response.blob();if(!blob.size)throw new Error('File hasil kosong.');
+   const mime=blob.type|| (f.kind==='videos'?'video/mp4':f.kind==='gifs'?'image/gif':'image/png');
+   const ext=(f.filename.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'');
+   const name=('LDV-'+String(r.scene||'adegan').replace(/[^a-z0-9_-]+/gi,'-')+'.'+ext);
+   const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
+   const kind=mime.startsWith('video/')?'Video':mime.startsWith('audio/')?'Audio':'Gambar';
+   await assetPut({id,name,size:blob.size,type:mime,kind,blob,addedAt:new Date().toISOString(),origin:'ComfyUI',promptId:r.promptId});
+   await renderAssets();await populateCharacterRefs();b.textContent='Tersimpan di aset LDV';toast('Hasil render tersimpan di perpustakaan aset.');
+  }catch(e){b.disabled=false;b.textContent='Gagal simpan — coba lagi';toast('Tidak bisa mengambil file dari ComfyUI: '+e.message+'. Periksa CORS dan koneksi server.')}
+ });
+}
 async function runComfySceneJob(c,prompt,reference){
  let workflow=JSON.parse(c.workflow);
  if(!workflow[c.node]||!workflow[c.node].inputs||!(c.field in workflow[c.node].inputs))throw new Error('Node prompt tidak cocok dengan workflow.');
@@ -261,8 +282,8 @@ $('comfy-batch').onclick=async()=>{
    try{
     const result=await runComfySceneJob(c,buildSceneVideoPrompt(sc,i),reference);
     results.push({scene:sc.title,...result});
-    $('comfy-results').innerHTML=results.map(r=>'<article class="scene"><b>'+esc(r.scene)+'</b><p class="muted">Job '+esc(r.promptId)+'</p>'+r.files.map(f=>{const u=c.url+'/view?filename='+encodeURIComponent(f.filename)+'&subfolder='+encodeURIComponent(f.subfolder||'')+'&type='+encodeURIComponent(f.type||'output');return '<p>'+esc(f.kind.toUpperCase())+' · <a href="'+esc(u)+'" target="_blank" rel="noopener">Buka hasil</a></p>'}).join('')+'</article>').join('');
-   }catch(e){results.push({scene:sc.title,error:e.message});$('comfy-results').innerHTML=results.map(r=>'<article class="scene"><b>'+esc(r.scene)+'</b><p>'+ (r.error?'GAGAL: '+esc(r.error):'Job '+esc(r.promptId))+'</p>'+ (r.files||[]).map(f=>{const u=c.url+'/view?filename='+encodeURIComponent(f.filename)+'&subfolder='+encodeURIComponent(f.subfolder||'')+'&type='+encodeURIComponent(f.type||'output');return '<p><a href="'+esc(u)+'" target="_blank" rel="noopener">Buka hasil '+esc(f.filename)+'</a></p>'}).join('')+'</article>').join('')}
+    renderComfyBatchResults(results,c);
+   }catch(e){results.push({scene:sc.title,error:e.message});renderComfyBatchResults(results,c)}
   }
   const done=results.filter(x=>x.files).length,failed=results.length-done;
   $('comfy-status').textContent='Antrean selesai. Berhasil: '+done+'; gagal/dihentikan: '+failed+'. Hasil ditampilkan per adegan.';
