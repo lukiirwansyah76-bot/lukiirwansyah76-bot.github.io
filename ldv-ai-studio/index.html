@@ -106,24 +106,35 @@ function lipViseme(word){
  const shapes={a:'A — mulut terbuka',i:'I — senyum/renggang',u:'U — bibir membulat',e:'E — terbuka sedang',o:'O — bibir membulat sedang'};
  return shapes[v]||'NETRAL — transisi / konsonan';
 }
-$('voice-lipsync-export').onclick=()=>{
- const rows=[];let cursor=0;
- scenes.forEach((sc,si)=>{
-  const text=String(sc.dialog||'').trim();if(!text)return;
-  const words=text.split(/\\s+/).filter(Boolean),seconds=Math.max(2,Number(sc.duration)||Math.ceil(words.length/2.5));
-  const speaker=sc.character||'Narator / umum',char=characters.find(c=>c.name===speaker);
-  const rate=words.length/seconds;
-  words.forEach((word,wi)=>{
-   const start=cursor+wi/rate,end=cursor+(wi+1)/rate;
-   rows.push({sceneNumber:si+1,scene:sc.title||('Adegan '+(si+1)),speaker,word:word.replace(/^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}.,!?]+$/gu,''),startSeconds:Number(start.toFixed(3)),endSeconds:Number(end.toFixed(3)),mouthGuide:lipViseme(word),voiceNote:char&&char.voice||'',audioAssetId:sc.audioAssetId||null,audioAssetName:sc.audioAssetName||null});
-  });
-  cursor+=seconds;
- });
- if(!rows.length){toast('Belum ada dialog. Tambahkan dialog di Scene Director dahulu.');return}
- download('ldv-lipsync-guide.json',JSON.stringify({format:'LDV-LIPSYNC-GUIDE-1.0',type:'estimated_word_timing_not_audio_analysis',note:'Perkiraan timing kata dibagi merata berdasarkan durasi adegan. audioAssetName/audioAssetId merujuk audio final yang ditautkan, tetapi timing tidak dianalisis dari waveform. Cocokkan ulang dengan audio final.',totalEstimatedSeconds:Number(cursor.toFixed(3)),cues:rows},null,2),'application/json');
- const lines=['ADEGAN | PEMBICARA | MULAI | SELESAI | KATA | PANDUAN MULUT',...rows.map(x=>[x.scene,x.speaker,x.startSeconds,x.endSeconds,x.word,x.mouthGuide].join(' | '))];
- download('ldv-lipsync-guide.txt',lines.join('\\n'),'text/plain');
- toast(rows.length+' panduan timing kata diekspor.');
+async function getAudioAssetDuration(assetId){
+ if(!assetId||!assetDb)return null;
+ const asset=(await assetAll()).find(a=>a.id===assetId);
+ if(!asset||asset.kind!=='Audio'||!asset.blob)return null;
+ const url=URL.createObjectURL(asset.blob);
+ try{return await new Promise(resolve=>{const audio=new Audio();let settled=false;const finish=value=>{if(settled)return;settled=true;audio.removeAttribute('src');audio.load();URL.revokeObjectURL(url);resolve(value)};audio.preload='metadata';audio.onloadedmetadata=()=>finish(Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:null);audio.onerror=()=>finish(null);audio.src=url;setTimeout(()=>finish(null),12000)})}catch(e){URL.revokeObjectURL(url);return null}
+}
+$('voice-lipsync-export').onclick=async()=>{
+ const button=$('voice-lipsync-export');button.disabled=true;button.textContent='Membaca durasi audio…';
+ try{
+  const rows=[],sceneTiming=[];let cursor=0;
+  for(let si=0;si<scenes.length;si++){
+   const sc=scenes[si],dialog=String(sc.dialog||'').trim();if(!dialog)continue;
+   const words=dialog.split(/\\s+/).filter(Boolean),audioDuration=await getAudioAssetDuration(sc.audioAssetId);
+   const duration=audioDuration||Math.max(2,Number(sc.duration)||Math.ceil(words.length/2.5));
+   const speaker=sc.character||'Narator / umum',char=characters.find(c=>c.name===speaker),rate=words.length/duration;
+   sceneTiming.push({sceneNumber:si+1,scene:sc.title||('Adegan '+(si+1)),startSeconds:Number(cursor.toFixed(3)),endSeconds:Number((cursor+duration).toFixed(3)),durationSeconds:Number(duration.toFixed(3)),durationSource:audioDuration?'actual_audio_file_metadata':'estimated_scene_duration',audioAssetId:sc.audioAssetId||null,audioAssetName:sc.audioAssetName||null});
+   words.forEach((word,wi)=>{const start=cursor+wi/rate,end=cursor+(wi+1)/rate;rows.push({sceneNumber:si+1,scene:sc.title||('Adegan '+(si+1)),speaker,word:word.replace(/^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}.,!?]+$/gu,''),startSeconds:Number(start.toFixed(3)),endSeconds:Number(end.toFixed(3)),mouthGuide:lipViseme(word),voiceNote:char&&char.voice||'',audioAssetId:sc.audioAssetId||null,audioAssetName:sc.audioAssetName||null,durationSource:audioDuration?'actual_audio_file_metadata':'estimated_scene_duration'})});
+   cursor+=duration;
+  }
+  if(!rows.length){toast('Belum ada dialog. Tambahkan dialog di Scene Director dahulu.');return}
+  const actual=sceneTiming.filter(x=>x.durationSource==='actual_audio_file_metadata').length;
+  const data={format:'LDV-LIPSYNC-GUIDE-1.1',type:'word_timing_scaled_to_audio_duration_when_available',note:'Jika audio final ditautkan, panjang adegan mengikuti durasi file audio dari metadata media. Timing kata tetap dibagi merata; belum menganalisis waveform, jeda, fonem atau viseme sebenarnya. Adegan tanpa audio memakai perkiraan durasi storyboard.',totalEstimatedSeconds:Number(cursor.toFixed(3)),scenes:sceneTiming,cues:rows};
+  download('ldv-lipsync-guide.json',JSON.stringify(data,null,2),'application/json');
+  const lines=['ADEGAN | PEMBICARA | MULAI | SELESAI | KATA | PANDUAN MULUT | SUMBER DURASI',...rows.map(x=>[x.scene,x.speaker,x.startSeconds,x.endSeconds,x.word,x.mouthGuide,x.durationSource].join(' | '))];
+  download('ldv-lipsync-guide.txt',lines.join('\\n'),'text/plain');
+  toast(rows.length+' timing kata diekspor; '+actual+' adegan memakai durasi audio aktual.');
+ }catch(e){toast('Gagal membaca audio: '+e.message)}
+ finally{button.disabled=false;button.textContent='Ekspor panduan lip-sync'}
 };
 
 
