@@ -6,15 +6,18 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
-import android.view.View
+import android.print.PrintAttributes
+import android.print.PrintManager
 import android.webkit.CookieManager
 import android.webkit.DownloadListener
+import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.ProgressBar
+import android.view.View
 import android.widget.Toast
 
 class MainActivity : Activity() {
@@ -47,12 +50,24 @@ class MainActivity : Activity() {
         webView.settings.setSupportMultipleWindows(false)
         webView.settings.javaScriptCanOpenWindowsAutomatically = false
         webView.setBackgroundColor(Color.rgb(17, 16, 14))
+        webView.addJavascriptInterface(AndroidBridge(), "LDVAndroid")
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 val host = uri.host ?: return true
                 if (uri.scheme == "https" && (host == "lukiirwansyah76-bot.github.io" || host.endsWith(".github.io"))) return false
                 return openExternal(uri)
+            }
+
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                val host = Uri.parse(url).host
+                if (host == "lukiirwansyah76-bot.github.io") {
+                    view.evaluateJavascript(
+                        "window.print = function(){ if(window.LDVAndroid){window.LDVAndroid.printPage();} };",
+                        null
+                    )
+                }
             }
         }
         webView.webChromeClient = object : WebChromeClient() {
@@ -69,6 +84,25 @@ class MainActivity : Activity() {
             }
         })
         if (savedInstanceState == null) webView.loadUrl(homeUrl) else webView.restoreState(savedInstanceState)
+    }
+
+    private inner class AndroidBridge {
+        @JavascriptInterface
+        fun printPage() {
+            runOnUiThread {
+                try {
+                    val manager = getSystemService(PRINT_SERVICE) as PrintManager
+                    val adapter = webView.createPrintDocumentAdapter("LDV-Finance-Report")
+                    manager.print(
+                        "LDV Finance - Laporan",
+                        adapter,
+                        PrintAttributes.Builder().build()
+                    )
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Fitur cetak belum tersedia di perangkat ini.", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
     }
 
     private fun openExternal(uri: Uri): Boolean {
@@ -100,6 +134,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         webView.stopLoading()
+        webView.removeJavascriptInterface("LDVAndroid")
         webView.destroy()
         super.onDestroy()
     }
