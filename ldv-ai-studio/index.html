@@ -159,8 +159,8 @@ function renderTimeline(){
   if(['dialog','narration','music'].includes(c.track)){
    const v=prompt('Volume audio (0 sampai 2; 1 = normal):',String(gain));if(v===null)return;gain=Number(v);
    if(!Number.isFinite(gain)||gain<0||gain>2){toast('Volume harus 0–2.');return}
-   const o=prompt('Geser posisi audio dari awal timeline (detik, boleh negatif):',String(offset));if(o===null)return;offset=Number(o);
-   if(!Number.isFinite(offset)||Math.abs(offset)>36000){toast('Posisi audio tidak valid.');return}
+   const o=prompt('Geser posisi audio dari awal timeline (detik, 0 atau lebih):',String(offset));if(o===null)return;offset=Number(o);
+   if(!Number.isFinite(offset)||offset<0||offset>36000){toast('Posisi audio harus 0–36000 detik.');return}
    const fi=prompt('Fade in audio (detik, 0–30):',String(fadeIn));if(fi===null)return;fadeIn=Number(fi);
    const fo=prompt('Fade out audio (detik, 0–30):',String(fadeOut));if(fo===null)return;fadeOut=Number(fo);
    if(!Number.isFinite(fadeIn)||!Number.isFinite(fadeOut)||fadeIn<0||fadeOut<0||fadeIn>30||fadeOut>30||fadeIn+fadeOut>d){toast('Fade harus 0–30 detik dan totalnya tidak boleh melebihi durasi klip.');return}
