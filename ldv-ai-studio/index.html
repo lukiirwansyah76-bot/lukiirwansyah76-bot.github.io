@@ -408,5 +408,5 @@ const savedComfy=loadComfySettings();$('comfy-url').value=savedComfy.url;$('comf
 $('export-projects').onclick=()=>download('ldv-ai-studio-backup.json',JSON.stringify({projects,scenes,timeline,characters},null,2),'application/json');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-renderScenes();renderCharacters();refreshAudioStudio();openAssetDb().then(()=>{renderAssets();populateCharacterRefs()}).catch(e=>{$('asset-status').textContent='Penyimpanan aset tidak tersedia di browser ini: '+e.message});
+renderScenes();renderCharacters();refreshAudioStudio();openAssetDb().then(()=>{renderAssets();populateCharacterRefs();populateVoiceAudioAssets()}).catch(e=>{$('asset-status').textContent='Penyimpanan aset tidak tersedia di browser ini: '+e.message});
 </script></body></html>
