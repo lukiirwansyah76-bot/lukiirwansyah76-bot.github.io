@@ -386,6 +386,13 @@ function buildSceneVideoPrompt(sc,index){
  'Second character identity: '+(partner?characterDescription(partner):(sc.interactionPartner||'No second character selected')),
  'Location: '+(sc.location||'A coherent cinematic environment.'),
  'Dialogue: '+(sc.dialog||'No dialogue; communicate through natural expressions and action.'),
+ 'Primary body action: '+(sc.bodyAction||'Perform one clear, purposeful action that supports the scene.'),
+ 'Hand and arm gesture: '+(sc.gesture||'Relaxed natural gestures, no unnecessary movement.'),
+ 'Body movement: '+(sc.bodyMotion||'Subtle breathing, weight shift and natural settling motion.'),
+ 'Movement intensity: '+(sc.motionIntensity||'Moderate and natural'),
+ 'Facial performance: '+(sc.expression||'Natural / neutral')+'; intensity '+(sc.expressionIntensity||'Moderate')+'. Use coordinated eyes, eyebrows, eyelids, cheeks and jaw; avoid frozen expressions.',
+ 'Action timing: establish pose and environment at the beginning; perform the main action clearly through the middle; finish with a natural settle and readable final pose. Avoid abrupt pose changes or unrelated extra actions.',
+ 'Motion quality: believable weight transfer, grounded foot contact, stable body proportions, natural acceleration and deceleration, secondary motion in clothing and hair, coherent hands and fingers.',
  'Shot size: '+(sc.camera||'Medium shot')+'. Camera movement: '+(sc.movement||'Smooth controlled camera movement.'),'Camera angle: '+(sc.cameraAngle||'Eye-level, natural perspective'),'Lens and perspective: '+(sc.lens||'Natural 35mm cinematic perspective'),'Focus and depth: '+(sc.focus||'Keep main character sharp with softly separated background'),'Composition: '+(sc.composition||'Rule of thirds with clean headroom'),'Camera stability: '+(sc.stability||'Smooth stabilized cinematic movement'),'Frame aspect ratio: '+(sc.frame||'16:9 widescreen cinematic frame'),
  'Duration target: '+(sc.duration||8)+' seconds.',
  'Character interaction: '+(sc.interaction||'No direct interaction'),'Interaction partner: '+(sc.interactionPartner||'No second character selected'),'Eye-line: '+(sc.gaze||'Natural eye contact'),'Dialogue turn-taking: '+(sc.turnPattern||'Clear conversational pauses'),'Interaction choreography: both characters respond to each other with coordinated timing, believable distance and natural settling gestures.','Sound ambience: '+(sc.sound||'Natural environment ambience.'),
@@ -396,8 +403,9 @@ function buildSceneVideoPrompt(sc,index){
  'Props continuity: '+(sc.props||'Preserve prop positions and ownership from adjacent scenes'),
  'Lighting and time continuity: '+(sc.lighting||'Keep lighting direction, color temperature and time of day consistent unless motivated by story'),'Time of day: '+(sc.timeOfDay||'Golden hour sunrise'),'Weather: '+(sc.weather||'Clear calm weather'),'Lighting mood: '+(sc.lightMood||'Soft cinematic natural lighting'),'Light direction: '+(sc.lightDirection||'Soft key light from camera left'),'Environment details: '+(sc.environmentDetail||'Natural environmental motion'),'Atmosphere: '+(sc.atmosphere||'Clean crisp air'),
  'Special continuity notes: '+(sc.continuityNotes||'No additional notes'),
- 'Continuity: maintain screen direction, character scale, costume, props, environment state and lighting continuity with adjacent scenes.',
- 'Avoid: flicker, jitter, face drift, costume changes, warped anatomy, extra limbs, text, subtitles, watermark.'].join('\\n');
+ 'Continuity: maintain screen direction, character scale, costume, props, environment state and lighting continuity with adjacent scenes. Keep the same character count and preserve each character identity for the entire shot.',
+ 'Temporal consistency: one continuous shot, no unmotivated cuts, no sudden camera teleportation, no background replacement, no character duplication.',
+ 'Avoid: flicker, jitter, face drift, costume changes, warped anatomy, extra limbs, sliding feet, rubber limbs, uncontrolled hand motion, lip flapping, text, subtitles, watermark.'].join('\\n');
 }
 function renderComfyBatchResults(results,c){
  const root=$('comfy-results');
