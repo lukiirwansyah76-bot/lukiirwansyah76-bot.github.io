@@ -39,7 +39,7 @@
 <div class="field"><label for="comfy-workflow">Workflow API JSON</label><textarea id="comfy-workflow" rows="7" placeholder="Tempel workflow API JSON dari ComfyUI di sini. Gunakan Save (API Format), bukan workflow canvas biasa."></textarea></div>
 <div class="field"><label for="comfy-prompt">Prompt video</label><textarea id="comfy-prompt" rows="4" placeholder="Tulis prompt adegan atau salin prompt dari Scene Director."></textarea></div><div class="field"><label for="comfy-character">Karakter tetap untuk adegan ini</label><select id="comfy-character"><option value="">Pilih karakter dari Character Bible…</option></select><div class="actions"><button class="btn secondary" id="comfy-load-character">Muat identitas + gambar karakter</button></div><p class="muted">Mengambil deskripsi dan gambar referensi tersimpan dari Character Bible. Gunakan karakter yang sama pada setiap adegan.</p></div><div class="field"><label for="comfy-reference-image">Gambar referensi karakter (opsional)</label><input id="comfy-reference-image" type="file" accept="image/png,image/jpeg,image/webp"><p class="muted">Gambar akan diunggah ke server ComfyUI sebagai input sementara untuk image-to-video. Pastikan Anda memiliki hak atas gambar tersebut.</p></div>
 <div class="actions"><button class="btn secondary" id="comfy-load-wan">Muat workflow Wan 2.2 5B</button><button class="btn secondary" id="comfy-download-wan">Unduh workflow JSON</button><button class="btn secondary" id="comfy-save">Simpan pengaturan</button><button class="btn secondary" id="comfy-test">Uji koneksi</button><button class="btn gold" id="comfy-send">Kirim job video</button></div>
-<div id="comfy-status" class="output" style="margin-top:12px">Belum terhubung. Isi alamat server dan workflow API terlebih dahulu.</div><div class="actions"><button class="btn secondary" id="comfy-validate">Periksa workflow</button></div><div id="comfy-diagnostics" class="output" style="margin-top:10px">Pemeriksaan workflow belum dijalankan.</div><div id="comfy-results" class="sub" style="margin-top:10px"></div>
+<div id="comfy-status" class="output" style="margin-top:12px">Belum terhubung. Isi alamat server dan workflow API terlebih dahulu.</div><div class="actions"><button class="btn secondary" id="comfy-validate">Periksa workflow</button><button class="btn secondary" id="comfy-check-server">Periksa model di server</button></div><div id="comfy-diagnostics" class="output" style="margin-top:10px">Pemeriksaan workflow belum dijalankan.</div><div id="comfy-results" class="sub" style="margin-top:10px"></div>
 <p class="muted">Browser harus dapat menjangkau server dan izin CORS harus benar. Jangan tempel API key rahasia. Jangan membuka ComfyUI tanpa perlindungan ke internet.</p></div><div class="panel" style="margin-bottom:16px"><h2>🎬 Mesin video lokal — jalur hemat biaya</h2>
 <p class="sub">LDV menyiapkan prompt dan paket adegan. Untuk menghasilkan klip sungguhan, jalankan model video pada komputer dengan GPU lalu impor hasilnya ke perpustakaan aset.</p>
 <div class="notice"><b>Rekomendasi awal: Wan 2.2 TI2V-5B melalui ComfyUI.</b> Model berbobot terbuka dengan lisensi Apache 2.0. Ini bukan mesin yang berjalan di HP Android biasa; proses generasi memerlukan komputer/GPU yang memadai dan ruang penyimpanan model besar. Hasil video tetap perlu diperiksa sebelum dipakai secara komersial.</div>
@@ -174,6 +174,34 @@ $('comfy-validate').onclick=()=>{
  const d=validateComfyWorkflow(),root=$('comfy-diagnostics');
  if(d.errors.length){root.textContent='BELUM SIAP — '+d.errors.join(' ')+(d.warnings.length?' Peringatan: '+d.warnings.join(' '):'');return}
  root.textContent='STRUKTUR WORKFLOW LOLOS ('+d.nodeCount+' node). '+(d.warnings.length?'Perhatian: '+d.warnings.join(' '):'Tidak ditemukan masalah struktur dasar.')+' Ini belum membuktikan model tersedia atau GPU cukup; lakukan uji job kecil di server.';
+};
+$('comfy-check-server').onclick=async()=>{
+ const c=comfyConfig(),root=$('comfy-diagnostics');
+ if(!c.url){root.textContent='Isi alamat server ComfyUI terlebih dahulu.';return}
+ let wf;try{wf=JSON.parse(c.workflow)}catch(e){root.textContent='Workflow JSON belum valid: '+e.message;return}
+ root.textContent='Memeriksa server, node, dan daftar model…';
+ try{
+  const [stats,info]=await Promise.all([comfyJson(c.url+'/system_stats'),comfyJson(c.url+'/object_info')]);
+  const missing=[],classes=[...new Set(Object.values(wf).map(n=>n&&n.class_type).filter(Boolean))];
+  classes.forEach(name=>{if(!info[name])missing.push(name)});
+  const modelChecks=[];
+  const map={UNETLoader:{folder:'diffusion_models',field:'unet_name'},CLIPLoader:{folder:'text_encoders',field:'clip_name'},VAELoader:{folder:'vae',field:'vae_name'},CheckpointLoaderSimple:{folder:'checkpoints',field:'ckpt_name'}};
+  for(const node of Object.values(wf)){
+   const spec=map[node&&node.class_type];if(!spec||!node.inputs||!node.inputs[spec.field])continue;
+   const wanted=node.inputs[spec.field];let available=[];
+   try{available=await comfyJson(c.url+'/models/'+spec.folder)}catch(e){modelChecks.push(spec.folder+': daftar tidak bisa dibaca ('+e.message+')');continue}
+   const exists=Array.isArray(available)&&available.includes(wanted);
+   modelChecks.push(wanted+': '+(exists?'TERSEDIA':'TIDAK DITEMUKAN')+' di '+spec.folder);
+  }
+  const lines=['Server ComfyUI merespons.','Node workflow: '+classes.length+' jenis diperiksa.',missing.length?'Node tidak dikenal di server: '+missing.join(', '):'Semua class_type workflow dikenali server.'];
+  lines.push(...modelChecks);
+  const devices=stats.devices||[];
+  if(devices.length)lines.push('Perangkat terdeteksi: '+devices.map(d=>(d.name||d.type||'GPU')+(d.vram_total?' · VRAM '+Math.round(d.vram_total/1073741824)+' GB':'')).join('; '));
+  else lines.push('Info perangkat tidak tersedia dalam format standar.');
+  if(missing.length||modelChecks.some(x=>x.includes('TIDAK DITEMUKAN')))lines.push('Status: BELUM SIAP — pasang node/model yang hilang lalu periksa kembali.');
+  else lines.push('Status struktur dan file model: lolos pemeriksaan awal. Jalankan satu job pendek untuk menguji kompatibilitas dan kapasitas GPU.');
+  root.textContent=lines.join('\\n');
+ }catch(e){root.textContent='Pemeriksaan server gagal: '+e.message+'. Pastikan server hidup, URL benar, HTTPS/CORS diizinkan, dan endpoint ComfyUI dapat diakses.'}
 };
 function loadComfySettings(){try{return {...comfyDefaults,...JSON.parse(localStorage.getItem('ldv_comfy_settings')||'{}')}}catch(e){return comfyDefaults}}
 function saveComfySettings(){const c=comfyConfig();localStorage.setItem('ldv_comfy_settings',JSON.stringify(c));$('comfy-status').textContent='Pengaturan disimpan di browser ini.';return c}
