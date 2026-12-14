@@ -1,6 +1,5 @@
 import http from "node:http";
 import fs from "node:fs/promises";
-import path from "node:path";
 
 const PORT = Number(process.env.PORT || 3000);
 const COMFYUI_URL = (process.env.COMFYUI_URL || "http://127.0.0.1:8188").replace(/\/$/, "");
@@ -64,8 +63,7 @@ async function comfyJson(url, options) {
   if (!response.ok) throw new Error("ComfyUI HTTP " + response.status);
   return response.json();
 }
-async function ownedJob(req, res, user) {
-  const id = decodeURIComponent(new URL(req.url, "http://localhost").pathname.split("/").pop());
+async function ownedJob(id, res, user) {
   const job = jobs.get(id);
   if (!job || job.userId !== user.id) { send(res, 404, { error: "Job tidak ditemukan." }); return null; }
   return job;
@@ -103,7 +101,7 @@ const server = http.createServer(async (req, res) => {
 
     const jobMatch = /^\/api\/jobs\/([^/]+)$/.exec(url.pathname);
     if (req.method === "GET" && jobMatch) {
-      const job = await ownedJob(req, res, user); if (!job) return;
+      const job = await ownedJob(jobMatch[1], res, user); if (!job) return;
       const history = await comfyJson(COMFYUI_URL + "/history/" + encodeURIComponent(jobMatch[1]));
       const item = history[jobMatch[1]];
       if (!item) return send(res, 200, { job_id: jobMatch[1], status: "running", outputs: [] });
@@ -118,7 +116,7 @@ const server = http.createServer(async (req, res) => {
 
     const fileMatch = /^\/api\/jobs\/([^/]+)\/file$/.exec(url.pathname);
     if (req.method === "GET" && fileMatch) {
-      const job = await ownedJob(req, res, user); if (!job) return;
+      const job = await ownedJob(fileMatch[1], res, user); if (!job) return;
       const history = await comfyJson(COMFYUI_URL + "/history/" + encodeURIComponent(fileMatch[1]));
       const item = history[fileMatch[1]];
       const filename = url.searchParams.get("filename") || "";
