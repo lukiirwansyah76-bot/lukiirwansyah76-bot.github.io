@@ -1,0 +1,14 @@
+name = "ldv-finance-api"
+main = "worker.js"
+compatibility_date = "2026-12-14"
+
+[[d1_databases]]
+binding = "LDV_FINANCE_DB"
+database_name = "ldv-finance-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+APP_ORIGIN = "https://lukiirwansyah76-bot.github.io"
+
+# Set ADMIN_TOKEN with: npx wrangler secret put ADMIN_TOKEN
+# Never commit the admin token or any private credential.
