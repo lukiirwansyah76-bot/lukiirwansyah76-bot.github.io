@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cara Kerja Blockchain dan Cryptocurrency | LUKI DIGITAL VISION</title>
-<meta name="description" content="Panduan pemula memahami cara kerja blockchain, transaksi cryptocurrency, Bitcoin, jaringan digital, dan keamanan aset crypto.">
+<title>Alur Interaksi Aplikasi Blockchain: Dari Wallet ke Jaringan | LUKI DIGITAL VISION</title>
+<meta name="description" content="Pahami alur interaksi aplikasi blockchain: permintaan dari dApp, persetujuan wallet, RPC, validasi node, eksekusi, dan pemeriksaan hasil transaksi.">
 <meta name="theme-color" content="#071326">
 <style>
 *{box-sizing:border-box}
@@ -52,37 +52,36 @@ gtag('config', 'G-FCG528L8HQ');
 <main class="wrap">
 <article class="article">
 <p>LUKI DIGITAL VISION • EDUKASI BLOCKCHAIN</p>
-<h1>Cara Kerja Blockchain dan Cryptocurrency: Panduan untuk Pemula</h1>
-<p class="intro">Mengenal teknologi di balik aset digital, transaksi crypto, dan ekosistem blockchain.</p>
+<h1>Alur Interaksi Aplikasi Blockchain: Dari Wallet ke Jaringan</h1>
+<p class="intro">Panduan ini mengikuti perjalanan satu tindakan pengguna saat berinteraksi dengan aplikasi blockchain: mulai dari memilih fungsi di aplikasi terdesentralisasi, memeriksa permintaan di wallet, hingga jaringan memproses dan mencatat hasilnya.</p>
 
-<h2>Pendahuluan</h2>
-<p>Blockchain dan cryptocurrency merupakan dua istilah yang sering muncul dalam perkembangan teknologi digital. Keduanya saling berkaitan, tetapi memiliki arti dan fungsi yang berbeda.</p>
-<p>Blockchain merupakan teknologi pencatatan data, sedangkan cryptocurrency adalah salah satu bentuk aset digital yang dapat menggunakan teknologi tersebut.</p>
+<h2>Gambaran Alur Interaksi</h2>
+<p>Ketika pengguna menekan tombol pada aplikasi Web3, tindakan tersebut tidak selalu langsung mengubah blockchain. Aplikasi biasanya menyiapkan permintaan, wallet meminta persetujuan pengguna, lalu transaksi dikirim ke jaringan melalui infrastruktur komunikasi seperti node atau layanan RPC.</p>
+<p>Urutan dan komponen dapat berbeda menurut blockchain, wallet, dan jenis aplikasi. Bagian berikut menjelaskan pola umum, bukan spesifikasi wajib untuk semua jaringan.</p>
 
 <h2>1. Apa Itu Blockchain?</h2>
 <p>Blockchain adalah sistem pencatatan digital yang menyimpan informasi dalam kumpulan blok yang saling terhubung. Salinan catatan dapat disimpan oleh banyak komputer dalam suatu jaringan.</p>
 <p>Pada blockchain publik, peserta jaringan dapat memeriksa transaksi sesuai aturan protokol. Data yang sudah dikonfirmasi umumnya sulit diubah tanpa memengaruhi catatan berikutnya dan mekanisme konsensus jaringan.</p>
 
-<h2>2. Bagaimana Blockchain Bekerja?</h2>
-<p>Secara sederhana, proses transaksi pada blockchain berlangsung melalui beberapa tahap:</p>
+<h2>2. Dari Aplikasi ke Node: Permintaan Dikirim ke Jaringan</h2>
+<p>Contoh alur umum saat pengguna menjalankan tindakan pada aplikasi:</p>
 <ol>
-<li>Pengguna membuat transaksi melalui aplikasi atau wallet.</li>
-<li>Transaksi disiarkan ke jaringan blockchain.</li>
-<li>Node jaringan memeriksa apakah transaksi memenuhi aturan.</li>
-<li>Mekanisme konsensus membantu jaringan menyepakati transaksi yang sah.</li>
-<li>Transaksi dimasukkan ke dalam blok.</li>
-<li>Blok ditambahkan ke rangkaian blockchain.</li>
+<li><strong>Aplikasi menyiapkan permintaan.</strong> Aplikasi dapat meminta pembacaan data atau menyiapkan transaksi untuk memanggil fungsi smart contract.</li>
+<li><strong>Wallet menampilkan detail.</strong> Untuk tindakan yang mengubah keadaan jaringan, wallet dapat menampilkan akun, jaringan, tujuan, data tindakan, dan perkiraan biaya.</li>
+<li><strong>Pengguna memeriksa dan menyetujui.</strong> Jangan menyetujui permintaan yang tujuan atau dampaknya tidak dipahami.</li>
+<li><strong>Permintaan dikirim.</strong> Wallet atau aplikasi mengirim transaksi yang telah ditandatangani ke node atau penyedia RPC.</li>
+<li><strong>Node memeriksa aturan.</strong> Pemeriksaan dapat mencakup format transaksi, tanda tangan, nonce, saldo, dan ketentuan protokol lainnya.</li>
+<li><strong>Jaringan memproses transaksi.</strong> Transaksi yang diterima dapat menunggu giliran, dieksekusi, lalu dicatat melalui mekanisme konsensus jaringan.</li>
 </ol>
-<p>Proses dan waktu konfirmasi berbeda-beda tergantung jaringan yang digunakan.</p>
+<p>Pembacaan data (read) sering kali tidak memerlukan tanda tangan transaksi, sedangkan tindakan yang mengubah keadaan jaringan (write) umumnya memerlukan persetujuan wallet dan dapat menimbulkan biaya. Proses dan waktu konfirmasi berbeda-beda tergantung jaringan.</p>
 
-<h2>3. Apa Itu Cryptocurrency?</h2>
-<p>Cryptocurrency adalah aset digital yang menggunakan teknik kriptografi dan sistem jaringan komputer untuk mendukung pencatatan serta pemindahan aset.</p>
+<h2>3. Apa Peran Cryptocurrency dalam Interaksi Ini?</h2>
+<p>Cryptocurrency atau token dapat digunakan sebagai aset yang dipindahkan, alat pembayaran biaya jaringan, atau komponen aplikasi tertentu. Fungsi setiap aset bergantung pada desain jaringan dan smart contract yang digunakan.</p>
 <p>Bitcoin merupakan salah satu cryptocurrency yang paling dikenal. Sementara itu, aset lain seperti Ether memiliki fungsi berbeda dalam ekosistem jaringan Ethereum.</p>
 
-<h2>4. Perbedaan Bitcoin dan Blockchain</h2>
-<p><strong>Blockchain</strong> adalah teknologi atau sistem pencatatan data.</p>
-<p><strong>Bitcoin</strong> adalah aset digital sekaligus jaringan pembayaran peer-to-peer yang menggunakan teknologi blockchain.</p>
-<p>Artinya, blockchain tidak sama dengan Bitcoin. Teknologi blockchain dapat digunakan untuk berbagai kebutuhan selain cryptocurrency.</p>
+<h2>4. Bedakan Jaringan, Aset, dan Aplikasi</h2>
+<p><strong>Jaringan blockchain</strong> adalah sistem yang menjalankan aturan dan menyimpan catatan. <strong>Aset digital</strong> adalah unit nilai atau token yang tercatat pada jaringan. <strong>Aplikasi</strong> adalah antarmuka atau program yang membantu pengguna berinteraksi dengan jaringan.</p>
+<p>Ketiganya berkaitan, tetapi tidak sama. Aplikasi dapat mengalami gangguan meskipun jaringan berjalan, dan tampilan aplikasi tidak menggantikan verifikasi data pada jaringan.</p>
 
 <h2>5. Apa Itu Wallet Crypto?</h2>
 <p>Wallet atau dompet crypto merupakan perangkat lunak atau perangkat keras yang membantu pengguna mengelola kunci kriptografi dan berinteraksi dengan jaringan blockchain.</p>
@@ -118,19 +117,20 @@ gtag('config', 'G-FCG528L8HQ');
 </ul>
 <p>Jangan pernah membagikan seed phrase atau private key. Periksa alamat penerima, jaringan, dan detail transaksi sebelum menyetujui pengiriman aset.</p>
 
-<h2>9. Cara Belajar Blockchain untuk Pemula</h2>
+<h2>9. Checklist Sebelum Menyetujui Tindakan di Aplikasi Web3</h2>
 <ol>
-<li>Pelajari konsep dasar blockchain.</li>
-<li>Pahami perbedaan coin dan token.</li>
-<li>Kenali fungsi wallet dan private key.</li>
-<li>Pelajari cara membaca transaksi melalui blockchain explorer.</li>
-<li>Kenali risiko dan praktik keamanan digital.</li>
-<li>Gunakan sumber informasi resmi dan tepercaya.</li>
+<li>Pastikan domain aplikasi benar dan berasal dari sumber resmi.</li>
+<li>Periksa jaringan yang sedang dipilih pada wallet.</li>
+<li>Baca alamat tujuan dan jenis tindakan yang diminta.</li>
+<li>Perhatikan apakah permintaan berupa transfer, pemanggilan kontrak, atau pemberian izin token.</li>
+<li>Periksa nilai dan satuan biaya sebelum menyetujui.</li>
+<li>Jangan pernah membagikan seed phrase atau private key kepada situs atau pihak lain.</li>
+<li>Setelah transaksi dikirim, simpan hash dan periksa hasilnya pada explorer jaringan yang sesuai.</li>
 </ol>
 
 <h2>Kesimpulan</h2>
 <p>Blockchain merupakan teknologi pencatatan digital yang menjadi fondasi bagi berbagai inovasi, termasuk cryptocurrency. Memahami cara kerja blockchain membantu pemula mengenali ekosistem Web3 dengan lebih baik.</p>
-<p>Mulailah dari pengetahuan dasar, utamakan keamanan, dan jangan terburu-buru mengambil keputusan finansial.</p>
+<p>Mulailah dengan membaca dokumentasi aplikasi dan jaringan. Untuk memahami detail pencatatan blok dan validasi node, baca <a href="blockchain.html">pembahasan struktur dan validasi blockchain</a>. Untuk langkah membaca hash, status, dan biaya, gunakan <a href="blockchain-pemula.html">panduan praktis blockchain explorer</a>. Utamakan keamanan dan jangan terburu-buru mengambil keputusan finansial.</p>
 <p><strong>LUKI DIGITAL VISION — Belajar, Berbagi, dan Berkembang bersama teknologi masa depan.</strong></p>
 <p><em>Explore Web3. Connect the Future. Build Opportunities.</em></p>
 
