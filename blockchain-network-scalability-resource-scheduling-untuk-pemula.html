@@ -120,7 +120,8 @@
         padding: 22px 16px 40px;
       }
     }
-  </style>
+  
+body{background:#0c1e19;}h1{font-size:clamp(2rem,5vw,3.1rem);border-left:5px solid #91e3c0;padding-left:18px;}h2{color:#91e3c0!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #91e3c055;}.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#17372c;border:1px solid #91e3c088;border-radius:18px;box-shadow:0 18px 45px #0003;}.field-guide h2{margin-top:0;color:#91e3c0!important;border:0}.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem}.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #91e3c055}.field-guide th{background:#91e3c022;color:#91e3c0}.field-guide li{margin:.55em 0}@media(max-width:650px){.field-guide table{display:block;overflow-x:auto}}</style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
   <script>
@@ -320,7 +321,8 @@
     <h3>Apakah semua blockchain menggunakan mekanisme scheduling yang sama?</h3>
     <p>Tidak. Setiap blockchain dapat menggunakan pendekatan berbeda sesuai desain protokol, arsitektur, dan kebutuhan operasionalnya.</p>
 
-  </article>
+  <section class="field-guide"><h2>Contoh Alur Penjadwalan</h2><p>Penjadwalan menentukan kapan pekerjaan dijalankan dan bagaimana pekerjaan menunggu giliran ketika kapasitas terbatas.</p><ol><li>Pekerjaan masuk ke antrean.</li><li>Scheduler memilih pekerjaan menurut kebijakan.</li><li>Pekerjaan memperoleh jatah CPU, I/O, atau kapasitas layanan.</li><li>Hasil dan waktu tunggu dicatat.</li><li>Operator mengevaluasi apakah antrean tumbuh atau pekerjaan tertunda.</li></ol><h3>Metrik yang berguna</h3><ul><li>Queue depth: jumlah pekerjaan menunggu.</li><li>Wait time: waktu tunggu sebelum pekerjaan dijalankan.</li><li>Service time: waktu untuk menyelesaikan pekerjaan.</li><li>Completion rate: jumlah pekerjaan selesai per periode.</li></ul><p>Antrean yang bertambah dapat disebabkan kapasitas kurang, pekerjaan berat, atau kebijakan penjadwalan yang tidak sesuai. Periksa bukti sebelum mengubah konfigurasi.</p></section>
+</article>
 
 </main>
 
