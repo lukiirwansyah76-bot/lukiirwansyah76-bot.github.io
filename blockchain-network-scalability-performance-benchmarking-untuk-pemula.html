@@ -188,7 +188,12 @@ gtag('config', 'G-FCG528L8HQ');
       <li>Memastikan hasil dapat diulang dan diverifikasi.</li>
     </ul>
 
-    <h2>9. Kesimpulan</h2>
+    <h2>Template Laporan Benchmark yang Dapat Diulang</h2>
+  <p>Hasil benchmark lebih berguna ketika tim lain dapat memahami dan mengulang pengujiannya. Catat sekurangnya:</p>
+  <ul><li><strong>Tujuan:</strong> pertanyaan yang ingin dijawab dan metrik utama.</li><li><strong>Lingkungan:</strong> jaringan, versi klien, perangkat keras, lokasi, konfigurasi, dan dependensi.</li><li><strong>Beban uji:</strong> pola transaksi, ukuran data, tingkat kedatangan permintaan, durasi, dan jumlah pengulangan.</li><li><strong>Hasil:</strong> throughput berhasil, latency p50/p95/p99, error rate, penggunaan sumber daya, dan biaya bila relevan.</li><li><strong>Kondisi pembanding:</strong> baseline dan perubahan yang diuji; ubah satu faktor utama pada satu waktu bila memungkinkan.</li><li><strong>Keterbatasan:</strong> kondisi yang tidak terwakili, gangguan eksternal, dan data yang tidak tersedia.</li></ul>
+  <p>Jangan membandingkan dua angka TPS dari pengujian dengan beban, perangkat keras, durasi, atau definisi transaksi yang berbeda seolah-olah setara. Publikasikan metode bersama hasil agar pembaca dapat menilai kualitas kesimpulannya.</p>
+
+  <h2>9. Kesimpulan</h2>
     <p>
       Performance benchmarking merupakan bagian penting dalam evaluasi
       skalabilitas blockchain. Dengan mengukur throughput, latency, TPS,
