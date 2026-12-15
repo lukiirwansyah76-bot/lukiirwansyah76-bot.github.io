@@ -1893,6 +1893,22 @@ Data harga dan perubahan 24 jam dari CoinGecko. Data dapat terlambat atau tidak 
   const filter = document.getElementById('web3-directory-category-filter');
   if(!grid || !search || !count || !filter) return;
 
+  // Kelompok artikel skalabilitas ditampilkan melalui satu pusat belajar,
+  // agar perpustakaan utama tidak dipenuhi judul yang sangat berdekatan.
+  const scalabilityCards = Array.from(grid.children).filter(item => {
+    if(!item.classList.contains('card')) return false;
+    const link = item.querySelector('a[href]');
+    const href = link ? link.getAttribute('href').split('?')[0] : '';
+    const slug = href.split('/').pop().toLowerCase();
+    return /^blockchain-network-scalability-/.test(slug);
+  });
+  scalabilityCards.forEach(item => item.remove());
+
+  const hubCard = document.createElement('div');
+  hubCard.className = 'card';
+  hubCard.innerHTML = '<div class="icon">🧩</div><h3>Blockchain Knowledge Center</h3><p>Jelajahi panduan blockchain berdasarkan kelompok materi: konsep, solusi skalabilitas, performa, infrastruktur, efisiensi sumber daya, keamanan, dan tata kelola.</p><a href="blockchain-knowledge-center.html" style="color:#39dcff;">Buka Pusat Pembelajaran →</a>';
+  grid.appendChild(hubCard);
+
   const cards = Array.from(grid.children).filter(
     item => item.classList.contains('card')
   );
