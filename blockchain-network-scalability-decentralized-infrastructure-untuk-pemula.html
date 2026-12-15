@@ -126,6 +126,19 @@ gtag('config', 'G-FCG528L8HQ');
   </tbody></table></div>
   <p>Hasil inventaris dapat digunakan untuk menyusun rencana diversifikasi, redundansi, dan pemantauan. Jangan menyamakan banyak alamat node dengan banyak operator independen tanpa memeriksa kepemilikan dan ketergantungan infrastrukturnya.</p>
 
+  <h2>Contoh Analisis Failure Domain</h2>
+  <p>Desentralisasi operasional tidak cukup dinilai dari jumlah node. Beberapa node dapat bergantung pada penyedia cloud, wilayah, jaringan, atau tim operator yang sama. Ketergantungan bersama ini membentuk <em>failure domain</em>: satu gangguan dapat memengaruhi banyak node sekaligus.</p>
+  <table>
+    <thead><tr><th>Ketergantungan bersama</th><th>Risiko saat terganggu</th><th>Pertanyaan pemeriksaan</th></tr></thead>
+    <tbody>
+      <tr><td>Penyedia cloud yang sama</td><td>Banyak node dapat tidak tersedia bersamaan</td><td>Apakah operator tersebar pada penyedia berbeda?</td></tr>
+      <tr><td>Wilayah geografis sama</td><td>Gangguan listrik atau konektivitas regional</td><td>Apakah lokasi punya jalur jaringan dan daya cadangan?</td></tr>
+      <tr><td>Perangkat lunak klien sama</td><td>Bug klien dapat berdampak luas</td><td>Apakah ada keragaman klien yang benar-benar didukung?</td></tr>
+      <tr><td>Tim atau kunci administrasi sama</td><td>Kesalahan akses dapat memengaruhi banyak sistem</td><td>Apakah akses, pemulihan, dan tanggung jawab dipisahkan?</td></tr>
+    </tbody>
+  </table>
+  <p>Ini adalah kerangka pemeriksaan, bukan skor desentralisasi. Gunakan data operator dan arsitektur yang dapat diverifikasi; jangan menyimpulkan tingkat desentralisasi hanya dari jumlah alamat node.</p>
+
   <h2>Penutup</h2>
   <p>Memahami infrastruktur terdesentralisasi membantu pemula melihat bahwa skalabilitas blockchain tidak hanya bergantung pada kecepatan transaksi. Kualitas node, validator, penyimpanan, komunikasi, dan distribusi operator juga berperan penting dalam pertumbuhan jaringan Web3.</p>
 
