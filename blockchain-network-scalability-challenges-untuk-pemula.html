@@ -191,6 +191,18 @@ gtag('config', 'G-FCG528L8HQ');
     <strong>Catatan penting:</strong> Tidak ada solusi skalabilitas yang bebas dari trade-off. Evaluasi harus mempertimbangkan kondisi pengujian, asumsi keamanan, biaya, desentralisasi, dan pengalaman pengguna.
   </div>
 
+  <h2>Studi Kasus: Membaca Gejala Kemacetan Jaringan</h2>
+  <p>Bayangkan sebuah aplikasi mencatat bahwa transaksi pengguna lebih lama diproses pada jam sibuk. Gejala ini belum cukup untuk menyimpulkan bahwa blockchain harus mengganti konsensus atau menambah kapasitas server. Operator perlu memisahkan masalah pada lapisan protokol, node, koneksi, dan aplikasi.</p>
+  <div class="table-wrap"><table><thead><tr><th>Gejala yang diamati</th><th>Pemeriksaan awal</th><th>Kesimpulan yang belum boleh diambil</th></tr></thead><tbody>
+  <tr><td>Antrean transaksi meningkat</td><td>Bandingkan permintaan masuk, transaksi yang diproses, dan waktu tunggu.</td><td>Belum tentu kapasitas seluruh jaringan rendah.</td></tr>
+  <tr><td>Respons RPC lambat</td><td>Uji beberapa endpoint dan periksa beban CPU, memori, serta koneksi node.</td><td>Belum tentu finalitas blockchain ikut melambat.</td></tr>
+  <tr><td>Biaya transaksi naik</td><td>Periksa mekanisme fee dan tingkat persaingan ruang blok pada jaringan yang dipakai.</td><td>Belum tentu penyebabnya kekurangan RAM atau bandwidth.</td></tr>
+  <tr><td>Sinkronisasi node tertinggal</td><td>Periksa status peer, disk I/O, ruang penyimpanan, dan log sinkronisasi.</td><td>Belum tentu seluruh validator mengalami kondisi sama.</td></tr>
+  </tbody></table></div>
+  <h3>Urutan investigasi yang aman</h3>
+  <ol><li>Tentukan metrik yang berubah dan kapan perubahan mulai terjadi.</li><li>Bandingkan dengan baseline pada jam normal, bukan hanya satu tangkapan layar.</li><li>Periksa apakah gangguan terjadi pada satu node, satu penyedia RPC, atau banyak peserta.</li><li>Catat perubahan konfigurasi atau pembaruan yang berdekatan dengan waktu gangguan.</li><li>Uji satu hipotesis pada lingkungan yang aman sebelum menerapkan perubahan luas.</li></ol>
+  <p>Catatan investigasi sebaiknya memuat waktu, jaringan, endpoint atau node yang diuji, metrik sebelum dan sesudah, serta batasan pengujian. Cara ini membantu pembaca membedakan dugaan dari bukti.</p>
+
   <h2>15. Kesimpulan</h2>
 
   <p>Blockchain Network Scalability Challenges mencakup berbagai hambatan yang muncul ketika jaringan menghadapi peningkatan aktivitas. Tantangannya meliputi throughput terbatas, congestion, latency, biaya transaksi, kebutuhan penyimpanan, bandwidth, keamanan, dan desentralisasi.</p>
