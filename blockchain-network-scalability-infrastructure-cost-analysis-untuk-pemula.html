@@ -227,6 +227,18 @@ gtag('config', 'G-FCG528L8HQ');
       mengikuti kebutuhan jaringan.
     </p>
 
+    <h2>Template Menghitung Total Biaya Kepemilikan</h2>
+    <p>Perbandingan biaya sebaiknya memakai periode dan beban kerja yang sama. Selain tagihan server, masukkan biaya yang sering terlewat agar pilihan infrastruktur tidak terlihat murah hanya karena sebagian komponen belum dihitung.</p>
+    <div class="table-wrap"><table><thead><tr><th>Kelompok biaya</th><th>Contoh yang dicatat</th><th>Periode / satuan</th></tr></thead><tbody>
+    <tr><td>Komputasi</td><td>VM, CPU, RAM, lisensi atau biaya layanan</td><td>Bulanan</td></tr>
+    <tr><td>Penyimpanan</td><td>Volume data, snapshot, backup, IOPS</td><td>GB-bulan atau biaya per operasi</td></tr>
+    <tr><td>Jaringan</td><td>Transfer keluar, alamat IP, konektivitas, proteksi trafik</td><td>GB atau bulanan</td></tr>
+    <tr><td>Keandalan</td><td>Node cadangan, monitoring, pemulihan, redundansi</td><td>Bulanan dan biaya insiden</td></tr>
+    <tr><td>Operasional</td><td>Waktu engineer, pembaruan, audit, pemeliharaan</td><td>Jam kerja dan biaya tenaga</td></tr>
+    </tbody></table></div>
+    <p><strong>Rumus pembanding:</strong> total biaya periode = komputasi + penyimpanan + jaringan + keandalan + operasional. Jika membandingkan biaya per transaksi, bagi total biaya pada periode yang sama dengan jumlah transaksi berhasil pada periode itu. Nyatakan apakah transaksi gagal, pengujian, atau aktivitas internal ikut dihitung.</p>
+    <p>Angka hasil hitung hanya berlaku untuk konfigurasi, lokasi, penyedia, dan beban kerja yang dicatat. Harga layanan dapat berubah; karena itu, simpan tanggal pengambilan harga dan jangan menyajikan contoh perhitungan sebagai tarif universal.</p>
+
     <h2>Penutup</h2>
     <p>
       Memahami biaya infrastruktur merupakan salah satu bekal penting
