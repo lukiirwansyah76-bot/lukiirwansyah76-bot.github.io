@@ -40,7 +40,21 @@
       border-top: 1px solid #29415b;
       color: #a9bdd3;
     }
-  </style>
+  
+/* Editorial treatment: Panduan Keputusan: Kapan Node Perlu Menambah atau Membagi Sumber Daya? */
+body{background:#17140d;}
+article,main,.container{max-width:940px!important;margin-left:auto!important;margin-right:auto!important;}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.035em;border-left:5px solid #f6b84b;padding-left:18px;margin-top:28px;}
+h2{color:#f6b84b!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #f6b84b55;}
+.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#292114;border:1px solid #f6b84b88;border-radius:18px;box-shadow:0 18px 45px #0003;}
+.field-guide h2{margin-top:0;color:#f6b84b!important;border:0;font-size:1.55rem;}
+.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #f6b84b55;}
+.field-guide th{background:#f6b84b22;color:#f6b84b;}
+.field-guide pre{white-space:pre-wrap;background:#050b12;color:#eaf3ff;padding:16px;border-radius:10px;overflow:auto;}
+.field-guide li{margin:.55em 0;}
+@media(max-width:650px){.field-guide{overflow-wrap:anywhere}.field-guide table{display:block;overflow-x:auto;white-space:normal}}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3795917704079662" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-network-scalability-resource-allocation-untuk-pemula.html">
 
@@ -159,6 +173,14 @@ gtag('config', 'G-FCG528L8HQ');
 </ul>
 </section>
 
+<section class="field-guide"><h2>Alat Praktis: Lembar Keputusan Alokasi Node</h2><p>Gunakan urutan ini sebelum mengubah kapasitas perangkat. Catat kondisi pada jam beban normal dan jam sibuk agar keputusan tidak didasarkan pada satu lonjakan sesaat.</p><table><thead><tr><th>Gejala</th><th>Yang diperiksa lebih dulu</th><th>Keputusan yang mungkin</th></tr></thead><tbody><tr><td>CPU terus padat</td><td>Proses node, validasi, sinkronisasi, proses lain</td><td>Optimasi proses atau tambah kapasitas komputasi jika terbukti menjadi batas</td></tr><tr><td>RAM menipis</td><td>Penggunaan per proses, cache, swap, log</td><td>Sesuaikan konfigurasi yang didukung atau tambah memori</td></tr><tr><td>Disk lambat/penuh</td><td>Ruang kosong, I/O wait, pertumbuhan database</td><td>Evaluasi media, retensi, pruning yang didukung klien</td></tr><tr><td>Jaringan padat</td><td>Traffic masuk/keluar, packet loss, latency</td><td>Perbaiki koneksi atau distribusi layanan; jangan langsung menambah CPU</td></tr></tbody></table><h3>Contoh catatan sebelum keputusan</h3><pre>Jenis node:
+Perangkat lunak dan versi:
+Periode pengamatan:
+Beban saat normal:
+Beban saat sibuk:
+Metrik yang menjadi bottleneck:
+Perubahan yang akan diuji:
+Hasil sebelum / sesudah:</pre><p><strong>Batas penting:</strong> alokasi sumber daya mengatur kapasitas perangkat atau layanan yang menjalankan node. Ini tidak mengubah parameter konsensus atau batas protokol blockchain.</p></section>
 </article>
 </body>
 </html>
