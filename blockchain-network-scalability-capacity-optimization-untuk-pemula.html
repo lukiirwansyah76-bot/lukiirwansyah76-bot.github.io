@@ -182,7 +182,17 @@ gtag('config', 'G-FCG528L8HQ');
       <li>Optimasi infrastruktur tidak otomatis meningkatkan kapasitas protokol.</li>
     </ul>
 
-    <h2>12. Kesimpulan</h2>
+    <h2>Contoh Diagnosis Bottleneck Sebelum Upgrade</h2>
+  <p>Optimasi kapasitas dimulai dengan menemukan sumber keterbatasan, bukan langsung menambah spesifikasi server. Misalnya, node merespons lambat ketika melakukan sinkronisasi. Catat metrik pada interval yang sama dan bandingkan saat beban rendah dengan saat masalah muncul.</p>
+  <div class="table-wrap"><table><thead><tr><th>Indikasi</th><th>Hal yang diperiksa</th><th>Langkah evaluasi</th></tr></thead><tbody>
+  <tr><td>CPU terus tinggi</td><td>Proses dominan, jumlah worker, pola beban</td><td>Profilkan proses dan uji konfigurasi secara terkontrol.</td></tr>
+  <tr><td>Memori terus bertambah</td><td>Working set, cache, swap, tren setelah restart</td><td>Pastikan apakah pertumbuhan normal atau indikasi kebocoran.</td></tr>
+  <tr><td>Disk menjadi lambat</td><td>IOPS, latency disk, ruang kosong, proses baca/tulis</td><td>Bandingkan jenis beban storage dengan karakteristik perangkat.</td></tr>
+  <tr><td>Jaringan padat</td><td>Bandwidth, packet loss, peer, retransmission</td><td>Bedakan trafik peer, RPC, dan transfer lain.</td></tr>
+  </tbody></table></div>
+  <p>Setelah bottleneck teridentifikasi, pilih perubahan paling kecil yang dapat diuji. Ukur kembali metrik yang sama dan siapkan cara mengembalikan konfigurasi bila hasil memburuk.</p>
+
+  <h2>12. Kesimpulan</h2>
     <p>
       Blockchain Network Scalability Capacity Optimization merupakan
       pendekatan untuk menggunakan sumber daya jaringan secara lebih efisien.
