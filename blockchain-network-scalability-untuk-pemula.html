@@ -251,6 +251,19 @@ gtag('config', 'G-FCG528L8HQ');
     Dengan membandingkan faktor-faktor tersebut, pengguna dapat memahami bahwa solusi skalabilitas terbaik bergantung pada kebutuhan dan desain masing-masing blockchain.
   </p>
 
+  <h2>Latihan Membaca Hasil Pengujian Skalabilitas</h2>
+  <p>Throughput yang lebih tinggi tidak otomatis berarti pengalaman pengguna lebih baik. Saat membaca benchmark, perhatikan throughput berhasil bersama latency, tingkat kegagalan, finality, dan kondisi pengujian.</p>
+  <table>
+    <thead><tr><th>Hasil pengamatan</th><th>Pertanyaan lanjutan</th><th>Kesimpulan yang aman</th></tr></thead>
+    <tbody>
+      <tr><td>Throughput naik, latency p95 ikut naik tajam</td><td>Apakah antrean mulai menumpuk?</td><td>Kapasitas meningkat, tetapi respons dapat memburuk pada beban tinggi.</td></tr>
+      <tr><td>Throughput tinggi, error rate juga tinggi</td><td>Apakah hanya transaksi berhasil yang dihitung?</td><td>Angka throughput perlu dikoreksi dengan tingkat keberhasilan.</td></tr>
+      <tr><td>Respons RPC cepat, finality belum tercapai</td><td>Apakah metrik mengukur penerimaan endpoint atau finalitas protokol?</td><td>Jangan menyamakan respons RPC dengan transaksi final.</td></tr>
+      <tr><td>Hasil dua jaringan berbeda jauh</td><td>Apakah perangkat, beban, durasi, dan definisi TPS sama?</td><td>Perbandingan belum adil sebelum metodologi disamakan.</td></tr>
+    </tbody>
+  </table>
+  <p>Catat versi klien, konfigurasi, perangkat keras, jenis transaksi, pola beban, durasi, dan definisi keberhasilan. Dengan demikian pembaca dapat menilai apakah hasil pengujian relevan dengan kebutuhan nyata.</p>
+
   <h2>13. Kesimpulan</h2>
   <p>
     Blockchain Network Scalability adalah kemampuan jaringan untuk berkembang dan menangani peningkatan aktivitas. Solusinya dapat dilakukan pada Layer 1 maupun melalui Layer 2, termasuk pendekatan seperti sharding dan rollups.
