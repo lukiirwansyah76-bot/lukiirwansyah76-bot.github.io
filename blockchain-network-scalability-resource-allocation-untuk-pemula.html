@@ -76,6 +76,8 @@ gtag('config', 'G-FCG528L8HQ');
 
   <p>Jaringan blockchain membutuhkan sumber daya komputasi, memori, bandwidth, dan penyimpanan untuk memproses transaksi serta menjaga komunikasi antar-node. Ketika aktivitas jaringan meningkat, pengelolaan sumber daya menjadi bagian penting dalam menjaga performa dan skalabilitas.</p>
 
+  <div class="info"><strong>Fokus artikel ini:</strong> memahami hubungan antara jenis pekerjaan node dan sumber daya yang digunakannya, mengenali hambatan operasional, serta menentukan kebutuhan perangkat berdasarkan pengukuran. Untuk metode kebijakan pembagian seperti static, dynamic, priority-based, dan load-based allocation, baca <a href="blockchain-network-scalability-resource-allocation-strategies-untuk-pemula.html">panduan strategi resource allocation</a>.</div>
+
   <h2>1. Apa Itu Resource Allocation?</h2>
   <p>Resource allocation adalah proses membagi dan menggunakan sumber daya komputasi sesuai kebutuhan suatu sistem atau aplikasi.</p>
   <p>Dalam blockchain, pengelolaan sumber daya mencakup penggunaan CPU, RAM, bandwidth, penyimpanan, dan kapasitas perangkat yang menjalankan node atau validator.</p>
@@ -100,14 +102,16 @@ gtag('config', 'G-FCG528L8HQ');
   <p>Blockchain membutuhkan penyimpanan untuk data blok, transaksi, dan informasi status jaringan.</p>
   <p>Kebutuhan penyimpanan bergantung pada jenis node dan desain protokol. Pengelolaan database, pemangkasan data pada node yang mendukungnya, dan penggunaan penyimpanan yang sesuai dapat membantu efisiensi operasional.</p>
 
-  <h2>7. Strategi Resource Allocation</h2>
+  <h2>7. Memetakan Pekerjaan ke Sumber Daya</h2>
+  <p>Langkah awal alokasi adalah memahami pekerjaan apa yang berjalan dan komponen mana yang paling banyak digunakannya. Pemetaan ini membantu operator mencari penyebab bottleneck sebelum memilih kebijakan atau membeli perangkat tambahan.</p>
   <ul>
-    <li><strong>Monitoring:</strong> mengukur penggunaan CPU, RAM, bandwidth, dan disk.</li>
-    <li><strong>Optimasi perangkat lunak:</strong> mengurangi pekerjaan komputasi yang tidak diperlukan.</li>
-    <li><strong>Load balancing:</strong> membagi permintaan layanan ke beberapa penyedia atau server.</li>
-    <li><strong>Capacity planning:</strong> memperkirakan kebutuhan sumber daya berdasarkan pertumbuhan aktivitas.</li>
-    <li><strong>Infrastruktur terdistribusi:</strong> menempatkan layanan dan sumber daya di beberapa lokasi.</li>
+    <li><strong>Eksekusi dan validasi:</strong> dapat menggunakan CPU secara intensif, bergantung pada klien dan aktivitas.</li>
+    <li><strong>Cache dan data sementara:</strong> menggunakan RAM untuk mempercepat akses selama proses berjalan.</li>
+    <li><strong>Database dan state:</strong> membutuhkan ruang disk serta kinerja baca-tulis.</li>
+    <li><strong>Sinkronisasi dan komunikasi peer:</strong> menggunakan bandwidth masuk dan keluar.</li>
+    <li><strong>Layanan RPC:</strong> dapat memerlukan kapasitas tambahan ketika banyak aplikasi dan pengguna mengirim permintaan.</li>
   </ul>
+  <p>Pemetaan tersebut bukan pembagian kapasitas yang baku. Penggunaan aktual harus diamati pada node, klien, dan pola beban yang benar-benar dijalankan.</p>
 
   <h2>8. Tantangan Pengelolaan Sumber Daya</h2>
   <ul>
