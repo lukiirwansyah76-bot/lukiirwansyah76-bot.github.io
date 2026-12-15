@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#171719">
+<title>Admin Airdrop | WEB3 VISION</title>
+<style>
+:root{--gold:#d7b45a;--ink:#171719;--panel:#222326;--ivory:#f3ebdd;--muted:#b8b1a5;--line:#49443a;--sage:#718078;--red:#c87970}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--ivory);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--gold)}.wrap{width:min(1120px,94%);margin:auto;padding:28px 0 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:800;letter-spacing:.12em;color:var(--gold)}h1{font-size:clamp(1.7rem,5vw,2.7rem);margin:24px 0 6px}h2{font-size:1.1rem;margin:0 0 12px}.muted,.hint{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}.grid{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px}label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:5px}input,select,textarea{width:100%;background:#141517;color:var(--ivory);border:1px solid #625a49;border-radius:9px;padding:11px;font:inherit}button{border:1px solid var(--gold);background:var(--gold);color:#171719;padding:10px 14px;border-radius:9px;font-weight:750;cursor:pointer}button.secondary{background:transparent;color:var(--gold)}button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:.82rem;padding:4px 9px;border-radius:99px;background:#3b392f;color:var(--gold);display:inline-block}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#2a2924;border-radius:7px;color:var(--muted)}.cards{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#1b1c1e}.itemhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.item h3{margin:0;font-size:1.08rem}.meta{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}.item a{overflow-wrap:anywhere}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.danger{color:#e4a19a}.small{font-size:.82rem}.hidden{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{width:92%}.panel{padding:14px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">WEB3 VISION <span class="muted">/ ADMIN</span></div><a href="airdrop-live-hub.html">← Kembali ke Airdrop Live Hub</a></header>
+<h1>Campaign Review Desk</h1><p class="muted">Ruang pemeriksaan kiriman kampanye. Halaman ini tidak dihubungkan ke menu publik.</p>
+<section class="panel">
+<h2>1. Hubungkan API</h2>
+<div class="grid">
+<div><label for="api">Worker API URL</label><input id="api" type="url" placeholder="https://nama-worker.nama-akun.workers.dev"></div>
+<div><label for="token">Admin token</label><input id="token" type="password" autocomplete="off" placeholder="Masukkan secret ADMIN_TOKEN"></div>
+<div style="align-self:end"><button id="connect">Hubungkan</button></div>
+</div>
+<p class="hint small">Alamat API disimpan di browser ini. Token hanya disimpan sementara di memori halaman dan tidak ditulis ke localStorage. Jangan bagikan token atau screenshot yang menampilkannya.</p>
+<div id="connection" class="notice" role="status">Belum terhubung. Deploy Worker dan isi alamatnya terlebih dahulu.</div>
+</section>
+<section class="panel">
+<div class="itemhead"><div><h2>2. Kiriman kampanye</h2><p class="muted small">Maksimal 200 kiriman terbaru dari API.</p></div><div class="actions" style="margin:0"><select id="filter" aria-label="Filter status"><option value="">Semua status</option><option value="pending">Menunggu</option><option value="reviewing">Sedang diperiksa</option><option value="approved">Disetujui</option><option value="rejected">Ditolak</option></select><button id="refresh" class="secondary">Muat ulang</button></div></div>
+<div id="list" class="cards"><div class="empty">Hubungkan API untuk memuat data.</div></div>
+</section>
+<p class="notice small">Keputusan admin bukan jaminan proyek aman atau reward tersedia. Periksa domain, pengumuman resmi, syarat wilayah, biaya, tenggat, kontrak, dan risiko secara manual. Jangan meminta seed phrase, private key, OTP, atau password.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let adminToken="";
+const savedApi=localStorage.getItem("web3vision_admin_api")||"";
+$("api").value=savedApi;
+const apiBase=()=> $("api").value.trim().replace(/\/+$/,"");
+const setMessage=(message,ok=false)=>{$("connection").textContent=message;$("connection").style.borderLeftColor=ok?"#718078":"#d7b45a"};
+async function request(path,options={}){
+ const base=apiBase();if(!base)throw new Error("Masukkan URL Worker API.");
+ const headers={"content-type":"application/json",...(options.headers||{})};
+ if(adminToken)headers.authorization="Bearer "+adminToken;
+ const res=await fetch(base+path,{...options,headers});
+ let data={};try{data=await res.json()}catch{}
+ if(!res.ok)throw new Error(data.error||("HTTP "+res.status));
+ return data;
+}
+function safeLink(url,label){const a=document.createElement("a");a.href=url;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";return a}
+function render(items){
+ const root=$("list");root.replaceChildren();
+ if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada kiriman pada filter ini.";root.append(e);return}
+ for(const item of items){
+  const card=document.createElement("article");card.className="item";
+  const head=document.createElement("div");head.className="itemhead";
+  const title=document.createElement("h3");title.textContent=item.project_name||"Tanpa nama";
+  const badge=document.createElement("span");badge.className="status";badge.textContent=item.review_status||"pending";
+  head.append(title,badge);card.append(head);
+  const meta=document.createElement("div");meta.className="meta";
+  meta.textContent=[item.chain,item.campaign_type,item.observed_status,item.deadline?"Tenggat: "+item.deadline:"",item.known_cost?"Biaya: "+item.known_cost:"","Dikirim: "+(item.submitted_at||"")].filter(Boolean).join(" · ");card.append(meta);
+  const links=document.createElement("p");links.className="small";links.append("Website: ",safeLink(item.website_url,item.website_url)," · Pengumuman: ",safeLink(item.announcement_url,item.announcement_url));card.append(links);
+  const req=document.createElement("p");req.textContent="Persyaratan: "+(item.requirements||"—");card.append(req);
+  if(item.notes){const note=document.createElement("p");note.className="meta";note.textContent="Catatan pengirim: "+item.notes;card.append(note)}
+  const controls=document.createElement("div");controls.className="grid";
+  const status=document.createElement("select");status.setAttribute("aria-label","Status review");
+  [["pending","Menunggu"],["reviewing","Sedang diperiksa"],["approved","Disetujui"],["rejected","Ditolak"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;status.append(o)});status.value=item.review_status||"pending";
+  const reviewer=document.createElement("input");reviewer.placeholder="Catatan admin (opsional)";reviewer.value=item.reviewer_note||"";
+  const save=document.createElement("button");save.textContent="Simpan keputusan";
+  controls.append(status,reviewer,save);card.append(controls);
+  save.addEventListener("click",async()=>{save.disabled=true;try{await request("/api/admin/submissions",{method:"PATCH",body:JSON.stringify({id:item.id,review_status:status.value,reviewer_note:reviewer.value})});setMessage("Status kiriman berhasil diperbarui.",true);await load()}catch(e){setMessage(e.message)}finally{save.disabled=false}});
+  root.append(card);
+ }
+}
+async function load(){
+ $("list").innerHTML='<div class="empty">Memuat kiriman…</div>';
+ try{const status=$("filter").value;const data=await request("/api/admin/submissions"+(status?"?status="+encodeURIComponent(status):""));render(data.submissions||[]);setMessage("API terhubung. Data dimuat dari database.",true)}
+ catch(e){$("list").innerHTML='<div class="empty">Gagal memuat. Periksa API URL, token, CORS, dan Worker.</div>';setMessage(e.message)}
+}
+$("connect").addEventListener("click",async()=>{
+ adminToken=$("token").value.trim();
+ if(!adminToken){setMessage("Token admin wajib diisi.");return}
+ localStorage.setItem("web3vision_admin_api",apiBase());
+ try{await request("/api/admin/submissions");$("token").value="";await load()}
+ catch(e){setMessage(e.message)}
+});
+$("refresh").addEventListener("click",load);
+$("filter").addEventListener("change",load);
+})();
+</script></body></html>
