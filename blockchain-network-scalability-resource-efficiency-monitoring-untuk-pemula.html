@@ -98,6 +98,20 @@ header h1{font-size:25px}
 main{margin:12px;padding:20px}
 nav a{display:inline-block;margin:5px}
 }
+
+/* Editorial treatment: Desain Dashboard Efisiensi: Menghubungkan Pemakaian dengan Hasil */
+body{background:#0c1b1d;}
+article,main,.container{max-width:940px!important;margin-left:auto!important;margin-right:auto!important;}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.035em;border-left:5px solid #80e0d0;padding-left:18px;margin-top:28px;}
+h2{color:#80e0d0!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #80e0d055;}
+.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#153034;border:1px solid #80e0d088;border-radius:18px;box-shadow:0 18px 45px #0003;}
+.field-guide h2{margin-top:0;color:#80e0d0!important;border:0;font-size:1.55rem;}
+.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #80e0d055;}
+.field-guide th{background:#80e0d022;color:#80e0d0;}
+.field-guide pre{white-space:pre-wrap;background:#050b12;color:#eaf3ff;padding:16px;border-radius:10px;overflow:auto;}
+.field-guide li{margin:.55em 0;}
+@media(max-width:650px){.field-guide{overflow-wrap:anywhere}.field-guide table{display:block;overflow-x:auto;white-space:normal}}
 </style>
 
 <!-- Google Analytics -->
@@ -599,6 +613,7 @@ mengikuti dokumentasi resmi perangkat lunak yang digunakan.
 </ul>
 </section>
 
+<section class="field-guide"><h2>Rancangan Dashboard Efisiensi</h2><p>Dashboard efisiensi perlu menggabungkan indikator sumber daya dan hasil kerja. Jika hanya menampilkan CPU, RAM, dan disk, operator mengetahui pemakaian tetapi belum tentu mengetahui apakah pemakaian tersebut menghasilkan layanan yang baik.</p><table><thead><tr><th>Panel</th><th>Data yang ditampilkan</th><th>Pertanyaan yang dijawab</th></tr></thead><tbody><tr><td>Node health</td><td>Status layanan, sinkronisasi, error</td><td>Apakah node menjalankan tugasnya?</td></tr><tr><td>Resource use</td><td>CPU, RAM, disk I/O, bandwidth</td><td>Sumber daya apa yang sedang terpakai?</td></tr><tr><td>Work output</td><td>Metrik pekerjaan/layanan yang tersedia pada klien</td><td>Hasil apa yang dicapai selama periode itu?</td></tr><tr><td>Efficiency trend</td><td>Rasio hasil terhadap sumber daya dengan definisi tetap</td><td>Apakah efisiensi berubah dari baseline?</td></tr><tr><td>Alerts</td><td>Ambang batas berbasis baseline</td><td>Kapan operator perlu menyelidiki?</td></tr></tbody></table><h3>Prinsip penyusunan</h3><ul><li>Gunakan rentang waktu yang sama untuk metrik sumber daya dan hasil.</li><li>Tampilkan versi klien dan identitas lingkungan agar data tidak tertukar.</li><li>Bedakan nilai real-time, rata-rata, puncak, dan tren.</li><li>Hindari threshold universal; sesuaikan dengan baseline dan kebutuhan node.</li><li>Batasi akses dashboard dan jangan tampilkan kredensial atau data sensitif.</li></ul></section>
 </main>
 
 <footer>
