@@ -181,6 +181,16 @@ gtag('config', 'G-FCG528L8HQ');
 
   <p>Dengan memahami metrik tersebut, pemula dapat mengevaluasi performa blockchain secara lebih menyeluruh dan tidak hanya terpaku pada satu angka.</p>
 
+  <h2>Contoh Membaca Metrik Secara Bersamaan</h2>
+  <p>Misalnya sebuah dashboard menunjukkan throughput berhasil relatif tetap, tetapi latency p95 meningkat dan error rate ikut naik. Kombinasi ini dapat mengindikasikan sebagian permintaan mulai tertahan atau gagal meskipun angka throughput rata-rata belum berubah. Operator perlu memeriksa distribusi latency, antrean, kondisi endpoint, dan periode pengamatan sebelum menyimpulkan penyebabnya.</p>
+  <div class="table-wrap"><table><thead><tr><th>Metrik</th><th>Pertanyaan yang dijawab</th><th>Kesalahan interpretasi umum</th></tr></thead><tbody>
+  <tr><td>TPS / throughput</td><td>Berapa transaksi yang diproses dalam interval tertentu?</td><td>Menganggap angka puncak sebagai performa berkelanjutan.</td></tr>
+  <tr><td>Latency p50 / p95 / p99</td><td>Seberapa cepat respons bagi mayoritas dan ekor permintaan?</td><td>Hanya melaporkan rata-rata yang menutupi permintaan lambat.</td></tr>
+  <tr><td>Finality</td><td>Kapan hasil dianggap final menurut aturan jaringan?</td><td>Menyamakan respons RPC atau inclusion dengan finality.</td></tr>
+  <tr><td>Error rate</td><td>Berapa bagian permintaan yang gagal?</td><td>Mengabaikan kegagalan ketika menghitung throughput.</td></tr>
+  </tbody></table></div>
+  <p>Laporan metrik yang dapat dibandingkan perlu menyebutkan jaringan, metode pengukuran, interval waktu, kondisi beban, dan apakah angka berasal dari data produksi atau pengujian.</p>
+
   <h2>14. Pelajari Topik Web3 Lainnya</h2>
 
   <p>Jelajahi berbagai panduan blockchain dan Web3 lainnya di <a href="index.html">LUKI DIGITAL VISION</a> untuk memperluas pemahaman tentang teknologi terdesentralisasi.</p>
