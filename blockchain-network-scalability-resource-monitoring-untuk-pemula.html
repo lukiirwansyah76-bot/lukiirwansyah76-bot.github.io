@@ -183,6 +183,12 @@ gtag('config', 'G-FCG528L8HQ');
 </section>
 
 <section class="field-guide"><h2>Runbook: Apa yang Dilakukan Saat Metrik Berubah?</h2><p>Monitoring baru berguna ketika setiap peringatan memiliki pemeriksaan lanjutan. Gunakan tabel ini sebagai titik awal, lalu sesuaikan dengan dokumentasi klien dan baseline node.</p><table><thead><tr><th>Peringatan</th><th>Pemeriksaan awal</th><th>Jangan langsung melakukan</th></tr></thead><tbody><tr><td>CPU meningkat</td><td>Proses teratas, beban transaksi, sinkronisasi, log</td><td>Menambah core tanpa mencari proses penyebab</td></tr><tr><td>RAM hampir habis</td><td>Memori per proses, swap, tren penggunaan</td><td>Menghentikan proses node secara paksa</td></tr><tr><td>Disk hampir penuh</td><td>Pertumbuhan database, log, ruang bebas</td><td>Menghapus file database secara manual</td></tr><tr><td>Node tertinggal</td><td>Tinggi blok lokal vs jaringan, peer, koneksi, log</td><td>Menganggap CPU sebagai satu-satunya penyebab</td></tr></tbody></table><h3>Contoh aturan operasional</h3><p>Buat alert berdasarkan baseline dan durasi kondisi, bukan satu nilai sesaat. Catat waktu kejadian, metrik terkait, tindakan operator, dan waktu pemulihan. Dengan catatan itu, tim dapat membedakan gangguan berulang dari lonjakan normal.</p><p>Monitoring mengamati dan memberi sinyal; diagnosis mencari penyebab; optimasi mengubah sistem. Ketiganya adalah tahapan berbeda.</p></section>
+<section>
+<h2>Dokumentasi Monitoring yang Dapat Dijadikan Acuan</h2>
+<p>Setiap klien blockchain dapat menyediakan endpoint dan nama metrik yang berbeda. Dokumentasi berikut memberi contoh cara memantau node Ethereum dan metrik mesin Linux.</p>
+<ul><li><a href="https://ethereum.org/developers/docs/nodes-and-clients/run-a-node/">Ethereum.org — Run a Node</a>: anjuran memantau node dan metrik klien.</li><li><a href="https://prometheus.io/docs/guides/node-exporter/">Prometheus — Node Exporter Guide</a>: contoh pengumpulan metrik CPU, filesystem, dan jaringan.</li></ul>
+<p>Jangan menyalin ambang alert dari sistem lain tanpa menguji baseline, peran node, dan dampak operasionalnya.</p>
+</section>
 </main>
 </body>
 </html>
