@@ -138,6 +138,19 @@ gtag('config', 'G-FCG528L8HQ');
       <li>Meninjau biaya, performa, keamanan, dan desentralisasi secara seimbang.</li>
     </ul>
 
+    <h2>Template Kerja Capacity Planning</h2>
+    <p>Gunakan lembar kerja sederhana berikut sebelum mengusulkan penambahan kapasitas. Isilah dengan hasil pengukuran dari lingkungan yang benar-benar diuji; jangan mengganti data kosong dengan perkiraan yang tidak diberi label.</p>
+    <div class="table-wrap"><table><thead><tr><th>Komponen</th><th>Baseline saat ini</th><th>Proyeksi kebutuhan</th><th>Bukti yang perlu dikumpulkan</th></tr></thead><tbody>
+    <tr><td>Permintaan / transaksi</td><td>Rata-rata dan puncak per interval</td><td>Skenario pertumbuhan rendah, sedang, tinggi</td><td>Log permintaan dan transaksi berhasil</td></tr>
+    <tr><td>CPU</td><td>Utilisasi rata-rata dan puncak</td><td>Kapasitas pada beban proyeksi</td><td>Penggunaan CPU dan waktu proses</td></tr>
+    <tr><td>RAM</td><td>Memori aktif dan tren pertumbuhan</td><td>Headroom untuk beban puncak</td><td>Working set, swap, dan memory pressure</td></tr>
+    <tr><td>Storage</td><td>Pertumbuhan data per hari atau minggu</td><td>Kebutuhan periode operasional berikutnya</td><td>Ukuran database, pertumbuhan, dan disk I/O</td></tr>
+    <tr><td>Bandwidth</td><td>Transfer masuk/keluar dan puncak</td><td>Tambahan trafik dari peer atau pengguna</td><td>Throughput jaringan, packet loss, dan latency</td></tr>
+    </tbody></table></div>
+    <h3>Contoh skenario, bukan ramalan</h3>
+    <p>Misalnya tim menguji beban saat ini dan menetapkan tiga skenario pertumbuhan: tidak berubah, meningkat moderat, dan meningkat tajam. Untuk setiap skenario, jalankan pengujian terpisah dan catat titik ketika latency, error, atau penggunaan sumber daya melewati batas layanan yang telah ditetapkan. Jangan menganggap pertumbuhan transaksi selalu sebanding lurus dengan kebutuhan CPU atau storage; pola kontrak, ukuran state, dan desain node dapat mengubah hasilnya.</p>
+    <p>Hasil perencanaan yang baik mencantumkan asumsi, tanggal pengukuran, versi perangkat lunak, konfigurasi node, batas layanan, dan pemicu untuk meninjau ulang proyeksi.</p>
+
     <h2>10. Kesimpulan</h2>
     <p>Blockchain Network Scalability Capacity Planning adalah proses memperkirakan dan mempersiapkan kebutuhan sumber daya agar infrastruktur blockchain mampu menghadapi perubahan beban kerja.</p>
     <p>Dengan pengukuran, analisis trafik, proyeksi pertumbuhan, dan pengujian kapasitas, pengelola jaringan dapat mengambil keputusan infrastruktur secara lebih terencana.</p>
