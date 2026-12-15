@@ -100,6 +100,11 @@ gtag('config', 'G-FCG528L8HQ');
     </p>
   </div>
 
+  <div class="content-box">
+    <h3>Fokus halaman ini: menentukan kebutuhan perangkat</h3>
+    <p>Panduan ini membantu pembaca mengidentifikasi komponen dan spesifikasi yang perlu diperiksa untuk peran node tertentu—misalnya CPU, RAM, tipe storage, konektivitas, sistem operasi, serta persyaratan klien. Ini bukan kalkulator proyeksi kapasitas. Untuk menghitung pertumbuhan beban, kebutuhan cadangan, dan estimasi kapasitas dari waktu ke waktu, baca <a href="blockchain-network-scalability-infrastructure-capacity-requirements-untuk-pemula.html">panduan Infrastructure Capacity Requirements</a>.</p>
+  </div>
+
   <h2>1. Apa Itu Infrastructure Resource Requirements?</h2>
   <p>
     Infrastructure Resource Requirements adalah spesifikasi sumber daya
@@ -244,7 +249,7 @@ gtag('config', 'G-FCG528L8HQ');
     <li><strong>Konfigurasi node:</strong> pengaturan perangkat lunak dapat mengubah kebutuhan sumber daya.</li>
   </ul>
 
-  <h2>9. Cara Menentukan Spesifikasi Infrastruktur</h2>
+  <h2>9. Memilih Spesifikasi Berdasarkan Peran Node</h2>
   <ol>
     <li>
       <strong>Identifikasi jenis node.</strong>
@@ -275,7 +280,7 @@ gtag('config', 'G-FCG528L8HQ');
     </li>
   </ol>
 
-  <h2>10. Infrastruktur Lokal dan Cloud</h2>
+  <h2>10. Memilih Infrastruktur Lokal atau Cloud</h2>
   <p>
     Operator dapat menjalankan node menggunakan perangkat sendiri
     atau layanan cloud. Kedua pilihan memiliki karakteristik berbeda.
@@ -373,6 +378,11 @@ gtag('config', 'G-FCG528L8HQ');
 </footer>
 
 </div>
+<section class="related-articles" style="margin:28px 0;padding:18px;border:1px solid #ffbd8055;border-radius:12px;background:#2b2016;">
+<h2>Artikel Lanjutan: Perencanaan Kapasitas</h2>
+<p>Setelah mengidentifikasi kebutuhan perangkat untuk jenis node, lanjutkan dengan menghitung kapasitas yang diperlukan untuk beban kerja dan pertumbuhan data.</p>
+<ul><li><a href="blockchain-network-scalability-infrastructure-capacity-requirements-untuk-pemula.html">Infrastructure Capacity Requirements — pengukuran, proyeksi, dan kapasitas cadangan</a></li><li><a href="blockchain-network-scalability-capacity-planning-untuk-pemula.html">Capacity Planning — menyusun rencana kapasitas jaringan</a></li></ul>
+</section>
 <section class="field-guide"><h2>Kerangka Memperkirakan Kebutuhan Perangkat</h2><p>Kebutuhan bergantung pada protokol, jenis node, klien, konfigurasi, ukuran data, dan target layanan.</p><table><thead><tr><th>Peran</th><th>Faktor yang diteliti</th><th>Dokumen acuan</th></tr></thead><tbody><tr><td>Full node</td><td>Sinkronisasi, validasi, penyimpanan state dan blok</td><td>Persyaratan node dan panduan pruning</td></tr><tr><td>Archive node</td><td>Retensi data historis dan kapasitas disk</td><td>Kebutuhan archive dan pertumbuhan database</td></tr><tr><td>Validator</td><td>Persyaratan protokol, uptime, keamanan</td><td>Validator guide resmi</td></tr><tr><td>RPC service</td><td>Jumlah permintaan, concurrency, cache, bandwidth</td><td>Dokumentasi endpoint dan batas layanan</td></tr></tbody></table><h3>Checklist sebelum membeli kapasitas</h3><ul><li>Identifikasi jaringan dan klien.</li><li>Pastikan tipe node dan fitur yang dibutuhkan.</li><li>Periksa persyaratan minimum dan rekomendasi resmi.</li><li>Perkirakan pertumbuhan data dan cadangan kapasitas.</li><li>Uji beban dan pantau biaya serta kestabilan.</li></ul><p>Gunakan dokumentasi jaringan yang dipilih sebagai acuan final. Spesifikasi satu blockchain tidak otomatis berlaku pada jaringan lain.</p></section>
 <section class="field-guide"><h2>Dokumentasi untuk Memastikan Persyaratan Node</h2><p>Persyaratan perangkat dapat berubah mengikuti versi klien, jaringan, dan jenis node. Karena itu, gunakan dokumentasi proyek yang dipilih sebelum menentukan spesifikasi server.</p><ul><li><a href="https://ethereum.org/developers/docs/nodes-and-clients/">Ethereum.org — Nodes and Clients</a>: pengenalan node dan klien Ethereum.</li><li><a href="https://ethereum.org/developers/docs/nodes-and-clients/run-a-node/">Ethereum.org — Run a Node</a>: panduan menjalankan serta memantau node.</li></ul><p>Rujukan Ethereum ini hanya contoh. Untuk jaringan lain, cari persyaratan resmi dari pengembang jaringan dan klien terkait.</p></section>
 </body>
