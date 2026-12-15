@@ -98,6 +98,55 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
  </div>
  <div id="campaign-filter-empty" class="campaign-filter-empty">Tidak ada campaign yang cocok dengan filter ini. Coba ubah pilihan atau tekan Reset filter.</div>
 
+ <section id="campaign-submission" style="margin:30px 0;padding:22px;border:1px solid #8c7139;border-radius:15px;background:linear-gradient(135deg,#252219,#191a1b)">
+ <div class="section-head" style="margin:0 0 8px"><div><h2>📨 Usulkan Campaign</h2><p>Bantu komunitas menemukan peluang—setiap usulan harus punya sumber resmi.</p></div><span style="font-size:11px;color:#f3d98d;border:1px solid #806b40;border-radius:30px;padding:6px 10px">SUBMISSION DESK</span></div>
+ <div style="padding:12px 14px;border:1px solid #8b7139;border-radius:9px;background:#30291a;margin:12px 0 18px">
+  <strong style="color:#f3d98d;font-size:13px">Penting: formulir ini belum terhubung ke server/admin.</strong>
+  <p style="margin:4px 0 0;color:#d2cbbb;font-size:12px">Untuk saat ini, usulan disimpan hanya di browser perangkat ini. Setelah mengisi, salin ringkasan atau unduh JSON lalu kirimkan secara manual kepada tim WEB3 VISION. Usulan tidak otomatis masuk ke daftar publik dan tidak otomatis ditinjau oleh admin.</p>
+ </div>
+ <form id="campaign-submission-form">
+  <div class="submission-grid">
+   <label class="submission-field">Nama proyek *<input name="project" maxlength="90" required placeholder="Contoh: Project XYZ"></label>
+   <label class="submission-field">Website / portal resmi *<input name="officialUrl" type="url" required placeholder="https://project.example"></label>
+   <label class="submission-field">Link pengumuman resmi *<input name="announcementUrl" type="url" required placeholder="https://.../announcement"></label>
+   <label class="submission-field">Jaringan / chain<input name="chain" maxlength="70" placeholder="Ethereum, Solana, Arbitrum, dll."></label>
+   <label class="submission-field">Jenis campaign<select name="type"><option>Airdrop / token distribution</option><option>Testnet</option><option>Points / rewards</option><option>Quest / bounty</option><option>Grant / ecosystem program</option><option>Staking reward (bukan airdrop)</option><option>Lainnya</option></select></label>
+   <label class="submission-field">Status yang terlihat<select name="status"><option>Belum dikonfirmasi</option><option>Berjalan</option><option>Snapshot selesai</option><option>Klaim dibuka</option><option>Sudah berakhir</option></select></label>
+   <label class="submission-field">Tanggal penutupan (opsional)<input name="deadline" type="datetime-local"></label>
+   <label class="submission-field">Biaya / modal yang diketahui<input name="cost" maxlength="160" placeholder="Gratis, gas fee, stake aset, perangkat, belum diketahui"></label>
+  </div>
+  <label class="submission-field" style="margin-top:12px">Syarat / aktivitas yang diminta *<textarea name="requirements" rows="3" maxlength="1200" required placeholder="Jelaskan tugas, eligibility, wilayah, snapshot, dan risiko yang diketahui."></textarea></label>
+  <label class="submission-field" style="margin-top:12px">Catatan tambahan<textarea name="notes" rows="2" maxlength="600" placeholder="Informasi pendukung lain (opsional)."></textarea></label>
+  <label class="submission-consent"><input type="checkbox" name="attest" required><span>Saya sudah memeriksa sumber yang dicantumkan dan memahami bahwa usulan ini belum diverifikasi WEB3 VISION. Saya tidak mengirim seed phrase, private key, password, OTP, atau data wallet rahasia.</span></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+   <button type="submit" class="submission-primary">SIMPAN USULAN DI PERANGKAT</button>
+   <button type="reset" class="submission-secondary">KOSONGKAN FORM</button>
+  </div>
+  <p id="submission-message" role="status" aria-live="polite" style="font-size:12px;color:#c9d6cc;margin:12px 0 0"></p>
+ </form>
+ <div style="border-top:1px solid #5f512f;margin-top:20px;padding-top:16px">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><strong style="color:#f3d98d">Draft usulan di perangkat ini</strong><span id="submission-count" style="font-size:11px;color:#bdb7a8">0 draft</span></div>
+  <div id="submission-drafts" style="display:grid;gap:10px;margin-top:12px"></div>
+  <p id="submission-empty" style="font-size:12px;color:#aaa394">Belum ada draft tersimpan.</p>
+ </div>
+</section>
+<style>
+.submission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.submission-field{display:flex;flex-direction:column;gap:6px;color:#e3d8bf;font-size:12px;font-weight:800}
+.submission-field input,.submission-field select,.submission-field textarea{width:100%;min-width:0;padding:11px;border:1px solid #65542e;border-radius:8px;background:#141516;color:#f3ebdd;font:inherit;font-weight:400}
+.submission-field input:focus,.submission-field select:focus,.submission-field textarea:focus{outline:2px solid #d7b45a;outline-offset:1px}
+.submission-consent{display:flex;gap:9px;align-items:flex-start;margin-top:14px;color:#cfc6b4;font-size:11px}
+.submission-consent input{margin-top:3px;accent-color:#d7b45a}
+.submission-primary,.submission-secondary,.submission-copy,.submission-delete{padding:10px 13px;border-radius:8px;font-weight:900;font-size:11px;cursor:pointer}
+.submission-primary{border:1px solid #d7b45a;background:linear-gradient(120deg,#f0d78e,#c69a3d);color:#211b10}
+.submission-secondary{border:1px solid #806b40;background:#24221d;color:#e8d8b0}
+.submission-copy{border:1px solid #718078;background:#202824;color:#c9d6cc}
+.submission-delete{border:1px solid #85574b;background:#291d1b;color:#f0b3a5}
+.submission-draft{padding:12px;border:1px solid #5f512f;border-radius:10px;background:#191a1b;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.submission-draft strong{display:block;color:#f3d98d;font-size:13px}.submission-draft small{display:block;color:#aaa394;font-size:11px;margin-top:3px}
+@media(max-width:560px){.submission-grid{grid-template-columns:1fr}.submission-draft{grid-template-columns:1fr}}
+</style>
+
  <section id="airdrop-watchlist" style="margin:30px 0;padding:20px;border:1px solid #8c7139;border-radius:15px;background:linear-gradient(135deg,#26231b,#191a1b)">
   <div class="section-head" style="margin:0 0 8px"><div><h2>⭐ Airdrop Watchlist</h2><p>Simpan campaign pilihan dan catat perkembanganmu.</p></div><span id="watchlist-count" style="font-size:12px;color:#f3d98d">0 tersimpan</span></div>
   <p style="font-size:12px;color:#bdb7a8;margin:0 0 14px">Daftar tersimpan hanya di browser/perangkat ini menggunakan penyimpanan lokal. Tidak tersinkron ke akun atau server dan dapat hilang jika data browser dihapus.</p>
@@ -190,6 +239,87 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
    watchlist=[];persist();renderWatchlist();
   });
   renderWatchlist();
+  var submissionKey='web3vision_campaign_submissions_v1';
+  var submissionForm=document.getElementById('campaign-submission-form');
+  var submissionMessage=document.getElementById('submission-message');
+  var submissionDrafts=document.getElementById('submission-drafts');
+  var submissionEmpty=document.getElementById('submission-empty');
+  var submissionCount=document.getElementById('submission-count');
+  var submissions=[];
+  try{
+   var savedSubmissions=JSON.parse(localStorage.getItem(submissionKey)||'[]');
+   if(Array.isArray(savedSubmissions))submissions=savedSubmissions.filter(function(x){return x&&typeof x.id==='string'&&typeof x.project==='string'&&typeof x.officialUrl==='string';});
+  }catch(e){submissionMessage.textContent='Penyimpanan lokal tidak tersedia pada browser ini.';}
+  function persistSubmissions(){
+   try{localStorage.setItem(submissionKey,JSON.stringify(submissions));submissionMessage.textContent='Draft tersimpan di browser ini. Belum dikirim ke admin.';}
+   catch(e){submissionMessage.textContent='Gagal menyimpan draft. Periksa ruang penyimpanan browser.';}
+  }
+  function submissionText(item){
+   return [
+    'USULAN CAMPAIGN WEB3 VISION',
+    'Nama proyek: '+item.project,
+    'Website resmi: '+item.officialUrl,
+    'Pengumuman resmi: '+item.announcementUrl,
+    'Jaringan: '+(item.chain||'Belum disebutkan'),
+    'Jenis: '+item.type,
+    'Status terlihat: '+item.status,
+    'Penutupan: '+(item.deadline||'Tidak dicantumkan'),
+    'Biaya/modal: '+(item.cost||'Belum diketahui'),
+    'Syarat/aktivitas: '+item.requirements,
+    'Catatan: '+(item.notes||'-'),
+    'Dibuat: '+item.createdAt,
+    'Catatan: Belum diverifikasi dan bukan daftar campaign resmi.'
+   ].join('\\n');
+  }
+  function renderSubmissions(){
+   submissionDrafts.textContent='';
+   submissions.forEach(function(item){
+    var row=document.createElement('div');row.className='submission-draft';
+    var info=document.createElement('div');
+    var title=document.createElement('strong');title.textContent=item.project;
+    var detail=document.createElement('small');detail.textContent=item.type+' · '+item.status+' · Draft lokal';
+    info.appendChild(title);info.appendChild(detail);
+    var actions=document.createElement('div');actions.style.cssText='display:flex;gap:7px;flex-wrap:wrap';
+    var copy=document.createElement('button');copy.type='button';copy.className='submission-copy';copy.textContent='Salin ringkasan';
+    copy.addEventListener('click',function(){
+     var content=submissionText(item);
+     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(content).then(function(){submissionMessage.textContent='Ringkasan disalin. Kirim manual ke tim WEB3 VISION.';}).catch(function(){submissionMessage.textContent='Clipboard tidak tersedia. Gunakan unduh JSON.';});}
+     else{submissionMessage.textContent='Clipboard tidak tersedia. Gunakan unduh JSON.';}
+    });
+    var download=document.createElement('button');download.type='button';download.className='submission-copy';download.textContent='Unduh JSON';
+    download.addEventListener('click',function(){
+     var blob=new Blob([JSON.stringify(item,null,2)],{type:'application/json'});
+     var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='web3vision-campaign-'+item.id+'.json';a.click();URL.revokeObjectURL(url);
+    });
+    var remove=document.createElement('button');remove.type='button';remove.className='submission-delete';remove.textContent='Hapus';
+    remove.addEventListener('click',function(){submissions=submissions.filter(function(x){return x.id!==item.id;});persistSubmissions();renderSubmissions();});
+    actions.appendChild(copy);actions.appendChild(download);actions.appendChild(remove);
+    row.appendChild(info);row.appendChild(actions);submissionDrafts.appendChild(row);
+   });
+   submissionEmpty.style.display=submissions.length?'none':'block';
+   submissionCount.textContent=submissions.length+' draft';
+  }
+  submissionForm.addEventListener('submit',function(event){
+   event.preventDefault();
+   if(!submissionForm.reportValidity())return;
+   var data=new FormData(submissionForm);
+   var item={
+    id:Date.now().toString(36),
+    project:String(data.get('project')||'').trim(),
+    officialUrl:String(data.get('officialUrl')||'').trim(),
+    announcementUrl:String(data.get('announcementUrl')||'').trim(),
+    chain:String(data.get('chain')||'').trim(),
+    type:String(data.get('type')||''),
+    status:String(data.get('status')||''),
+    deadline:String(data.get('deadline')||''),
+    cost:String(data.get('cost')||'').trim(),
+    requirements:String(data.get('requirements')||'').trim(),
+    notes:String(data.get('notes')||'').trim(),
+    createdAt:new Date().toISOString()
+   };
+   submissions.unshift(item);persistSubmissions();renderSubmissions();submissionForm.reset();
+  });
+  renderSubmissions();
   function addDeadlinePanel(card){
    var panel=document.createElement('div');
    panel.className='campaign-deadline';
