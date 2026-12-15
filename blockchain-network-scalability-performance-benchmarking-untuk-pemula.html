@@ -45,6 +45,21 @@
       color: #a9bfd5;
       font-size: 14px;
     }
+  
+    /* Identitas visual: Benchmarking — purple experiment lab with orange results */
+    body { background: radial-gradient(circle at top left,#33204e 0,#171329 48%,#10101d 100%); }
+    main { max-width:940px; }
+    .content { background:#211c35; border:1px solid #7651a8; border-radius:18px; padding:clamp(20px,4vw,34px); box-shadow:0 18px 48px #08061199; }
+    h1,h2 { color:#d6b5ff; }
+    h2 { border-bottom:1px solid #7651a866; padding-bottom:8px; }
+    h3 { color:#ffb36b; }
+    a { color:#ffc078; }
+    .note { background:#392747; border-left:4px solid #ff9f43; }
+    .benchmark-brief { padding:18px; margin:24px 0; border-radius:10px; }
+    .content table { width:100%; border-collapse:collapse; }
+    .content th,.content td { border:1px solid #7651a8; padding:10px; text-align:left; }
+    .content th { background:#3b2b58; color:#ffe1bd; }
+    @media(max-width:600px){.content{padding:18px}}
   </style>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-network-scalability-performance-benchmarking-untuk-pemula.html">
 
@@ -72,6 +87,15 @@ gtag('config', 'G-FCG528L8HQ');
     metode yang terukur. Proses pengujian tersebut dikenal sebagai
     performance benchmarking.
   </p>
+
+  <div class="note benchmark-brief">
+    <strong>Fokus artikel ini:</strong> merancang eksperimen yang dapat diulang.
+    Pembahasan menitikberatkan pada lingkungan uji, pola beban, prosedur,
+    pencatatan hasil, validitas perbandingan, dan keterbatasan pengujian.
+    Untuk memahami arti TPS, latency, throughput, finality, dan indikator
+    lainnya sebelum menyusun eksperimen, baca
+    <a href="/blockchain-network-scalability-metrics-untuk-pemula.html">panduan Blockchain Scalability Metrics</a>.
+  </div>
 
   <div class="content">
     <h2>1. Apa Itu Performance Benchmarking?</h2>
@@ -208,6 +232,11 @@ gtag('config', 'G-FCG528L8HQ');
       dan skenario pengujian sebelum menarik kesimpulan.
     </div>
   </div>
+
+  <section>
+    <h2>Dasar Metrik Sebelum Pengujian</h2>
+    <p>Gunakan panduan <a href="/blockchain-network-scalability-metrics-untuk-pemula.html">Blockchain Network Scalability Metrics</a> untuk memahami definisi indikator dan batas interpretasinya sebelum membandingkan hasil benchmark.</p>
+  </section>
 
   <section>
     <h2>Rujukan untuk Menyiapkan Pengukuran</h2>
