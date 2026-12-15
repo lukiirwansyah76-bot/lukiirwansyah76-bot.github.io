@@ -117,6 +117,16 @@ gtag('config', 'G-FCG528L8HQ');
 
     <p>Skalabilitas yang baik bukan hanya tentang memproses lebih banyak transaksi, tetapi juga tentang menggunakan sumber daya secara efisien sambil menjaga keamanan, keandalan, dan desentralisasi.</p>
   <section class="field-guide"><h2>Kamus Metrik Operasional</h2><table><thead><tr><th>Metrik</th><th>Satuan umum</th><th>Interpretasi awal</th></tr></thead><tbody><tr><td>CPU utilization</td><td>Persentase</td><td>Bagian kapasitas CPU yang digunakan</td></tr><tr><td>Memory working set</td><td>Byte/GB</td><td>Memori yang dipakai proses</td></tr><tr><td>Disk I/O throughput</td><td>MB/s atau operasi/s</td><td>Volume atau jumlah operasi baca-tulis</td></tr><tr><td>Disk latency</td><td>ms</td><td>Waktu respons penyimpanan</td></tr><tr><td>Network throughput</td><td>bit/s atau byte/s</td><td>Laju data dikirim atau diterima</td></tr><tr><td>Packet loss</td><td>Persentase</td><td>Bagian paket yang tidak sampai</td></tr><tr><td>Node sync lag</td><td>Blok atau waktu</td><td>Perbedaan posisi sinkronisasi</td></tr></tbody></table><p>Catat nama metrik, sumber exporter, satuan, interval sampling, dan label node. Metrik bernama mirip dapat memiliki definisi berbeda antar-klien.</p></section>
+<section>
+<h2>Referensi dan Catatan Definisi Metrik</h2>
+<p>Nama metrik, satuan, dan cara pengumpulan dapat berbeda menurut klien blockchain serta alat monitoring. Gunakan dokumentasi alat untuk memastikan definisi sebelum membandingkan data.</p>
+<ul>
+<li><a href="https://ethereum.org/developers/docs/nodes-and-clients/run-a-node/">Ethereum.org — Run a Node</a>: monitoring node dan endpoint metrik klien.</li>
+<li><a href="https://prometheus.io/docs/guides/node-exporter/">Prometheus — Node Exporter Guide</a>: contoh metrik perangkat host dan cara mengumpulkannya.</li>
+<li><a href="https://prometheus.io/docs/concepts/metric_types/">Prometheus — Metric Types</a>: penjelasan counter, gauge, histogram, dan summary.</li>
+</ul>
+<p>Node Exporter mengukur kondisi host, bukan otomatis mengukur throughput konsensus atau finality blockchain. Untuk metrik protokol, periksa dokumentasi klien dan jaringan yang digunakan.</p>
+</section>
 </article>
 
   <footer>
