@@ -59,7 +59,21 @@
       article { padding: 18px; }
       h1 { font-size: 25px; }
     }
-  </style>
+  
+/* Editorial treatment: Prosedur Optimasi Aman: Ukur, Ubah Satu Hal, Uji, dan Pulihkan */
+body{background:#0b1722;}
+article,main,.container{max-width:940px!important;margin-left:auto!important;margin-right:auto!important;}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.035em;border-left:5px solid #73c8ff;padding-left:18px;margin-top:28px;}
+h2{color:#73c8ff!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #73c8ff55;}
+.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#142c3d;border:1px solid #73c8ff88;border-radius:18px;box-shadow:0 18px 45px #0003;}
+.field-guide h2{margin-top:0;color:#73c8ff!important;border:0;font-size:1.55rem;}
+.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #73c8ff55;}
+.field-guide th{background:#73c8ff22;color:#73c8ff;}
+.field-guide pre{white-space:pre-wrap;background:#050b12;color:#eaf3ff;padding:16px;border-radius:10px;overflow:auto;}
+.field-guide li{margin:.55em 0;}
+@media(max-width:650px){.field-guide{overflow-wrap:anywhere}.field-guide table{display:block;overflow-x:auto;white-space:normal}}
+</style>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
@@ -272,6 +286,14 @@ gtag('config', 'G-FCG528L8HQ');
 </ul>
 </section>
 
+<section class="field-guide"><h2>Prosedur Optimasi yang Dapat Diulang</h2><p>Optimasi adalah tindakan mengubah sistem berdasarkan temuan. Mulailah dari satu bottleneck yang sudah dibuktikan, bukan mengubah CPU, RAM, database, dan jaringan sekaligus.</p><ol><li><strong>Baseline:</strong> simpan metrik, log, versi klien, konfigurasi, dan kondisi beban sebelum perubahan.</li><li><strong>Hipotesis:</strong> tulis dugaan penyebab dan metrik yang seharusnya berubah jika dugaan benar.</li><li><strong>Satu perubahan:</strong> ubah satu parameter yang didukung dokumentasi resmi.</li><li><strong>Uji:</strong> jalankan skenario yang sama dan pantau performa, error, serta sinkronisasi.</li><li><strong>Bandingkan:</strong> nilai hasil terhadap baseline, termasuk dampak biaya dan stabilitas.</li><li><strong>Pulihkan:</strong> kembalikan konfigurasi jika hasil memburuk atau muncul gejala tidak aman.</li></ol><h3>Log eksperimen</h3><pre>Tanggal dan lingkungan:
+Versi klien:
+Masalah yang diamati:
+Baseline:
+Hipotesis:
+Satu perubahan:
+Hasil pengujian:
+Keputusan: pertahankan / rollback</pre><p>Jangan menghapus database node, menonaktifkan validasi, atau membuka akses jaringan tambahan sebagai jalan pintas optimasi. Ikuti dokumentasi resmi jaringan dan siapkan backup yang dapat dipulihkan.</p></section>
 </article>
 </main>
 
