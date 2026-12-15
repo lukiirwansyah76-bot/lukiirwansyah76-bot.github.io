@@ -143,6 +143,16 @@ gtag('config', 'G-FCG528L8HQ');
 
     <p>Pengukuran seperti ping dapat memberikan gambaran round-trip time (RTT), yaitu waktu perjalanan pergi dan kembali. Nilai RTT tidak sama persis dengan latency satu arah karena mencakup kedua arah komunikasi.</p>
 
+    <h2>Contoh Membaca Hasil Pengukuran Latency</h2>
+    <p>Misalnya, operator mengukur koneksi dari satu mesin ke endpoint node yang sama selama beberapa menit. Hasil pengukuran menunjukkan RTT median 35 ms dan persentil ke-95 sebesar 110 ms. Artinya, sebagian besar sampel berada di sekitar atau di bawah 110 ms, tetapi ada periode ketika perjalanan pesan lebih lambat. Angka ini hanya ilustrasi, bukan standar performa untuk semua blockchain.</p>
+    <p>Jangan menyimpulkan kualitas seluruh jaringan dari satu kali ping. Pengukuran perlu menyebutkan lokasi mesin, tujuan endpoint, durasi, jumlah sampel, metode, serta kondisi jaringan. Ping juga tidak mengukur waktu validasi transaksi, waktu masuk blok, atau finality.</p>
+    <ul>
+      <li>Bandingkan pengukuran pada jam dan lokasi yang berbeda.</li>
+      <li>Perhatikan median dan persentil tinggi, bukan hanya nilai minimum.</li>
+      <li>Gunakan metrik aplikasi/node untuk melihat waktu propagasi pesan dan pemrosesan, bukan RTT saja.</li>
+      <li>Catat packet loss dan perubahan rute karena keduanya dapat memengaruhi hasil.</li>
+    </ul>
+
     <h2>9. Kesimpulan</h2>
     <p>Network latency merupakan waktu yang dibutuhkan data untuk berpindah melalui jaringan. Dalam blockchain, latency memengaruhi komunikasi antar-node, penyebaran transaksi dan blok, serta pengalaman pengguna.</p>
 
