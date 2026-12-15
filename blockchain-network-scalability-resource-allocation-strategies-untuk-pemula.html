@@ -45,7 +45,21 @@
       color: #a9bfd5;
       font-size: 14px;
     }
-  </style>
+  
+/* Editorial treatment: Matriks Strategi: Memilih Static, Dynamic, Priority, atau Load-Based Allocation */
+body{background:#091a17;}
+article,main,.container{max-width:940px!important;margin-left:auto!important;margin-right:auto!important;}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.035em;border-left:5px solid #65d6a6;padding-left:18px;margin-top:28px;}
+h2{color:#65d6a6!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #65d6a655;}
+.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#102b24;border:1px solid #65d6a688;border-radius:18px;box-shadow:0 18px 45px #0003;}
+.field-guide h2{margin-top:0;color:#65d6a6!important;border:0;font-size:1.55rem;}
+.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #65d6a655;}
+.field-guide th{background:#65d6a622;color:#65d6a6;}
+.field-guide pre{white-space:pre-wrap;background:#050b12;color:#eaf3ff;padding:16px;border-radius:10px;overflow:auto;}
+.field-guide li{margin:.55em 0;}
+@media(max-width:650px){.field-guide{overflow-wrap:anywhere}.field-guide table{display:block;overflow-x:auto;white-space:normal}}
+</style>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-network-scalability-resource-allocation-strategies-untuk-pemula.html">
 
 <!-- Google Analytics -->
@@ -291,6 +305,7 @@ gtag('config', 'G-FCG528L8HQ');
 </ul>
 </section>
 
+<section class="field-guide"><h2>Matriks Pemilihan Strategi</h2><p>Strategi alokasi bukan perlombaan memilih metode paling canggih. Pilih berdasarkan pola beban, kemampuan perangkat lunak, dan konsekuensi operasional.</p><table><thead><tr><th>Pola kondisi</th><th>Pendekatan yang dapat dievaluasi</th><th>Hal yang perlu diwaspadai</th></tr></thead><tbody><tr><td>Beban relatif stabil dan mudah diprediksi</td><td>Static allocation</td><td>Kapasitas bisa menganggur atau kurang saat pola berubah</td></tr><tr><td>Beban berubah dan platform mendukung penyesuaian</td><td>Dynamic allocation</td><td>Perubahan otomatis perlu batas, observabilitas, dan pengujian</td></tr><tr><td>Proses memiliki tingkat kepentingan berbeda</td><td>Priority-based allocation</td><td>Prioritas buruk dapat membuat pekerjaan lain kelaparan sumber daya</td></tr><tr><td>Permintaan tersebar tidak merata pada beberapa layanan</td><td>Load-based allocation</td><td>Distribusi beban tidak sama dengan mengubah kapasitas protokol</td></tr></tbody></table><h3>Latihan rancangan sederhana</h3><ol><li>Daftar proses yang berjalan pada node dan layanan pendukung.</li><li>Catat kebutuhan minimum dan puncak tiap proses berdasarkan pengukuran.</li><li>Tandai proses yang kritis terhadap operasi node.</li><li>Pilih satu kebijakan yang didukung sistem, lalu uji pada lingkungan non-produksi.</li><li>Bandingkan kestabilan, keterlambatan, dan biaya sebelum dan sesudah.</li></ol><p><strong>Catatan:</strong> contoh strategi ini menjelaskan pengelolaan infrastruktur. Mekanisme prioritas transaksi di dalam protokol merupakan hal berbeda dan mengikuti aturan jaringan masing-masing.</p></section>
 </main>
 </body>
 </html>
