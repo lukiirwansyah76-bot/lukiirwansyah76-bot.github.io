@@ -130,6 +130,11 @@ gtag('config', 'G-FCG528L8HQ');
     <h2>9. Mengapa Pemula Perlu Memahaminya?</h2>
     <p>Memahami Traffic Management membantu pemula melihat bahwa performa Web3 tidak hanya bergantung pada kecepatan blockchain. Infrastruktur RPC, node, aplikasi, jaringan komunikasi, dan sistem pendukung lainnya juga memengaruhi pengalaman pengguna.</p>
 
+    <h2>Contoh Alur Pengendalian Trafik Saat Lonjakan Permintaan</h2>
+    <p>Ketika permintaan ke layanan blockchain meningkat, sistem aplikasi dapat menerapkan pembatasan dan antrean agar layanan tetap terkendali. Ini berbeda dari mengubah aturan konsensus atau kapasitas blok jaringan.</p>
+    <ol><li>Ukur laju permintaan masuk, permintaan berhasil, waktu tunggu, dan error.</li><li>Terapkan rate limit yang jelas per pengguna atau API key sesuai kebutuhan layanan.</li><li>Gunakan antrean untuk pekerjaan yang dapat diproses kemudian, dengan batas panjang dan kebijakan kedaluwarsa.</li><li>Atur retry dengan jeda bertahap agar klien tidak memperparah lonjakan.</li><li>Berikan respons yang jelas saat batas tercapai, termasuk kapan pengguna dapat mencoba kembali.</li><li>Evaluasi log dan metrik setelah lonjakan untuk memperbarui kapasitas serta kebijakan.</li></ol>
+    <p>Pengendalian trafik membantu melindungi endpoint dan aplikasi dari beban berlebih, tetapi tidak menjamin transaksi akan diproses lebih cepat oleh jaringan blockchain itu sendiri.</p>
+
     <h2>10. Kesimpulan</h2>
     <p>Blockchain Network Scalability Traffic Management adalah pendekatan untuk mengelola arus transaksi dan permintaan data agar sumber daya jaringan dan infrastruktur digunakan secara efisien.</p>
     <p>Melalui monitoring, distribusi permintaan, rate limiting, dan pengelolaan antrean, layanan Web3 dapat lebih siap menghadapi perubahan trafik. Meski demikian, Traffic Management perlu didukung kapasitas dan desain sistem yang sesuai untuk mencapai skalabilitas yang baik.</p>
