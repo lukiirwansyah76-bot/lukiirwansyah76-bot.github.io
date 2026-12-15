@@ -124,6 +124,16 @@ gtag('config', 'G-FCG528L8HQ');
     Load balancing membantu mendistribusikan permintaan ke beberapa server atau sumber daya. Teknik ini mendukung skalabilitas layanan pendukung blockchain dengan mengurangi penumpukan trafik dan meningkatkan ketersediaan. Namun, load balancing tidak secara langsung meningkatkan kapasitas konsensus atau pemrosesan transaksi protokol blockchain.
   </div>
 
+  <h2>Contoh Aturan Distribusi Trafik RPC</h2>
+  <p>Bayangkan aplikasi memakai beberapa endpoint RPC. Load balancer dapat memeriksa kesehatan endpoint dan mengirim permintaan baru ke endpoint yang sehat. Namun, pembagian tidak boleh hanya berdasarkan jumlah permintaan: endpoint dengan kapasitas berbeda atau kondisi sinkronisasi berbeda dapat menghasilkan pengalaman yang tidak konsisten.</p>
+  <div class="table-wrap"><table><thead><tr><th>Pemeriksaan</th><th>Alasan</th><th>Respons yang dipertimbangkan</th></tr></thead><tbody>
+  <tr><td>Health check</td><td>Memastikan endpoint masih merespons</td><td>Keluarkan sementara endpoint yang gagal pemeriksaan.</td></tr>
+  <tr><td>Latency dan error rate</td><td>Mengukur kualitas layanan, bukan hanya status hidup</td><td>Kurangi trafik ke endpoint yang memburuk.</td></tr>
+  <tr><td>Sinkronisasi node</td><td>Endpoint yang tertinggal dapat memberi data lama</td><td>Bandingkan tinggi blok atau indikator sinkronisasi yang relevan.</td></tr>
+  <tr><td>Rate limit</td><td>Mencegah satu klien menghabiskan kapasitas</td><td>Terapkan batas dan kebijakan retry yang wajar.</td></tr>
+  </tbody></table></div>
+  <p>Load balancing pada lapisan RPC meningkatkan ketahanan layanan aplikasi, tetapi tidak otomatis meningkatkan throughput konsensus atau kapasitas protokol blockchain.</p>
+
   <h2>Penutup</h2>
   <p>Memahami load balancing membantu pemula mengenali bagaimana infrastruktur aplikasi Web3 menangani peningkatan jumlah pengguna. Pengaturan distribusi trafik yang baik dapat mendukung performa layanan, tetapi tetap membutuhkan perhatian terhadap keamanan, konsistensi data, biaya, dan desentralisasi.</p>
 
