@@ -101,8 +101,8 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
  <section id="campaign-submission" style="margin:30px 0;padding:22px;border:1px solid #8c7139;border-radius:15px;background:linear-gradient(135deg,#252219,#191a1b)">
  <div class="section-head" style="margin:0 0 8px"><div><h2>📨 Usulkan Campaign</h2><p>Bantu komunitas menemukan peluang—setiap usulan harus punya sumber resmi.</p></div><span style="font-size:11px;color:#f3d98d;border:1px solid #806b40;border-radius:30px;padding:6px 10px">SUBMISSION DESK</span></div>
  <div style="padding:12px 14px;border:1px solid #8b7139;border-radius:9px;background:#30291a;margin:12px 0 18px">
-  <strong style="color:#f3d98d;font-size:13px">Penting: formulir ini belum terhubung ke server/admin.</strong>
-  <p style="margin:4px 0 0;color:#d2cbbb;font-size:12px">Untuk saat ini, usulan disimpan hanya di browser perangkat ini. Setelah mengisi, salin ringkasan atau unduh JSON lalu kirimkan secara manual kepada tim WEB3 VISION. Usulan tidak otomatis masuk ke daftar publik dan tidak otomatis ditinjau oleh admin.</p>
+  <strong style="color:#f3d98d;font-size:13px">Pengajuan terhubung ke server WEB3 VISION.</strong>
+  <p style="margin:4px 0 0;color:#d2cbbb;font-size:12px">Usulan yang berhasil dikirim akan masuk ke antrean pemeriksaan admin. Pengiriman belum berarti campaign terverifikasi atau dipublikasikan. Sertakan sumber resmi dan jangan pernah mengirim rahasia wallet.</p>
  </div>
  <form id="campaign-submission-form">
   <div class="submission-grid">
@@ -119,7 +119,7 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
   <label class="submission-field" style="margin-top:12px">Catatan tambahan<textarea name="notes" rows="2" maxlength="600" placeholder="Informasi pendukung lain (opsional)."></textarea></label>
   <label class="submission-consent"><input type="checkbox" name="attest" required><span>Saya sudah memeriksa sumber yang dicantumkan dan memahami bahwa usulan ini belum diverifikasi WEB3 VISION. Saya tidak mengirim seed phrase, private key, password, OTP, atau data wallet rahasia.</span></label>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-   <button type="submit" class="submission-primary">SIMPAN USULAN DI PERANGKAT</button>
+   <button type="submit" class="submission-primary">KIRIM USULAN KE ADMIN</button>
    <button type="reset" class="submission-secondary">KOSONGKAN FORM</button>
   </div>
   <p id="submission-message" role="status" aria-live="polite" style="font-size:12px;color:#c9d6cc;margin:12px 0 0"></p>
@@ -299,7 +299,8 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
    submissionEmpty.style.display=submissions.length?'none':'block';
    submissionCount.textContent=submissions.length+' draft';
   }
-  submissionForm.addEventListener('submit',function(event){
+  var campaignApi='https://web3-vision-airdrop-api.lukiirwansyah76.workers.dev';
+  submissionForm.addEventListener('submit',async function(event){
    event.preventDefault();
    if(!submissionForm.reportValidity())return;
    var data=new FormData(submissionForm);
@@ -317,7 +318,38 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
     notes:String(data.get('notes')||'').trim(),
     createdAt:new Date().toISOString()
    };
-   submissions.unshift(item);persistSubmissions();renderSubmissions();submissionForm.reset();
+   var submitButton=submissionForm.querySelector('button[type="submit"]');
+   submitButton.disabled=true;
+   submitButton.textContent='MENGIRIM...';
+   submissionMessage.textContent='Mengirim usulan ke server WEB3 VISION...';
+   try{
+    var apiResponse=await fetch(campaignApi+'/api/submissions',{
+     method:'POST',
+     headers:{'content-type':'application/json'},
+     body:JSON.stringify({
+      project_name:item.project,
+      website_url:item.officialUrl,
+      announcement_url:item.announcementUrl,
+      chain:item.chain,
+      campaign_type:item.type,
+      observed_status:item.status,
+      deadline:item.deadline,
+      known_cost:item.cost,
+      requirements:item.requirements,
+      notes:item.notes
+     })
+    });
+    var result=await apiResponse.json();
+    if(!apiResponse.ok||!result.ok)throw new Error(result.error||'Server menolak pengajuan.');
+    submissionForm.reset();
+    submissionMessage.textContent='✓ Usulan berhasil dikirim ke server. ID: '+result.id+'. Status: menunggu pemeriksaan admin.';
+   }catch(error){
+    submissions.unshift(item);persistSubmissions();renderSubmissions();
+    submissionMessage.textContent='Pengiriman ke server gagal. Draft disimpan di perangkat ini agar tidak hilang. '+(error&&error.message?error.message:'Periksa koneksi lalu coba lagi.');
+   }finally{
+    submitButton.disabled=false;
+    submitButton.textContent='KIRIM USULAN KE ADMIN';
+   }
   });
   renderSubmissions();
   function addDeadlinePanel(card){
