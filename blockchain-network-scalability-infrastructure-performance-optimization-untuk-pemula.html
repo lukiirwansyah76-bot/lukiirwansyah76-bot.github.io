@@ -226,6 +226,11 @@ gtag('config', 'G-FCG528L8HQ');
       serta desentralisasi jaringan.
     </p>
 
+    <h2>Rencana Uji Perubahan Performa</h2>
+    <p>Perubahan performa sebaiknya diuji dengan hipotesis yang terukur. Contoh: “Mengubah konfigurasi cache pada lingkungan uji akan menurunkan latency baca tanpa menaikkan penggunaan memori melewati batas yang ditetapkan.” Hipotesis seperti ini dapat diterima atau ditolak melalui pengukuran.</p>
+    <ol><li>Rekam baseline pada beban dan durasi yang konsisten.</li><li>Tentukan satu perubahan utama dan alasan teknisnya.</li><li>Jalankan pengujian dengan versi perangkat lunak serta pola trafik yang sama.</li><li>Bandingkan latency p50/p95, throughput berhasil, error rate, CPU, memori, dan I/O.</li><li>Ulangi pengujian untuk mengurangi pengaruh variasi sesaat.</li><li>Dokumentasikan hasil, keterbatasan, dan keputusan menerapkan atau membatalkan perubahan.</li></ol>
+    <p>Optimasi yang meningkatkan satu metrik tetapi memperburuk keamanan, stabilitas, atau biaya belum tentu merupakan perbaikan. Nilai hasil terhadap tujuan layanan secara keseluruhan.</p>
+
     <h2>Penutup</h2>
     <p>
       Memahami optimasi infrastruktur membantu kita melihat bahwa
