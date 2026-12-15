@@ -348,6 +348,16 @@ gtag('config', 'G-FCG528L8HQ');
         diterima sesuai aturan blockchain.
       </p>
 
+      <h2>Contoh Alur Pesan Antar-Node</h2>
+      <p>Bayangkan pengguna mengirim transaksi melalui wallet. Wallet meneruskan transaksi ke node melalui antarmuka yang didukung klien. Node memeriksa format dan aturan dasar, lalu dapat menyebarkan transaksi ke peer lain. Node penerima memproses pesan sesuai aturan protokolnya. Jika transaksi memenuhi ketentuan, transaksi dapat masuk ke kumpulan transaksi menunggu dan kemudian dipilih oleh produsen blok sesuai mekanisme jaringan.</p>
+      <ol>
+        <li><strong>Pengiriman:</strong> transaksi dikirim ke endpoint node yang digunakan wallet.</li>
+        <li><strong>Pemeriksaan awal:</strong> node memeriksa hal-hal seperti format, tanda tangan, nonce, dan biaya sesuai aturan klien.</li>
+        <li><strong>Propagasi:</strong> transaksi yang diterima dapat diteruskan ke peer melalui mekanisme komunikasi jaringan.</li>
+        <li><strong>Inklusi dan validasi:</strong> transaksi dimasukkan ke blok dan diperiksa menurut aturan konsensus serta eksekusi jaringan.</li>
+      </ol>
+      <p>Urutan dan detail teknis berbeda antar blockchain. Protokol jaringan mengatur pertukaran pesan; protokol ini tidak sendirian menentukan apakah transaksi akhirnya mendapat konfirmasi atau finality. Hal tersebut juga bergantung pada aturan eksekusi dan konsensus.</p>
+
       <h2>8. Kesimpulan</h2>
 
       <p>
