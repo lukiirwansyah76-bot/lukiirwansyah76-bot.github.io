@@ -119,7 +119,19 @@
         padding: 22px 16px 40px;
       }
     }
-  </style>
+  
+/* Distinct topic layout */
+body{background:#0d1728;}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.035em;border-left:5px solid #9bc1ff;padding-left:18px;}
+h2{color:#9bc1ff!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #9bc1ff55;}
+.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#182b46;border:1px solid #9bc1ff88;border-radius:18px;box-shadow:0 18px 45px #0003;}
+.field-guide h2{margin-top:0;color:#9bc1ff!important;border:0;}
+.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #9bc1ff55;}
+.field-guide th{background:#9bc1ff22;color:#9bc1ff;}
+.field-guide li{margin:.55em 0;}
+@media(max-width:650px){.field-guide{overflow-wrap:anywhere}.field-guide table{display:block;overflow-x:auto}}
+</style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
   <script>
@@ -319,7 +331,8 @@
     <h3>Mengapa Resource Utilization penting untuk skalabilitas?</h3>
     <p>Data pemanfaatan membantu memperkirakan kebutuhan kapasitas ketika aktivitas dan jumlah transaksi jaringan bertambah.</p>
 
-  </article>
+  <section class="field-guide"><h2>Praktik: Jangan Salah Membaca Utilization</h2><p>Persentase pemakaian harus dibaca bersama kapasitas total, durasi, dan beban kerja. CPU 80% selama beberapa detik tidak sama artinya dengan CPU 80% terus-menerus selama jam sibuk.</p><table><thead><tr><th>Ukuran</th><th>Makna</th><th>Kegunaan</th></tr></thead><tbody><tr><td>Rata-rata</td><td>Pemakaian tipikal dalam periode</td><td>Melihat tren umum</td></tr><tr><td>Puncak</td><td>Nilai tertinggi yang teramati</td><td>Menemukan lonjakan</td></tr><tr><td>Durasi di atas ambang</td><td>Lama kondisi tinggi bertahan</td><td>Membedakan spike dan tekanan berkepanjangan</td></tr><tr><td>Kapasitas tersedia</td><td>Ruang yang masih dapat digunakan</td><td>Menilai headroom sebelum beban bertambah</td></tr></tbody></table><p>Catat metrik dengan periode sampling yang konsisten. Utilization adalah indikator pemakaian, bukan bukti tunggal bahwa sistem sehat atau tidak sehat.</p></section>
+</article>
 
 </main>
 
