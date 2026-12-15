@@ -332,6 +332,15 @@ h2{color:#9bc1ff!important;margin-top:34px;padding-bottom:8px;border-bottom:1px 
     <p>Data pemanfaatan membantu memperkirakan kebutuhan kapasitas ketika aktivitas dan jumlah transaksi jaringan bertambah.</p>
 
   <section class="field-guide"><h2>Praktik: Jangan Salah Membaca Utilization</h2><p>Persentase pemakaian harus dibaca bersama kapasitas total, durasi, dan beban kerja. CPU 80% selama beberapa detik tidak sama artinya dengan CPU 80% terus-menerus selama jam sibuk.</p><table><thead><tr><th>Ukuran</th><th>Makna</th><th>Kegunaan</th></tr></thead><tbody><tr><td>Rata-rata</td><td>Pemakaian tipikal dalam periode</td><td>Melihat tren umum</td></tr><tr><td>Puncak</td><td>Nilai tertinggi yang teramati</td><td>Menemukan lonjakan</td></tr><tr><td>Durasi di atas ambang</td><td>Lama kondisi tinggi bertahan</td><td>Membedakan spike dan tekanan berkepanjangan</td></tr><tr><td>Kapasitas tersedia</td><td>Ruang yang masih dapat digunakan</td><td>Menilai headroom sebelum beban bertambah</td></tr></tbody></table><p>Catat metrik dengan periode sampling yang konsisten. Utilization adalah indikator pemakaian, bukan bukti tunggal bahwa sistem sehat atau tidak sehat.</p></section>
+<section>
+<h2>Referensi Teknis: Monitoring Node</h2>
+<p>Pengukuran CPU, memori, disk, dan jaringan perlu memakai sumber data yang jelas. Panduan berikut memberi contoh alat dan konteks monitoring, bukan standar ambang batas untuk semua node.</p>
+<ul>
+<li><a href="https://ethereum.org/developers/docs/nodes-and-clients/run-a-node/">Ethereum.org — Run a Node</a>: menjelaskan pemantauan node dan penggunaan endpoint metrik dari klien.</li>
+<li><a href="https://prometheus.io/docs/guides/node-exporter/">Prometheus — Node Exporter Guide</a>: contoh pengumpulan metrik host Linux seperti CPU, filesystem, dan trafik jaringan.</li>
+</ul>
+<p>Ambang penggunaan sumber daya harus ditentukan dari perangkat, peran node, versi klien, dan pola beban yang benar-benar digunakan.</p>
+</section>
 </article>
 
 </main>
