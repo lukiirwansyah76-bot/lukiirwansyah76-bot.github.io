@@ -73,6 +73,22 @@ h2{color:#73c8ff!important;margin-top:34px;padding-bottom:8px;border-bottom:1px 
 .field-guide pre{white-space:pre-wrap;background:#050b12;color:#eaf3ff;padding:16px;border-radius:10px;overflow:auto;}
 .field-guide li{margin:.55em 0;}
 @media(max-width:650px){.field-guide{overflow-wrap:anywhere}.field-guide table{display:block;overflow-x:auto;white-space:normal}}
+
+/* Identitas visual: Resource Optimization — purple and amber operations workshop */
+body{background:radial-gradient(circle at 12% 0%,#392044 0,#171323 48%,#10101a 100%)!important}
+header{background:#21172e!important;border-bottom-color:#8b5b9e!important}
+article{background:#241c32!important;border:1px solid #81539a!important;box-shadow:0 18px 48px #08051099}
+h1,h2{color:#e1b5ff!important}
+h1{border-left:5px solid #ffb45f!important}
+h2{border-bottom:1px solid #9b6db055;padding-bottom:8px}
+h3{color:#ffbd72!important}
+a,header a{color:#ffc078!important}
+.note,.optimization-scope{background:#39263e!important;border-left:4px solid #ffad55!important;border-radius:10px}
+.field-guide{background:#30223b!important;border:1px solid #a477b4!important}
+.field-guide h2,.field-guide h3{color:#ffd09a!important}
+.field-guide th,.field-guide td{border-color:#a477b477!important}
+.field-guide th{background:#54375d!important;color:#ffe0b8!important}
+
 </style>
 
 <!-- Google Analytics -->
@@ -100,6 +116,11 @@ gtag('config', 'G-FCG528L8HQ');
 <p>Blockchain merupakan teknologi jaringan terdistribusi yang membutuhkan sumber daya komputasi untuk menjalankan berbagai proses. Setiap node dapat berperan dalam menyimpan data, memvalidasi transaksi, berkomunikasi dengan node lain, atau menjalankan fungsi tertentu sesuai mekanisme jaringan.</p>
 
 <p>Seiring meningkatnya aktivitas jaringan, kebutuhan terhadap CPU, RAM, penyimpanan, dan bandwidth juga dapat meningkat. Karena itu, optimasi sumber daya menjadi salah satu aspek penting untuk menjaga performa, stabilitas, dan keandalan infrastruktur blockchain.</p>
+
+<div class="note optimization-scope">
+<strong>Fokus artikel ini:</strong> tindakan teknis untuk memperbaiki bottleneck yang sudah diukur—membuat baseline, menguji satu perubahan, membandingkan hasil, dan melakukan rollback bila perlu. Ini bukan pengantar konsep efisiensi atau kamus metrik. Untuk memahami prinsip hasil kerja dibanding sumber daya, baca
+<a href="blockchain-network-scalability-resource-efficiency-untuk-pemula.html">panduan Resource Efficiency</a>.
+</div>
 
 <h2>1. Apa Itu Optimasi Jaringan Blockchain?</h2>
 
