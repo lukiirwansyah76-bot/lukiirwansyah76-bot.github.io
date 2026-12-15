@@ -43,28 +43,47 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
 
 <section id="verified-campaigns" aria-labelledby="verified-campaigns-title" style="margin:28px 0 34px">
  <div class="section-head"><div><h2 id="verified-campaigns-title">Peluang Terverifikasi · 16 Desember 2026</h2><p>Informasi dipilih dari pengumuman atau halaman resmi proyek. Periksa ulang syarat sebelum bertindak.</p></div><span style="font-size:11px;color:#e8cb7a;border:1px solid #8c7139;border-radius:30px;padding:6px 10px">PEMBARUAN 16 DES 2026</span></div>
- <div class="cards">
-  <article class="card" style="border-color:#d7b45a;background:linear-gradient(145deg,#39301d,#1b1c1d)">
+ <div id="campaign-filter-form" style="margin:18px 0 16px;padding:17px;border:1px solid #766033;border-radius:15px;background:linear-gradient(120deg,#24231e,#1b1c1d)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><strong style="color:#f3d98d">🔎 TEMUKAN CAMPAIGN LEBIH CEPAT</strong><span id="campaign-result-count" style="font-size:12px;color:#bdb7a8">4 peluang</span></div>
+  <div class="campaign-filter-grid">
+   <label class="campaign-filter-field">Cari proyek<input id="campaign-search" type="search" placeholder="Contoh: Ondo, Teneo, Jupiter…"></label>
+   <label class="campaign-filter-field">Status<select id="campaign-status"><option value="all">Semua status</option><option value="claim">Klaim terbuka</option><option value="holder">Khusus holder lama</option><option value="ongoing">Kontribusi berjalan</option><option value="staking">Reward staking</option></select></label>
+   <label class="campaign-filter-field">Jaringan / cara ikut<select id="campaign-network"><option value="all">Semua jaringan</option><option value="solana">Solana</option><option value="arc">Arc</option><option value="beacon">Beacon / perangkat</option><option value="portal">Periksa di portal resmi</option></select></label>
+   <label class="campaign-filter-field">Biaya / modal<select id="campaign-cost"><option value="all">Semua kategori biaya</option><option value="check">Periksa biaya di portal</option><option value="free">Tanda tangan tanpa gas</option><option value="device">Biaya perangkat / internet</option><option value="stake">Perlu stake aset</option></select></label>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:13px"><button type="button" id="campaign-reset" style="padding:9px 13px;border-radius:8px;border:1px solid #d7b45a;background:#28251e;color:#f3d98d;font-weight:800">Reset filter</button><span style="font-size:11px;color:#a9a394">Filter berjalan langsung di halaman; data tidak dikirim ke server.</span></div>
+ </div>
+ <style>
+ .campaign-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .campaign-filter-field{display:flex;flex-direction:column;gap:6px;color:#d9cfb7;font-size:11px;font-weight:800}
+ .campaign-filter-field input,.campaign-filter-field select{width:100%;min-width:0;padding:11px 10px;border:1px solid #65542e;border-radius:8px;background:#141516;color:#f3ebdd;font-size:13px}
+ .campaign-filter-field input:focus,.campaign-filter-field select:focus{outline:2px solid #d7b45a;outline-offset:1px}
+ .campaign-filter-empty{display:none;padding:22px;border:1px dashed #8c7139;border-radius:12px;color:#d2cbbb;text-align:center;margin-top:12px}
+ @media(max-width:760px){.campaign-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:430px){.campaign-filter-grid{grid-template-columns:1fr}}
+ </style>
+ <div class="cards" id="campaign-card-grid">
+  <article class="card" data-status="claim" data-network="portal" data-cost="check" data-deadline="2026-12-28T13:30:00Z" style="border-color:#d7b45a;background:linear-gradient(145deg,#39301d,#1b1c1d)">
    <span class="ico">🎁</span><span style="display:inline-block;align-self:flex-start;border:1px solid #c49b48;color:#f3d98d;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:900;margin-top:8px">CLAIM TERBUKA · ELIGIBLE HOLDERS</span>
    <h3>Ondo Perps · Season 1</h3><p>Snapshot Season 1 sudah berlangsung. Pemilik poin yang memenuhi syarat dapat memeriksa alokasi dan mengklaim secara manual. Penutupan klaim: <strong>28 Desember 2026, 13:30 UTC</strong>. Persyaratan wilayah berlaku; bukan untuk peserta AS.</p>
    <p style="font-size:11px;color:#d7b45a">Jenis: klaim reward · Tidak perlu aktivitas baru untuk membentuk kelayakan Season 1.</p>
    <a href="https://ondo.foundation/points/campaigns" target="_blank" rel="noopener noreferrer">BUKA HALAMAN RESMI ONDO →</a>
   </article>
-  <article class="card" style="border-color:#d7b45a;background:linear-gradient(145deg,#39301d,#1b1c1d)">
+  <article class="card" data-status="holder" data-network="arc" data-cost="free" data-deadline="2026-12-31T23:59:00Z" style="border-color:#d7b45a;background:linear-gradient(145deg,#39301d,#1b1c1d)">
    <span class="ico">🪙</span><span style="display:inline-block;align-self:flex-start;border:1px solid #c49b48;color:#f3d98d;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:900;margin-top:8px">CLAIM TERMS · HOLDER LAMA</span>
    <h3>Extended · XTEN</h3><p>Hanya untuk peserta Extended Points yang memiliki alokasi eligible dari snapshot sebelumnya. Tanda tangani Community Distribution Terms di aplikasi sebelum <strong>31 Desember 2026, 23:59 UTC</strong>. Penandatanganan tidak memerlukan biaya atau gas; pemeriksaan wilayah dan wallet tetap berlaku.</p>
    <p style="font-size:11px;color:#d7b45a">Bukan campaign untuk mulai farming poin baru.</p>
    <a href="https://app.extended.exchange/" target="_blank" rel="noopener noreferrer">BUKA APLIKASI RESMI EXTENDED →</a>
    <a href="https://docs.extended.exchange/extended-resources/xten/airdrop-distribution" target="_blank" rel="noopener noreferrer">BACA SYARAT DISTRIBUSI →</a>
   </article>
-  <article class="card">
+  <article class="card" data-status="ongoing" data-network="beacon" data-cost="device" data-deadline="2027-01-01T00:00:00Z">
    <span class="ico">📡</span><span style="display:inline-block;align-self:flex-start;border:1px solid #718078;color:#c9d6cc;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:900;margin-top:8px">KONTRIBUSI BERJALAN · REWARD TAK DIJAMIN</span>
    <h3>Teneo · Pre-TGE Epoch</h3><p>Teneo menyatakan Fragments dari Beacon pada fase pre-TGE dihitung untuk reward komunitas. Panduan proyek menyebut Beacon perlu berjalan sedikitnya 72 jam melalui koneksi rumah yang memenuhi syarat. Reward bergantung kontribusi terverifikasi dan tidak dijamin.</p>
    <p style="font-size:11px;color:#d7b45a">Pertimbangkan penggunaan perangkat, listrik, data, dan ketentuan wilayah sebelum ikut.</p>
    <a href="https://hub.teneo.pro/" target="_blank" rel="noopener noreferrer">BUKA EXPEDITION HUB RESMI →</a>
    <a href="https://teneo-protocol.ai/blog/over-20-percent-teneo-supply-community-rewards" target="_blank" rel="noopener noreferrer">BACA PENGUMUMAN TENEO →</a>
   </article>
-  <article class="card">
+  <article class="card" data-status="staking" data-network="solana" data-cost="stake" data-deadline="2027-01-12T14:00:00Z">
    <span class="ico">🗳️</span><span style="display:inline-block;align-self:flex-start;border:1px solid #718078;color:#c9d6cc;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:900;margin-top:8px">STAKING REWARD · BUKAN AIRDROP</span>
    <h3>Jupiter · ASR Q3 2026</h3><p>Reward kuartal untuk wallet yang memenuhi kriteria aktivitas dan rata-rata stake setidaknya 50 JUP selama periode terkait. Halaman resmi menampilkan masa klaim sampai <strong>12 Januari 2027</strong>. Reward yang diklaim ditambahkan ke stake.</p>
    <p style="font-size:11px;color:#d7b45a">Jangan membeli JUP hanya untuk mengejar reward; staking memiliki risiko aset dan periode unstake.</p>
@@ -72,6 +91,36 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
    <a href="https://vote.jup.ag/" target="_blank" rel="noopener noreferrer">BUKA GOVERNANCE JUPITER →</a>
   </article>
  </div>
+ <div id="campaign-filter-empty" class="campaign-filter-empty">Tidak ada campaign yang cocok dengan filter ini. Coba ubah pilihan atau tekan Reset filter.</div>
+ <script>
+ (function(){
+  var grid=document.getElementById('campaign-card-grid');
+  if(!grid)return;
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('[data-status]'));
+  var search=document.getElementById('campaign-search');
+  var status=document.getElementById('campaign-status');
+  var network=document.getElementById('campaign-network');
+  var cost=document.getElementById('campaign-cost');
+  var count=document.getElementById('campaign-result-count');
+  var empty=document.getElementById('campaign-filter-empty');
+  function apply(){
+   var q=(search.value||'').trim().toLowerCase(),shown=0;
+   cards.forEach(function(card){
+    var matchText=!q||card.textContent.toLowerCase().indexOf(q)>-1;
+    var matchStatus=status.value==='all'||card.dataset.status===status.value;
+    var matchNetwork=network.value==='all'||card.dataset.network===network.value;
+    var matchCost=cost.value==='all'||card.dataset.cost===cost.value;
+    var visible=matchText&&matchStatus&&matchNetwork&&matchCost;
+    card.hidden=!visible;if(visible)shown++;
+   });
+   count.textContent=shown+' dari '+cards.length+' peluang';
+   empty.style.display=shown?'none':'block';
+  }
+  [search,status,network,cost].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});
+  document.getElementById('campaign-reset').addEventListener('click',function(){search.value='';status.value='all';network.value='all';cost.value='all';apply();});
+  apply();
+ })();
+ </script>
  <p style="font-size:11px;color:#a9a394;margin:13px 2px 0">Catatan editorial: “Terverifikasi” berarti ada informasi pendukung dari kanal resmi yang diperiksa saat pembaruan, bukan jaminan campaign masih dapat diikuti semua orang, bukan audit keamanan, dan bukan rekomendasi transaksi. Periksa ulang halaman resmi untuk perubahan terbaru.</p>
 </section>
 <div class="section-head" id="explore"><div><h2>Pilih langkah berikutnya</h2><p>Akses langsung—tanpa perlu mencari halaman satu per satu.</p></div></div>
