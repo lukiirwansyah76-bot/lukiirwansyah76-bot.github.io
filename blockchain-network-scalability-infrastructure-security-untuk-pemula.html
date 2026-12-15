@@ -241,6 +241,11 @@ gtag('config', 'G-FCG528L8HQ');
       dapat berubah.
     </p>
 
+    <h2>Baseline Kontrol Keamanan untuk Operator Node</h2>
+    <p>Keamanan infrastruktur perlu dijalankan sebagai kebiasaan operasional, bukan hanya pemasangan satu alat. Baseline berikut dapat digunakan untuk meninjau kontrol dasar.</p>
+    <ul><li><strong>Akses:</strong> gunakan akun individual, hak akses minimum, dan autentikasi kuat untuk akses administratif.</li><li><strong>Secret dan key:</strong> pisahkan kunci validator atau kredensial sensitif dari server publik; ikuti panduan penyimpanan dan rotasi resmi.</li><li><strong>Jaringan:</strong> buka hanya port yang diperlukan dan batasi akses administratif ke sumber tepercaya.</li><li><strong>Pembaruan:</strong> pantau advisori keamanan klien, sistem operasi, dan dependensi.</li><li><strong>Logging:</strong> simpan log yang membantu investigasi tanpa membocorkan token, private key, atau data rahasia.</li><li><strong>Backup:</strong> lindungi backup dengan kontrol akses dan uji pemulihannya.</li><li><strong>Insiden:</strong> siapkan kontak eskalasi, pencatatan waktu, dan prosedur isolasi sesuai dokumentasi.</li></ul>
+    <p>Jangan menyalin konfigurasi keamanan dari jaringan lain tanpa memahami kebutuhan klien. Kesalahan firewall, pengelolaan key, atau prosedur pemulihan dapat menimbulkan risiko baru.</p>
+
     <h2>Penutup</h2>
     <p>
       Memahami keamanan infrastruktur membantu kita melihat
