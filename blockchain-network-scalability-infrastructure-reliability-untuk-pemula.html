@@ -248,6 +248,16 @@ gtag('config', 'G-FCG528L8HQ');
       kuat ketika aktivitasnya berkembang.
     </p>
 
+    <h2>Contoh Target Reliability dan Skenario Pemulihan</h2>
+    <p>Tim operasional dapat menetapkan target layanan internal, misalnya batas waktu pemulihan dan tingkat ketersediaan yang diharapkan. Target tersebut harus disesuaikan dengan fungsi node dan kebutuhan aplikasi; tidak ada satu angka yang cocok untuk semua jaringan.</p>
+    <div class="table-wrap"><table><thead><tr><th>Skenario</th><th>Yang perlu dipantau</th><th>Rencana respons</th></tr></thead><tbody>
+    <tr><td>Node kehilangan koneksi peer</td><td>Jumlah peer, koneksi masuk/keluar, status sinkronisasi</td><td>Periksa konektivitas dan konfigurasi peer sesuai dokumentasi klien.</td></tr>
+    <tr><td>Disk hampir penuh</td><td>Ruang tersedia, laju pertumbuhan data, disk I/O</td><td>Verifikasi kebijakan pruning atau ekspansi storage sebelum tindakan.</td></tr>
+    <tr><td>RPC tidak merespons</td><td>Latency, error rate, CPU, memori, dan kesehatan backend</td><td>Alihkan trafik sesuai desain redundansi dan periksa penyebab backend.</td></tr>
+    <tr><td>Pembaruan gagal</td><td>Versi perangkat lunak, log, status proses, dan sinkronisasi</td><td>Gunakan prosedur pemulihan yang telah diuji dan dokumentasikan insiden.</td></tr>
+    </tbody></table></div>
+    <p>Latihan pemulihan terjadwal membantu memastikan backup, kontak eskalasi, dan prosedur tertulis benar-benar dapat digunakan ketika terjadi gangguan.</p>
+
     <h2>Penutup</h2>
     <p>
       Memahami keandalan infrastruktur membantu kita melihat
