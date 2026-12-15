@@ -336,6 +336,20 @@ gtag('config', 'G-FCG528L8HQ');
     <li>Evaluasi biaya dan kebutuhan secara berkala.</li>
   </ul>
 
+  <h2>Contoh Perhitungan Kapasitas Storage</h2>
+  <p>Berikut contoh hitung sederhana untuk memperlihatkan cara membuat estimasi, bukan rekomendasi spesifikasi node. Angka pertumbuhan data di bawah ini bersifat ilustratif dan harus diganti dengan pengukuran jaringan serta jenis node yang sebenarnya.</p>
+  <table>
+    <thead><tr><th>Komponen estimasi</th><th>Contoh nilai</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>Data awal</td><td>800 GB</td><td>Snapshot pada tanggal pengukuran</td></tr>
+      <tr><td>Pertumbuhan rata-rata</td><td>12 GB/bulan</td><td>Asumsi ilustratif, bukan laju semua chain</td></tr>
+      <tr><td>Periode perencanaan</td><td>12 bulan</td><td>Perbarui sesuai siklus pengadaan</td></tr>
+      <tr><td>Estimasi data akhir</td><td>944 GB</td><td>800 GB + (12 × 12 GB)</td></tr>
+    </tbody>
+  </table>
+  <p>Angka 944 GB belum otomatis menjadi ukuran disk yang harus dibeli. Tambahkan ruang untuk indeks, log, file sementara, proses sinkronisasi, pertumbuhan yang tidak merata, dan kebijakan retensi. Pastikan juga jenis node, pruning, snapshot, serta kebutuhan pemulihan sudah diperhitungkan.</p>
+  <p><strong>Latihan pembaca:</strong> catat ukuran data pada dua atau lebih tanggal, hitung pertumbuhan aktual per minggu atau bulan, lalu buat skenario rendah, dasar, dan tinggi. Simpan sumber angka, tanggal, versi klien, dan jenis node agar estimasi dapat diperiksa ulang.</p>
+
   <h2>15. Kesimpulan</h2>
   <p>
     Blockchain Network Scalability Infrastructure Capacity Requirements
