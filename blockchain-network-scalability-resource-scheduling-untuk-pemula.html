@@ -121,7 +121,22 @@
       }
     }
   
-body{background:#0c1e19;}h1{font-size:clamp(2rem,5vw,3.1rem);border-left:5px solid #91e3c0;padding-left:18px;}h2{color:#91e3c0!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #91e3c055;}.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#17372c;border:1px solid #91e3c088;border-radius:18px;box-shadow:0 18px 45px #0003;}.field-guide h2{margin-top:0;color:#91e3c0!important;border:0}.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem}.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #91e3c055}.field-guide th{background:#91e3c022;color:#91e3c0}.field-guide li{margin:.55em 0}@media(max-width:650px){.field-guide table{display:block;overflow-x:auto}}</style>
+body{background:#0c1e19;}h1{font-size:clamp(2rem,5vw,3.1rem);border-left:5px solid #91e3c0;padding-left:18px;}h2{color:#91e3c0!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #91e3c055;}.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#17372c;border:1px solid #91e3c088;border-radius:18px;box-shadow:0 18px 45px #0003;}.field-guide h2{margin-top:0;color:#91e3c0!important;border:0}.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem}.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #91e3c055}.field-guide th{background:#91e3c022;color:#91e3c0}.field-guide li{margin:.55em 0}@media(max-width:650px){.field-guide table{display:block;overflow-x:auto}}
+    /* Resource Scheduling: green execution-workflow guide */
+    body { background: radial-gradient(circle at 10% 0%,#1a4938 0,#0c1e19 48%,#081511 100%); }
+    header { background:#102b21; border-bottom-color:#477b62; }
+    h1 { color:#b6f0d4; }
+    h2,h3 { color:#91e3c0; }
+    a,header a,footer a { color:#a8f0d2; }
+    .intro { background:#17372c; border-left-color:#91e3c0; }
+    .schedule-scope { margin:24px 0; padding:18px 20px; background:#17372c; border:1px solid #559879; border-radius:14px; box-shadow:0 12px 30px #0004; }
+    .schedule-scope strong { color:#b6f0d4; }
+    .schedule-flow { margin:26px 0; padding:20px; border:1px solid #559879; border-radius:14px; background:#102a20; }
+    .schedule-flow h2 { margin-top:0; }
+    .schedule-flow li { margin:.7em 0; padding-left:5px; }
+    .related-schedule { margin:28px 0; padding:18px; border:1px solid #559879; border-radius:12px; background:#17372c; }
+    @media(max-width:600px){ main{padding:20px 15px 38px;} }
+  </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
   <script>
@@ -152,6 +167,9 @@ body{background:#0c1e19;}h1{font-size:clamp(2rem,5vw,3.1rem);border-left:5px sol
     <div class="intro">
       Resource Scheduling merupakan proses mengatur kapan, bagaimana, dan oleh komponen mana sumber daya komputasi digunakan. Dalam jaringan blockchain, penjadwalan yang baik membantu mengelola beban transaksi, penggunaan CPU, memori, storage, dan bandwidth agar jaringan dapat bekerja secara lebih efisien.
     </div>
+
+
+    <div class="schedule-scope"><strong>Fokus halaman ini:</strong> Resource Scheduling membahas urutan waktu dan pelaksanaan pekerjaan—kapan tugas masuk antrean, kapan mendapat slot CPU/I/O, berapa lama menunggu, dan kapan selesai. Artikel ini bukan panduan menetapkan siapa yang lebih penting. Untuk kelas prioritas, fairness, dan risiko starvation, lanjutkan ke <a href="blockchain-network-scalability-resource-prioritization-untuk-pemula.html">Resource Prioritization</a>.</div>
 
     <h2>1. Apa Itu Resource Scheduling?</h2>
 
@@ -190,6 +208,8 @@ body{background:#0c1e19;}h1{font-size:clamp(2rem,5vw,3.1rem);border-left:5px sol
 
     <h3>Bandwidth</h3>
     <p>Bandwidth mendukung pertukaran informasi antar-node. Pengelolaannya membantu mengatur distribusi data dan komunikasi jaringan ketika trafik meningkat.</p>
+
+    <section class="schedule-flow"><h2>Alur waktu pekerjaan</h2><ol><li><strong>Arrival:</strong> pekerjaan diterima dan dicatat.</li><li><strong>Queue:</strong> pekerjaan menunggu sampai sumber daya tersedia.</li><li><strong>Dispatch:</strong> scheduler memilih pekerjaan yang siap dijalankan.</li><li><strong>Execution:</strong> pekerjaan memakai jatah komputasi atau I/O.</li><li><strong>Completion:</strong> hasil dan durasi dicatat untuk evaluasi.</li></ol><p>Urutan pelaksanaan dipengaruhi kebijakan scheduler; penetapan tingkat kepentingan pekerjaan dibahas pada artikel Resource Prioritization.</p></section>
 
     <h2>4. Cara Kerja Resource Scheduling dalam Blockchain</h2>
 
@@ -327,6 +347,7 @@ body{background:#0c1e19;}h1{font-size:clamp(2rem,5vw,3.1rem);border-left:5px sol
 </main>
 
 <footer>
+  <div class="related-schedule"><strong>Artikel terkait:</strong> <a href="blockchain-network-scalability-resource-prioritization-untuk-pemula.html">Resource Prioritization</a> menjelaskan penentuan tingkat kepentingan dan fairness. Halaman ini melanjutkan dari sisi antrean, dispatch, waktu tunggu, dan pelaksanaan pekerjaan.</div>
   <p><strong>LUKI DIGITAL VISION</strong></p>
   <p>Explore Web3. Connect the Future. Build Opportunities.</p>
   <p>
