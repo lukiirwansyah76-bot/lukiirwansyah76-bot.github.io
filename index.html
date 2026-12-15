@@ -400,6 +400,22 @@ footer strong{color:#39dcff}
 @media(max-width:650px){.bha-showcase{padding-top:10px;padding-bottom:28px}.bha-showcase-panel{grid-template-columns:1fr;padding:25px 21px 15px;min-height:0}.bha-copy h2{font-size:44px}.bha-description{font-size:13px}.bha-visual{min-height:220px}.bha-device{transform:rotate(4deg) scale(.86)}.bha-orbit-a{width:210px;height:210px}.bha-orbit-b{width:255px;height:255px}.bha-byline{width:100%}}
 </style>
 
+
+<style id="web3-discovery-paths-style">
+#web3-discovery-paths{padding:24px 0 36px}
+#web3-discovery-paths .discovery-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+#web3-discovery-paths .discovery-kicker{color:#b99b57;font-size:10px;font-weight:900;letter-spacing:2px}
+#web3-discovery-paths h2{margin:5px 0;color:#f3eBDD;font-size:clamp(20px,3vw,27px)}
+#web3-discovery-paths .discovery-intro{max-width:650px;margin:0;color:#bdb8aa;font-size:13px;line-height:1.7}
+#web3-discovery-paths .discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#web3-discovery-paths .discovery-link{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid #d7b45a30;border-radius:12px;background:linear-gradient(140deg,#22221f,#181918);color:#f4eddd;text-decoration:none;transition:border-color .2s,transform .2s}
+#web3-discovery-paths .discovery-link:hover{transform:translateY(-2px);border-color:#d7b45a}
+#web3-discovery-paths .discovery-symbol{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;background:#d7b45a16;color:#e2c574;font-weight:900}
+#web3-discovery-paths .discovery-link strong{display:block;font-size:13px}
+#web3-discovery-paths .discovery-link small{display:block;margin-top:3px;color:#aaa79e;font-size:10px;line-height:1.5}
+@media(max-width:650px){#web3-discovery-paths .discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#web3-discovery-paths .discovery-grid{grid-template-columns:1fr}#web3-discovery-paths .discovery-head{display:block}}
+</style>
 </head>
 <body>
 <header>
@@ -542,6 +558,24 @@ aria-controls="main-nav">☰</button>
     <span>Wallet tetap di bawah kendali pengguna · Jangan bagikan seed phrase.</span>
   </div>
 </section>
+<section class="wrap" id="web3-discovery-paths" aria-labelledby="web3-discovery-title">
+  <div class="discovery-head">
+    <div>
+      <span class="discovery-kicker">EXPLORE WEB3 ECOSYSTEMS</span>
+      <h2 id="web3-discovery-title">Jelajahi Topik &amp; Ekosistem Web3</h2>
+      <p class="discovery-intro">Masuk lebih dalam ke berbagai bagian ekosistem Web3 melalui materi yang sudah tersedia. Setiap pintasan membuka halaman pembahasan terkait.</p>
+    </div>
+  </div>
+  <div class="discovery-grid">
+    <a class="discovery-link" href="defi-pemula.html"><span class="discovery-symbol">₿</span><span><strong>DeFi</strong><small>Keuangan terdesentralisasi dan protokolnya</small></span></a>
+    <a class="discovery-link" href="nft-untuk-pemula.html"><span class="discovery-symbol">◇</span><span><strong>NFT &amp; Digital Ownership</strong><small>Kepemilikan aset digital dan koleksi</small></span></a>
+    <a class="discovery-link" href="dao-untuk-pemula.html"><span class="discovery-symbol">◎</span><span><strong>DAO &amp; Governance</strong><small>Komunitas dan tata kelola terdesentralisasi</small></span></a>
+    <a class="discovery-link" href="cross-chain-bridge-untuk-pemula.html"><span class="discovery-symbol">⇄</span><span><strong>Cross-Chain</strong><small>Interaksi lintas jaringan dan risikonya</small></span></a>
+    <a class="discovery-link" href="web3-gaming-untuk-pemula.html"><span class="discovery-symbol">▣</span><span><strong>Web3 Gaming</strong><small>GameFi, play-to-earn, dan aset game</small></span></a>
+    <a class="discovery-link" href="web3-identity-untuk-pemula.html"><span class="discovery-symbol">◉</span><span><strong>Web3 Identity</strong><small>Identitas digital dan kredensial</small></span></a>
+  </div>
+</section>
+
 
 <section class="wrap bha-showcase" aria-labelledby="bha-title">
   <div class="bha-showcase-panel">
