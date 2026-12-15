@@ -135,6 +135,18 @@ gtag('config', 'G-FCG528L8HQ');
     <ol><li>Ukur laju permintaan masuk, permintaan berhasil, waktu tunggu, dan error.</li><li>Terapkan rate limit yang jelas per pengguna atau API key sesuai kebutuhan layanan.</li><li>Gunakan antrean untuk pekerjaan yang dapat diproses kemudian, dengan batas panjang dan kebijakan kedaluwarsa.</li><li>Atur retry dengan jeda bertahap agar klien tidak memperparah lonjakan.</li><li>Berikan respons yang jelas saat batas tercapai, termasuk kapan pengguna dapat mencoba kembali.</li><li>Evaluasi log dan metrik setelah lonjakan untuk memperbarui kapasitas serta kebijakan.</li></ol>
     <p>Pengendalian trafik membantu melindungi endpoint dan aplikasi dari beban berlebih, tetapi tidak menjamin transaksi akan diproses lebih cepat oleh jaringan blockchain itu sendiri.</p>
 
+    <h2>Latihan Menyusun Kebijakan Rate Limit</h2>
+    <p>Rate limit sebaiknya dirancang berdasarkan pola penggunaan normal dan dampak layanan, bukan angka tebakan yang diterapkan sama pada semua endpoint. Endpoint membaca saldo, mengirim transaksi, dan meminta data historis dapat memiliki biaya komputasi yang berbeda.</p>
+    <ol>
+      <li>Kelompokkan endpoint menurut beban dan tingkat risikonya.</li>
+      <li>Ukur request rate, latency p95, error rate, dan konsumsi sumber daya saat trafik normal.</li>
+      <li>Tentukan batas awal per pengguna, API key, atau alamat jaringan sesuai kebutuhan layanan.</li>
+      <li>Berikan respons pembatasan yang jelas, misalnya HTTP 429, serta petunjuk kapan klien boleh mencoba kembali.</li>
+      <li>Uji perilaku saat trafik melonjak dan pastikan mekanisme tidak menghalangi proses pemulihan atau operasi penting.</li>
+      <li>Tinjau kembali batas berdasarkan data, keluhan pengguna, dan perubahan kapasitas.</li>
+    </ol>
+    <p>Rate limit pada gateway melindungi layanan aplikasi atau RPC. Kebijakan ini tidak mengubah aturan konsensus dan tidak menambah kapasitas pemrosesan transaksi pada protokol blockchain.</p>
+
     <h2>10. Kesimpulan</h2>
     <p>Blockchain Network Scalability Traffic Management adalah pendekatan untuk mengelola arus transaksi dan permintaan data agar sumber daya jaringan dan infrastruktur digunakan secara efisien.</p>
     <p>Melalui monitoring, distribusi permintaan, rate limiting, dan pengelolaan antrean, layanan Web3 dapat lebih siap menghadapi perubahan trafik. Meski demikian, Traffic Management perlu didukung kapasitas dan desain sistem yang sesuai untuk mencapai skalabilitas yang baik.</p>
