@@ -148,7 +148,17 @@ gtag('config', 'G-FCG528L8HQ');
     </ul>
     <p>P2P menjelaskan model komunikasi, sedangkan topologi menggambarkan bagaimana koneksi antar-peer tersusun.</p>
 
-    <h2>8. Kesimpulan</h2>
+    <h2>8. Studi Kasus: Apa yang Terjadi Jika Satu Node Terputus?</h2>
+<p>Bayangkan sebuah node kehilangan koneksi internet. Pada jaringan peer-to-peer, node lain yang masih saling terhubung dapat tetap bertukar informasi. Namun, node yang terputus tidak menerima pembaruan sampai koneksinya pulih dan melakukan sinkronisasi.</p>
+<table><thead><tr><th>Kondisi</th><th>Dampak yang perlu diperiksa</th></tr></thead><tbody>
+<tr><td>Satu peer terputus</td><td>Apakah node memiliki peer alternatif untuk menerima data?</td></tr>
+<tr><td>Banyak peer pada satu wilayah terganggu</td><td>Apakah konektivitas geografis jaringan cukup beragam?</td></tr>
+<tr><td>Peer tertentu mendominasi koneksi</td><td>Apakah ada ketergantungan berlebihan pada operator atau penyedia yang sama?</td></tr>
+<tr><td>Node kembali online</td><td>Apakah proses catch-up atau sinkronisasi berjalan sampai node kembali mengikuti jaringan?</td></tr>
+</tbody></table>
+<p>Topologi yang memiliki banyak koneksi belum tentu otomatis tahan gangguan. Keragaman peer, kualitas jalur, implementasi protokol, dan distribusi operator juga menentukan ketahanan komunikasi.</p>
+
+<h2>8. Kesimpulan</h2>
     <p>Network topology merupakan konsep yang menjelaskan susunan hubungan antarperangkat dalam jaringan. Dalam blockchain, topologi berpengaruh terhadap penyebaran informasi, efisiensi komunikasi, dan ketahanan koneksi antar-node.</p>
 
     <p>Banyak jaringan blockchain menggunakan pola peer-to-peer yang dinamis dan tidak selalu cocok dengan satu bentuk topologi klasik. Desain jaringan ditentukan oleh kebutuhan serta aturan protokol masing-masing.</p>
