@@ -39,7 +39,7 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
 <div class="hero-actions"><a class="btn primary" href="airdrop-radar.html">◈ MULAI PERIKSA CAMPAIGN</a><a class="btn secondary" href="#explore">JELAJAHI PUSAT AIRDROP ↓</a></div>
 </div></section>
 <main class="wrap">
-<div class="notice"><div class="notice-icon">ℹ️</div><div><strong>Transparansi status</strong><p>Halaman ini adalah pusat navigasi dan pemeriksaan. Daftar campaign aktif belum ditampilkan sebagai “live” karena setiap proyek harus diverifikasi dari pengumuman resmi dan periode terbarunya terlebih dahulu. Tidak ada jaminan reward atau token.</p></div></div>
+<div class="notice"><div class="notice-icon">ℹ️</div><div><strong>Transparansi status & tenggat</strong><p>Empat entri di bawah memiliki status berbeda: dua tenggat klaim/administrasi yang dapat dihitung, satu kontribusi tanpa tanggal penutupan resmi yang terkonfirmasi, dan satu program staking yang tanggal akhirnya harus dicek langsung di portal. Timer hanya pengingat visual berdasarkan jam perangkat—bukan notifikasi push dan bukan jaminan kelayakan atau reward.</p></div></div>
 
 <section id="verified-campaigns" aria-labelledby="verified-campaigns-title" style="margin:28px 0 34px">
  <div class="section-head"><div><h2 id="verified-campaigns-title">Peluang Terverifikasi · 16 Desember 2026</h2><p>Informasi dipilih dari pengumuman atau halaman resmi proyek. Periksa ulang syarat sebelum bertindak.</p></div><span style="font-size:11px;color:#e8cb7a;border:1px solid #8c7139;border-radius:30px;padding:6px 10px">PEMBARUAN 16 DES 2026</span></div>
@@ -77,16 +77,16 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
    <a href="https://app.extended.exchange/" target="_blank" rel="noopener noreferrer">BUKA APLIKASI RESMI EXTENDED →</a>
    <a href="https://docs.extended.exchange/extended-resources/xten/airdrop-distribution" target="_blank" rel="noopener noreferrer">BACA SYARAT DISTRIBUSI →</a>
   </article>
-  <article class="card" data-status="ongoing" data-network="beacon" data-cost="device" data-deadline="2027-01-01T00:00:00Z">
+  <article class="card" data-status="ongoing" data-network="beacon" data-cost="device" data-deadline="">
    <span class="ico">📡</span><span style="display:inline-block;align-self:flex-start;border:1px solid #718078;color:#c9d6cc;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:900;margin-top:8px">KONTRIBUSI BERJALAN · REWARD TAK DIJAMIN</span>
    <h3>Teneo · Pre-TGE Epoch</h3><p>Teneo menyatakan Fragments dari Beacon pada fase pre-TGE dihitung untuk reward komunitas. Panduan proyek menyebut Beacon perlu berjalan sedikitnya 72 jam melalui koneksi rumah yang memenuhi syarat. Reward bergantung kontribusi terverifikasi dan tidak dijamin.</p>
    <p style="font-size:11px;color:#d7b45a">Pertimbangkan penggunaan perangkat, listrik, data, dan ketentuan wilayah sebelum ikut.</p>
    <a href="https://hub.teneo.pro/" target="_blank" rel="noopener noreferrer">BUKA EXPEDITION HUB RESMI →</a>
    <a href="https://teneo-protocol.ai/blog/over-20-percent-teneo-supply-community-rewards" target="_blank" rel="noopener noreferrer">BACA PENGUMUMAN TENEO →</a>
   </article>
-  <article class="card" data-status="staking" data-network="solana" data-cost="stake" data-deadline="2027-01-12T14:00:00Z">
+  <article class="card" data-status="staking" data-network="solana" data-cost="stake" data-deadline="">
    <span class="ico">🗳️</span><span style="display:inline-block;align-self:flex-start;border:1px solid #718078;color:#c9d6cc;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:900;margin-top:8px">STAKING REWARD · BUKAN AIRDROP</span>
-   <h3>Jupiter · ASR Q3 2026</h3><p>Reward kuartal untuk wallet yang memenuhi kriteria aktivitas dan rata-rata stake setidaknya 50 JUP selama periode terkait. Halaman resmi menampilkan masa klaim sampai <strong>12 Januari 2027</strong>. Reward yang diklaim ditambahkan ke stake.</p>
+   <h3>Jupiter · ASR Q3 2026</h3><p>Reward kuartal untuk wallet yang memenuhi kriteria aktivitas dan rata-rata stake setidaknya 50 JUP selama periode terkait. Periksa tanggal penutupan klaim terbaru langsung di halaman reward resmi sebelum bertindak. Reward yang diklaim ditambahkan ke stake.</p>
    <p style="font-size:11px;color:#d7b45a">Jangan membeli JUP hanya untuk mengejar reward; staking memiliki risiko aset dan periode unstake.</p>
    <a href="https://jup.ag/rewards/asr-2026-q3" target="_blank" rel="noopener noreferrer">CEK HALAMAN REWARD RESMI →</a>
    <a href="https://vote.jup.ag/" target="_blank" rel="noopener noreferrer">BUKA GOVERNANCE JUPITER →</a>
@@ -104,6 +104,56 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
   var cost=document.getElementById('campaign-cost');
   var count=document.getElementById('campaign-result-count');
   var empty=document.getElementById('campaign-filter-empty');
+  function addDeadlinePanel(card){
+   var panel=document.createElement('div');
+   panel.className='campaign-deadline';
+   panel.setAttribute('role','status');
+   panel.setAttribute('aria-live','polite');
+   panel.style.cssText='margin:12px 0 14px;padding:10px 12px;border:1px solid #66552e;border-radius:9px;background:#171719;color:#e8dfc9;font-size:12px';
+   var link=card.querySelector('a');
+   if(link)card.insertBefore(panel,link);
+   else card.appendChild(panel);
+   return panel;
+  }
+  cards.forEach(function(card){
+   var raw=card.getAttribute('data-deadline');
+   var panel=addDeadlinePanel(card);
+   if(!raw){
+    panel.textContent='⏳ Tenggat resmi belum terkonfirmasi — cek portal proyek.';
+    panel.style.borderColor='#718078';
+    return;
+   }
+   var deadline=new Date(raw);
+   if(isNaN(deadline.getTime())){
+    panel.textContent='Tenggat belum dapat dibaca — cek portal proyek.';
+    return;
+   }
+   function render(){
+    var now=new Date(),diff=deadline.getTime()-now.getTime();
+    var formatted=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta',hour12:false}).format(deadline)+' WIB';
+    if(diff<=0){
+     panel.textContent='⌛ Tenggat terlewati · '+formatted+'. Periksa portal resmi untuk status terbaru.';
+     panel.style.borderColor='#9b5b50';panel.style.color='#f0b3a5';
+     card.setAttribute('data-deadline-state','expired');
+     return;
+    }
+    var totalMinutes=Math.floor(diff/60000);
+    var days=Math.floor(totalMinutes/1440);
+    var hours=Math.floor((totalMinutes%1440)/60);
+    var minutes=totalMinutes%60;
+    var remaining=days+' hari '+hours+' jam '+minutes+' menit';
+    if(diff<=72*60*60*1000){
+     panel.textContent='⚠️ MENDEKATI TENGGAT · '+remaining+' lagi · Tutup '+formatted;
+     panel.style.borderColor='#c17a42';panel.style.color='#f2c18e';
+     card.setAttribute('data-deadline-state','urgent');
+    }else{
+     panel.textContent='◷ Sisa waktu: '+remaining+' · Tutup '+formatted;
+     card.setAttribute('data-deadline-state','open');
+    }
+   }
+   render();
+   window.setInterval(render,60000);
+  });
   function apply(){
    var q=(search.value||'').trim().toLowerCase(),shown=0;
    cards.forEach(function(card){
