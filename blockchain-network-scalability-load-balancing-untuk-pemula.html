@@ -40,6 +40,22 @@
       border-top: 1px solid #29415b;
       color: #a9bdd3;
     }
+  
+    /* Load Balancing: network-routing console */
+    body { background: radial-gradient(circle at 15% 0%, #123b58 0, #071827 42%, #06121d 100%); }
+    article { max-width: 940px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; }
+    h2 { color: #75e6d1; margin-top: 2.2rem; }
+    a { color: #75e6d1; }
+    .info { background: linear-gradient(120deg,#103b4b,#102b3e); border-left-color: #4ed9c2; }
+    .scope-map { margin: 22px 0; padding: 18px 20px; border: 1px solid #287b83; border-radius: 12px; background: #0c2935; box-shadow: 0 12px 30px #020b1266; }
+    .scope-map strong { color: #75e6d1; }
+    .routing-table { overflow-x: auto; margin: 22px 0; border: 1px solid #28536b; border-radius: 12px; }
+    .routing-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .routing-table th { background: #12445a; color: #d9fff8; text-align: left; }
+    .routing-table th, .routing-table td { padding: 12px; border-bottom: 1px solid #24475a; }
+    .routing-table tr:last-child td { border-bottom: 0; }
+    .related-load { margin-top: 28px; padding: 18px; background: #102b3e; border: 1px solid #287b83; border-radius: 12px; }
   </style>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-network-scalability-load-balancing-untuk-pemula.html">
 
@@ -62,6 +78,9 @@ gtag('config', 'G-FCG528L8HQ');
   <h1>Blockchain Network Scalability Load Balancing untuk Pemula</h1>
 
   <p>Ketika jumlah pengguna aplikasi blockchain meningkat, permintaan untuk membaca data, mengirim transaksi, dan mengakses layanan jaringan juga bertambah. Jika seluruh permintaan diarahkan ke satu server, layanan tersebut dapat mengalami beban berlebihan. Load balancing membantu membagi permintaan ke beberapa sumber daya agar layanan lebih stabil.</p>
+
+
+  <div class="scope-map"><strong>Ruang lingkup artikel:</strong> halaman ini membahas cara memilih endpoint/server tujuan dan membagi permintaan di antara beberapa layanan sehat—termasuk algoritma routing, health check, dan failover. Fokusnya adalah <em>ke mana permintaan diarahkan</em>, bukan kebijakan untuk membatasi atau mengantrekan arus permintaan. Untuk pengendalian laju, antrean, dan rate limit, baca <a href="blockchain-network-scalability-traffic-management-untuk-pemula.html">panduan Traffic Management</a>.</div>
 
   <h2>1. Apa Itu Load Balancing?</h2>
   <p>Load balancing adalah teknik mendistribusikan permintaan atau beban kerja ke beberapa server atau sumber daya yang tersedia.</p>
@@ -126,7 +145,7 @@ gtag('config', 'G-FCG528L8HQ');
 
   <h2>Contoh Aturan Distribusi Trafik RPC</h2>
   <p>Bayangkan aplikasi memakai beberapa endpoint RPC. Load balancer dapat memeriksa kesehatan endpoint dan mengirim permintaan baru ke endpoint yang sehat. Namun, pembagian tidak boleh hanya berdasarkan jumlah permintaan: endpoint dengan kapasitas berbeda atau kondisi sinkronisasi berbeda dapat menghasilkan pengalaman yang tidak konsisten.</p>
-  <div class="table-wrap"><table><thead><tr><th>Pemeriksaan</th><th>Alasan</th><th>Respons yang dipertimbangkan</th></tr></thead><tbody>
+  <div class="routing-table"><table><thead><tr><th>Pemeriksaan</th><th>Alasan</th><th>Respons yang dipertimbangkan</th></tr></thead><tbody>
   <tr><td>Health check</td><td>Memastikan endpoint masih merespons</td><td>Keluarkan sementara endpoint yang gagal pemeriksaan.</td></tr>
   <tr><td>Latency dan error rate</td><td>Mengukur kualitas layanan, bukan hanya status hidup</td><td>Kurangi trafik ke endpoint yang memburuk.</td></tr>
   <tr><td>Sinkronisasi node</td><td>Endpoint yang tertinggal dapat memberi data lama</td><td>Bandingkan tinggi blok atau indikator sinkronisasi yang relevan.</td></tr>
@@ -136,6 +155,8 @@ gtag('config', 'G-FCG528L8HQ');
 
   <h2>Penutup</h2>
   <p>Memahami load balancing membantu pemula mengenali bagaimana infrastruktur aplikasi Web3 menangani peningkatan jumlah pengguna. Pengaturan distribusi trafik yang baik dapat mendukung performa layanan, tetapi tetap membutuhkan perhatian terhadap keamanan, konsistensi data, biaya, dan desentralisasi.</p>
+
+  <div class="related-load"><strong>Topik terkait:</strong> <a href="blockchain-network-scalability-traffic-management-untuk-pemula.html">Traffic Management</a> membahas pengaturan laju permintaan, rate limit, antrean, dan penanganan lonjakan—lapisan kebijakan yang melengkapi distribusi endpoint.</div>
 
   <footer>
     <p>LUKI DIGITAL VISION — Explore Web3. Connect the Future. Build Opportunities.</p>
