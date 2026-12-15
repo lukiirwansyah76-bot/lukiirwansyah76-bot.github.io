@@ -45,6 +45,24 @@
       color: #9eb2c8;
       font-size: 14px;
     }
+  
+    /* Traffic Management: warm traffic-control dashboard */
+    body { background: #21150f; color: #fff0df; }
+    .container { max-width: 940px; background: linear-gradient(155deg,#382116,#251811 62%,#1c1715); border: 1px solid #80502d; box-shadow: 0 18px 45px #10090599; }
+    h1 { color: #ffbf70; letter-spacing: -.035em; }
+    h2 { color: #ff9c55; }
+    p, li { color: #f1ddca; }
+    a { color: #ffc078; }
+    .note { background: #482817; border-left-color: #ff9c55; }
+    .traffic-scope { margin: 22px 0; padding: 18px 20px; border: 1px solid #a45b2d; border-radius: 12px; background: linear-gradient(120deg,#482719,#352016); }
+    .traffic-scope strong { color: #ffd09a; }
+    .flow-panel { margin: 24px 0; padding: 18px; border-radius: 12px; border: 1px solid #9a542c; background: #301e16; }
+    .flow-panel h3 { margin-top: 0; color: #ffbd79; }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 10px; padding: 0; list-style: none; counter-reset: flow; }
+    .flow-steps li { counter-increment: flow; padding: 13px; background: #48291b; border: 1px solid #744329; border-radius: 9px; }
+    .flow-steps li::before { content: counter(flow,decimal-leading-zero); display: block; color: #ff9c55; font-weight: 700; margin-bottom: 6px; }
+    .related-traffic { margin-top: 28px; padding: 18px; background: #392317; border: 1px solid #9a542c; border-radius: 12px; }
+    @media(max-width:600px) { .container { padding: 19px; margin: 10px auto; } h1 { font-size: 25px; } }
   </style>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-network-scalability-traffic-management-untuk-pemula.html">
 
@@ -70,6 +88,9 @@ gtag('config', 'G-FCG528L8HQ');
 
     <p>Dengan pengelolaan lalu lintas yang tepat, jaringan dapat menggunakan sumber dayanya secara lebih efisien, mengurangi penumpukan permintaan, dan menjaga pengalaman pengguna.</p>
 
+
+    <div class="traffic-scope"><strong>Ruang lingkup artikel:</strong> halaman ini berfokus pada kebijakan mengendalikan arus permintaan: rate limit, antrean, backpressure, prioritas, retry, dan perlindungan saat lonjakan. Pertanyaan utamanya adalah <em>berapa banyak permintaan yang diterima dan bagaimana permintaan ditangani</em>, bukan memilih server tujuan. Untuk algoritma pembagian endpoint, baca <a href="blockchain-network-scalability-load-balancing-untuk-pemula.html">panduan Load Balancing</a>.</div>
+
     <h2>1. Apa Itu Blockchain Traffic Management?</h2>
     <p>Blockchain Traffic Management adalah serangkaian mekanisme untuk mengatur, memantau, dan mengelola arus permintaan yang masuk ke komponen jaringan blockchain.</p>
     <p>Lalu lintas tersebut dapat berupa pengiriman transaksi, permintaan data melalui RPC, komunikasi antar-node, maupun interaksi aplikasi terdesentralisasi.</p>
@@ -83,6 +104,8 @@ gtag('config', 'G-FCG528L8HQ');
       <li>Membantu menjaga ketersediaan layanan.</li>
       <li>Meningkatkan pengalaman pengguna aplikasi Web3.</li>
     </ul>
+
+    <div class="flow-panel"><h3>Model pengendalian trafik</h3><ol class="flow-steps"><li>Amati laju permintaan, antrean, latency, dan error.</li><li>Terapkan batas serta aturan prioritas yang transparan.</li><li>Tahan pekerjaan yang bisa menunggu dalam antrean terbatas.</li><li>Berikan respons dan retry yang terkendali kepada klien.</li></ol></div>
 
     <h2>3. Cara Kerja Traffic Management</h2>
     <p>Penerapannya bergantung pada arsitektur blockchain dan layanan pendukung yang digunakan. Pada tingkat infrastruktur, prosesnya dapat meliputi:</p>
@@ -154,6 +177,8 @@ gtag('config', 'G-FCG528L8HQ');
     <div class="note">
       <strong>Catatan:</strong> Artikel ini merupakan materi edukasi, bukan saran investasi atau jaminan performa jaringan tertentu.
     </div>
+
+    <div class="related-traffic"><strong>Topik terkait:</strong> <a href="blockchain-network-scalability-load-balancing-untuk-pemula.html">Load Balancing</a> membahas pemilihan dan pembagian endpoint/server sehat. Traffic Management melengkapinya dengan mengatur laju, antrean, dan kebijakan saat kapasitas layanan tertekan.</div>
 
     <footer>
       <p>LUKI DIGITAL VISION — Explore Web3. Connect the Future. Build Opportunities.</p>
