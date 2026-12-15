@@ -210,6 +210,19 @@ gtag('config', 'G-FCG528L8HQ');
       <p>Gunakan dokumentasi teknis dan data pengujian untuk memahami bagaimana arsitektur bekerja dalam kondisi nyata.</p>
     </div>
 
+    <section class="info">
+      <h2>Contoh Peta Komponen: Dari Pengguna hingga Penyelesaian</h2>
+      <p>Untuk membaca arsitektur, ikuti perjalanan satu transaksi. Pengguna mengirim permintaan melalui aplikasi atau RPC; transaksi kemudian diterima oleh komponen eksekusi yang sesuai. Mekanisme konsensus dan aturan jaringan menentukan bagaimana keadaan baru disepakati. Pada desain Layer 2, sebagian proses berlangsung di luar Layer 1, lalu data atau bukti yang relevan dipublikasikan atau diselesaikan melalui jaringan dasar sesuai desain protokol.</p>
+      <ol>
+        <li><strong>Application dan RPC:</strong> pintu masuk permintaan; periksa ketersediaan endpoint dan format respons.</li>
+        <li><strong>Execution:</strong> menjalankan transaksi dan memperbarui state menurut aturan protokol.</li>
+        <li><strong>Consensus:</strong> mengoordinasikan kesepakatan peserta terhadap blok atau state.</li>
+        <li><strong>Data availability:</strong> memastikan data yang dibutuhkan untuk memverifikasi atau merekonstruksi aktivitas tersedia sesuai mekanisme jaringan.</li>
+        <li><strong>Settlement:</strong> menyelesaikan atau mengikat hasil ke lapisan yang menjadi dasar keamanannya, jika arsitektur menggunakan pemisahan lapisan.</li>
+      </ol>
+      <p>Ini adalah peta konseptual, bukan urutan teknis universal. Implementasi setiap blockchain dapat menggabungkan, memisahkan, atau menamai komponen secara berbeda. Saat membaca dokumentasi protokol, catat komponen mana yang dipercaya, siapa operatornya, dan bagaimana kegagalan ditangani.</p>
+    </section>
+
     <div class="info">
       <h2>Kesimpulan</h2>
       <p>Blockchain Network Scalability Architecture merupakan rancangan yang mengatur bagaimana berbagai komponen blockchain bekerja sama untuk meningkatkan kapasitas jaringan.</p>
