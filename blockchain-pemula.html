@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cara Kerja Transaksi Blockchain | LUKI DIGITAL VISION</title>
-<meta name="description" content="Pelajari proses transaksi blockchain dari wallet, tanda tangan digital, validasi jaringan, konfirmasi blok, hingga pemeriksaan melalui blockchain explorer.">
+<title>Cara Melacak Transaksi Blockchain dengan Explorer | LUKI DIGITAL VISION</title>
+<meta name="description" content="Panduan praktis membaca transaction hash, status, blok, biaya, dan detail transaksi blockchain melalui explorer resmi serta memahami transaksi tertunda atau gagal.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -46,9 +46,9 @@ footer{text-align:center;color:#9aacc0;margin-top:35px}
 <main class="wrap">
 <article>
 <p>WEB3 ACADEMY • PANDUAN PRAKTIS</p>
-<h1>Cara Kerja Transaksi Blockchain: Dari Wallet hingga Konfirmasi</h1>
+<h1>Cara Melacak dan Memahami Transaksi Blockchain melalui Explorer</h1>
 
-<p>Transaksi blockchain melibatkan beberapa tahapan, mulai dari pembuatan permintaan melalui wallet hingga pencatatan pada jaringan. Memahami proses ini membantu pemula mengetahui apa yang terjadi ketika mengirim aset digital, mengapa transaksi membutuhkan biaya, dan bagaimana memeriksa statusnya.</p>
+<p>Halaman ini adalah panduan praktik untuk memeriksa transaksi yang sudah dikirim. Fokusnya bukan mengulang definisi blockchain, melainkan membantu pembaca menemukan transaction hash, memilih explorer yang tepat, membaca status dan detail transaksi, lalu menentukan langkah aman ketika transaksi tertunda atau gagal. Urutan teknis di bawah memberi konteks agar hasil pemeriksaan tidak disalahartikan.</p>
 
 <h2>1. Pengguna Membuat Transaksi melalui Wallet</h2>
 <p>Ketika pengguna ingin mengirim aset digital, wallet membantu menyiapkan informasi transaksi. Informasi tersebut dapat mencakup alamat penerima, jumlah aset, jaringan yang digunakan, serta biaya transaksi. Detail yang tersedia bergantung pada protokol dan jenis transaksi.</p>
@@ -74,7 +74,7 @@ footer{text-align:center;color:#9aacc0;margin-top:35px}
 <p>Confirmation biasanya merujuk pada jumlah blok yang telah dibangun setelah blok yang memuat transaksi. Pada sejumlah jaringan, semakin banyak blok lanjutan dapat meningkatkan keyakinan bahwa transaksi tidak akan berubah akibat reorganisasi rantai.</p>
 <p>Finality adalah kondisi ketika transaksi atau blok dianggap final menurut aturan konsensus jaringan. Definisi dan jaminannya berbeda antarprotokol. Karena itu, satu konfirmasi tidak selalu memiliki arti yang sama pada semua blockchain.</p>
 
-<h2>7. Cara Memeriksa Transaksi melalui Blockchain Explorer</h2>
+<h2>7. Langkah Praktis Membaca Transaksi melalui Blockchain Explorer</h2>
 <ol>
 <li>Dapatkan transaction hash atau ID transaksi dari wallet.</li>
 <li>Buka blockchain explorer resmi untuk jaringan yang digunakan.</li>
@@ -82,7 +82,7 @@ footer{text-align:center;color:#9aacc0;margin-top:35px}
 <li>Periksa status transaksi, blok, alamat pengirim dan penerima, serta biaya.</li>
 <li>Pastikan explorer yang digunakan benar-benar mendukung jaringan tersebut.</li>
 </ol>
-<p>Blockchain explorer menampilkan data publik yang tersedia pada jaringan. Jangan menganggap tampilan transaksi sebagai bukti bahwa sebuah proyek atau pihak tertentu dapat dipercaya.</p>
+<p>Blockchain explorer menampilkan data publik yang tersedia pada jaringan. Periksa nama jaringan dan domain explorer sebelum memasukkan hash. Jangan menganggap transaksi yang berhasil sebagai bukti bahwa proyek, token, atau pihak penerima dapat dipercaya.</p>\n\n<h3>Memahami informasi yang tampil</h3>\n<table>\n<thead><tr><th>Informasi</th><th>Makna umum</th><th>Hal yang perlu diperiksa</th></tr></thead>\n<tbody>\n<tr><td>Status</td><td>Menunjukkan apakah transaksi tertunda, berhasil, atau gagal menurut explorer.</td><td>Pastikan status terbaru dan jaringan yang benar.</td></tr>\n<tr><td>Transaction hash</td><td>Identitas unik transaksi pada jaringan.</td><td>Bandingkan karakter hash dengan data dari wallet.</td></tr>\n<tr><td>Block</td><td>Blok tempat transaksi dicatat, jika sudah masuk blok.</td><td>Periksa apakah ada konfirmasi lanjutan sesuai aturan jaringan.</td></tr>\n<tr><td>From / To</td><td>Alamat asal dan tujuan atau kontrak yang berinteraksi.</td><td>Jangan hanya mengandalkan label nama; cocokkan alamat lengkap.</td></tr>\n<tr><td>Fee / Gas</td><td>Biaya yang dibebankan untuk pemrosesan transaksi.</td><td>Nilai dan satuannya berbeda antarjaringan.</td></tr>\n<tr><td>Token transfer / logs</td><td>Rincian perpindahan token atau peristiwa kontrak yang tercatat.</td><td>Periksa kontrak token dan jumlah; jangan menganggap simbol token cukup untuk identifikasi.</td></tr>\n</tbody>\n</table>\n<p>Contoh pemeriksaan: jika wallet menyatakan transaksi berhasil tetapi explorer pada jaringan yang dipilih tidak menemukan hash, periksa kembali pilihan jaringan dan salin ulang hash. Jangan langsung mengirim transaksi kedua sebelum penyebab perbedaan diketahui.</p>
 
 <h2>8. Mengapa Transaksi Bisa Tertunda atau Gagal?</h2>
 <p>Transaksi dapat tertunda karena kepadatan jaringan, biaya yang tidak kompetitif, atau kondisi teknis lain. Transaksi juga dapat gagal jika tidak memenuhi aturan eksekusi, misalnya karena saldo tidak cukup atau pemanggilan smart contract menghasilkan kesalahan.</p>
