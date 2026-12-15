@@ -37,6 +37,45 @@ Bob: 50</div></section>
 <button id="check">Periksa jawaban</button><p id="quizResult" aria-live="polite"></p></section>
 <section class="panel"><h2>Log simulasi</h2><div class="output" id="log">Simulasi direset.</div>
 <button id="reset">Reset simulasi</button></section>
+
+<section class="panel">
+<h2>Petunjuk Praktik dan Hasil yang Diharapkan</h2>
+<p>Gunakan lab ini sebagai latihan membaca perubahan state sederhana. Setiap perubahan hanya terjadi pada simulasi JavaScript di browser. Tidak ada wallet yang dihubungkan, tidak ada biaya gas, dan tidak ada transaksi yang dikirim ke jaringan.</p>
+<ol>
+<li><strong>Mapping dan saldo:</strong> ubah saldo Alice menjadi 150. Hasil yang diharapkan adalah angka Alice berubah, sementara saldo Bob tetap 50.</li>
+<li><strong>Transfer:</strong> pilih Alice sebagai pengirim, Bob sebagai penerima, lalu masukkan 20. Jika saldo mencukupi, saldo Alice berkurang 20 dan Bob bertambah 20.</li>
+<li><strong>Validasi:</strong> coba masukkan jumlah lebih besar daripada saldo pengirim. Simulasi harus menolak transfer dan menampilkan alasan saldo tidak mencukupi.</li>
+<li><strong>Checks-Effects-Interactions:</strong> tampilkan urutan CEI dan jelaskan mengapa pemeriksaan serta pembaruan state dilakukan sebelum interaksi eksternal.</li>
+<li><strong>Kuis:</strong> pilih jawaban yang menjelaskan hubungan urutan CEI dengan risiko reentrancy.</li>
+</ol>
+<p>Jika hasil berbeda, reset simulasi lalu ulangi satu langkah saja. Catat input, hasil yang muncul, dan dugaan penyebabnya sebelum mengubah kode.</p>
+</section>
+<section class="panel">
+<h2>Konsep yang Sedang Disimulasikan</h2>
+<ul>
+<li><strong>Mapping:</strong> struktur data yang menghubungkan sebuah key, misalnya alamat akun, dengan suatu nilai seperti saldo.</li>
+<li><strong>State:</strong> data yang disimpan dan dikelola oleh kontrak. Dalam lab ini, state hanya objek JavaScript lokal.</li>
+<li><strong>Validasi input:</strong> pemeriksaan agar jumlah transfer valid, positif, dan tidak melebihi saldo pengirim.</li>
+<li><strong>Access control:</strong> pembatasan fungsi tertentu kepada pihak yang memiliki hak. Tombol owner pada simulasi ini hanya contoh konsep, bukan implementasi otorisasi produksi.</li>
+<li><strong>Reentrancy:</strong> risiko ketika pemanggilan eksternal dapat masuk kembali ke fungsi sebelum proses sebelumnya selesai, sehingga urutan perubahan state menjadi penting.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>Batasan Keamanan dan Penggunaan</h2>
+<p>Lab ini bukan compiler Solidity, pengujian kontrak, audit keamanan, atau representasi lengkap perilaku Ethereum Virtual Machine. Simulasi tidak mencakup biaya gas, concurrency, kegagalan jaringan, tipe data Solidity, maupun seluruh kemungkinan serangan.</p>
+<p>Pola Checks-Effects-Interactions dapat membantu mengurangi risiko reentrancy, tetapi tidak menjamin kontrak aman. Kontrak nyata memerlukan desain yang tepat, pengujian otomatis, peninjauan kode, dan pemeriksaan keamanan sesuai konteks.</p>
+<p>Jangan menyalin simulasi ini ke kontrak produksi tanpa memahami bahasa Solidity dan dokumentasi resminya. Jangan masukkan seed phrase, private key, kata sandi, atau data rahasia ke halaman latihan.</p>
+</section>
+<section class="panel">
+<h2>Referensi untuk Belajar Lebih Lanjut</h2>
+<ul>
+<li><a href="https://docs.soliditylang.org/en/latest/types.html#mapping-types" target="_blank" rel="noopener noreferrer">Dokumentasi Solidity — Mapping Types</a>: penjelasan struktur mapping dalam Solidity.</li>
+<li><a href="https://docs.soliditylang.org/en/latest/security-considerations.html" target="_blank" rel="noopener noreferrer">Dokumentasi Solidity — Security Considerations</a>: pertimbangan keamanan, termasuk pola interaksi eksternal.</li>
+<li><a href="https://ethereum.org/en/developers/docs/smart-contracts/" target="_blank" rel="noopener noreferrer">Ethereum.org — Smart Contracts</a>: pengantar smart contract dan ekosistem pengembang.</li>
+</ul>
+<p>Dokumentasi dapat berubah. Periksa versi dokumentasi dan konteks jaringan yang sedang dipelajari.</p>
+</section>
+
 <section class="panel"><a href="academy-advanced.html">Kembali ke materi Advanced Academy</a></section>
 </main><footer><small>© 2026 LUKI DIGITAL VISION | Educational content only. Not a security audit.</small></footer>
 <script>
