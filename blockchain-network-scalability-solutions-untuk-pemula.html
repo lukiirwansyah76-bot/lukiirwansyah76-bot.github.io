@@ -184,6 +184,19 @@ gtag('config', 'G-FCG528L8HQ');
     <strong>Catatan penting:</strong> Setiap solusi skalabilitas memiliki trade-off. Peningkatan throughput tidak selalu berarti keamanan, desentralisasi, dan pengalaman pengguna ikut meningkat dalam tingkat yang sama.
   </div>
 
+  <h2>Kerangka Memilih Pendekatan yang Sesuai</h2>
+  <p>Pemilihan solusi sebaiknya dimulai dari masalah yang hendak diselesaikan. Jangan memilih teknologi hanya karena populer atau memiliki angka TPS promosi yang tinggi. Gunakan pertanyaan berikut sebagai penyaring awal.</p>
+  <div class="table-wrap"><table><thead><tr><th>Kebutuhan utama</th><th>Pendekatan yang layak dipelajari</th><th>Hal yang perlu diuji</th></tr></thead><tbody>
+  <tr><td>Mengurangi beban transaksi pada chain utama</td><td>Rollups atau solusi Layer 2</td><td>Model keamanan, ketersediaan data, biaya, dan proses penarikan.</td></tr>
+  <tr><td>Membagi pemrosesan atau penyimpanan</td><td>Sharding</td><td>Koordinasi antarbagian, komunikasi, dan asumsi keamanan.</td></tr>
+  <tr><td>Interaksi berulang antara peserta terbatas</td><td>State channels</td><td>Kebutuhan pembukaan/penutupan channel dan penanganan sengketa.</td></tr>
+  <tr><td>Lingkungan eksekusi terpisah</td><td>Sidechain</td><td>Validator, konsensus, bridge, dan jaminan keamanan mandiri.</td></tr>
+  <tr><td>Beban node atau layanan RPC tidak merata</td><td>Optimasi infrastruktur dan load balancing</td><td>Apakah bottleneck berada di server layanan, bukan kapasitas protokol.</td></tr>
+  </tbody></table></div>
+  <h3>Checklist sebelum membandingkan dua solusi</h3>
+  <ul><li>Gunakan beban kerja dan periode pengujian yang sebanding.</li><li>Catat throughput berhasil, latency, biaya, dan tingkat kegagalan.</li><li>Identifikasi pihak yang mengoperasikan sequencer, validator, bridge, atau komponen tambahan.</li><li>Baca dokumentasi keamanan dan prosedur pemulihan, bukan hanya halaman pemasaran.</li><li>Nyatakan batasan data dan kondisi uji saat mempublikasikan hasil.</li></ul>
+  <p>Kerangka ini tidak menghasilkan satu pemenang universal. Hasilnya adalah daftar pendekatan yang relevan untuk diuji sesuai kebutuhan aplikasi dan model ancamannya.</p>
+
   <h2>12. Kesimpulan</h2>
 
   <p>Blockchain Network Scalability Solutions mencakup berbagai pendekatan untuk meningkatkan kapasitas dan efisiensi jaringan blockchain. Teknologi seperti Layer 2, Rollups, Sharding, State Channels, Sidechains, dan Parallel Processing memiliki cara kerja yang berbeda.</p>
