@@ -27,6 +27,15 @@
     a {
       color: #39dcff;
     }
+    .scalability-interop-scope {
+      background: linear-gradient(135deg, #382719, #282c38);
+      border: 1px solid #b7793d;
+      border-left: 5px solid #f0a35e;
+      padding: 17px 19px;
+      border-radius: 10px;
+      margin: 20px 0 26px;
+    }
+    .scalability-interop-scope strong { color: #ffd09a; }
     .info {
       background: #10243a;
       padding: 16px;
@@ -61,6 +70,11 @@ gtag('config', 'G-FCG528L8HQ');
 
   <h1>Blockchain Network Scalability Interoperability untuk Pemula</h1>
 
+  <div class="scalability-interop-scope">
+    <strong>Fokus panduan ini — dampak integrasi lintas jaringan terhadap skalabilitas.</strong>
+    Di sini pembahasan dibatasi pada bagaimana koneksi antarblockchain memengaruhi distribusi aktivitas, kapasitas, latensi, biaya, dan kompleksitas operasional. Untuk gambaran dasar tentang jenis kompatibilitas dan interoperabilitas ekosistem, baca <a href="blockchain-interoperability-untuk-pemula.html">panduan umum Blockchain Interoperability</a>.
+  </div>
+
   <p>Blockchain terus berkembang dengan berbagai jaringan yang memiliki teknologi, mekanisme konsensus, dan kemampuan pemrosesan transaksi berbeda. Dalam perkembangan tersebut, skalabilitas dan interoperabilitas menjadi dua aspek penting untuk membangun ekosistem blockchain yang lebih terhubung.</p>
 
   <h2>1. Apa Itu Blockchain Interoperability?</h2>
@@ -79,7 +93,18 @@ gtag('config', 'G-FCG528L8HQ');
   <p>Blockchain bridge merupakan salah satu mekanisme yang memungkinkan aset atau informasi berpindah antarjaringan.</p>
   <p>Beberapa bridge menggunakan mekanisme lock-and-mint, burn-and-release, atau sistem verifikasi pesan lintas jaringan. Setiap desain memiliki asumsi kepercayaan dan risiko yang berbeda.</p>
 
-  <h2>5. Manfaat Interoperabilitas bagi Skalabilitas</h2>
+  <h2>5. Contoh Skenario: Aktivitas Aplikasi di Beberapa Jaringan</h2>
+  <p>Bayangkan sebuah aplikasi memiliki pengguna pada dua blockchain. Sebagian permintaan diproses di jaringan A, sementara fitur tertentu membutuhkan data atau konfirmasi dari jaringan B. Pembagian aktivitas dapat membantu aplikasi menjangkau kapasitas ekosistem yang berbeda, tetapi setiap komunikasi lintas jaringan menambah langkah yang perlu dipantau.</p>
+  <ol>
+    <li>Ukur beban dan waktu respons pada masing-masing jaringan secara terpisah.</li>
+    <li>Identifikasi pesan lintas jaringan yang menjadi ketergantungan aplikasi.</li>
+    <li>Catat waktu tunggu konfirmasi, biaya pada kedua jaringan, dan kegagalan pengiriman pesan.</li>
+    <li>Uji kondisi ketika jaringan asal atau tujuan mengalami kemacetan.</li>
+    <li>Bandingkan pengalaman pengguna dan biaya total sebelum menyimpulkan bahwa pembagian jaringan meningkatkan skalabilitas.</li>
+  </ol>
+  <p>Contoh ini bersifat konseptual. Tidak semua aplikasi dapat memindahkan beban kerja secara bebas karena aturan protokol, likuiditas, keamanan, dan kebutuhan finalitasnya berbeda.</p>
+
+  <h2>6. Manfaat Interoperabilitas bagi Skalabilitas</h2>
   <ul>
     <li>Mendukung aplikasi yang beroperasi di beberapa jaringan.</li>
     <li>Memperluas akses pengguna ke berbagai ekosistem blockchain.</li>
@@ -88,7 +113,7 @@ gtag('config', 'G-FCG528L8HQ');
     <li>Mendorong kolaborasi antarprotokol dan komunitas.</li>
   </ul>
 
-  <h2>6. Tantangan dan Risiko</h2>
+  <h2>7. Tantangan dan Risiko</h2>
   <ul>
     <li><strong>Keamanan:</strong> bridge dan protokol lintas jaringan dapat menjadi target serangan.</li>
     <li><strong>Kompleksitas:</strong> setiap blockchain memiliki aturan dan arsitektur berbeda.</li>
@@ -97,11 +122,11 @@ gtag('config', 'G-FCG528L8HQ');
     <li><strong>Kepercayaan:</strong> sebagian sistem bergantung pada validator, relayer, atau pihak perantara.</li>
   </ul>
 
-  <h2>7. Contoh Penerapan</h2>
+  <h2>8. Contoh Penerapan</h2>
   <p>Contoh penerapan interoperabilitas antara lain transfer aset lintas blockchain, aplikasi DeFi multichain, pertukaran pesan antarjaringan, dan penggunaan data dari jaringan lain.</p>
   <p>Implementasinya bergantung pada protokol yang digunakan dan tidak semua blockchain dapat berkomunikasi secara langsung.</p>
 
-  <h2>8. Mengapa Interoperabilitas Penting untuk Masa Depan Web3?</h2>
+  <h2>9. Mengapa Interoperabilitas Penting untuk Masa Depan Web3?</h2>
   <p>Ekosistem Web3 terdiri dari banyak jaringan dengan karakteristik berbeda. Interoperabilitas membantu menghubungkan ekosistem tersebut sehingga pengguna dan pengembang memiliki lebih banyak pilihan.</p>
   <p>Namun, konektivitas tidak otomatis meningkatkan skalabilitas. Desain sistem tetap harus mempertimbangkan keamanan, performa, biaya, dan desentralisasi.</p>
 
@@ -110,13 +135,17 @@ gtag('config', 'G-FCG528L8HQ');
     Blockchain Network Scalability dan Interoperability memiliki tujuan berbeda tetapi dapat saling mendukung. Skalabilitas membantu jaringan menangani aktivitas yang meningkat, sedangkan interoperabilitas memungkinkan komunikasi antarjaringan. Keduanya penting dalam membangun ekosistem Web3 yang lebih terbuka dan terhubung.
   </div>
 
-  <h2>Checklist Sebelum Menggunakan Bridge atau Aplikasi Lintas-Chain</h2>
+  <h2>10. Checklist Evaluasi Skalabilitas Lintas-Jaringan</h2>
+  <p>Selain pemeriksaan keamanan bridge, evaluasi performa integrasi dengan pertanyaan berikut:</p>
+  <ul><li>Apakah beban kerja benar-benar terbagi atau hanya menambah langkah komunikasi?</li><li>Berapa tambahan latensi dari konfirmasi dan pengiriman pesan?</li><li>Apakah biaya total dari jaringan asal, relayer, dan jaringan tujuan sudah dihitung?</li><li>Bagaimana aplikasi menangani antrean, pesan duplikat, dan kegagalan sementara?</li><li>Apakah ada pemantauan terpisah untuk kapasitas setiap jaringan dan jalur komunikasi?</li></ul>
+
+  <h2>11. Checklist Sebelum Menggunakan Bridge atau Aplikasi Lintas-Chain</h2>
   <p>Interoperabilitas memudahkan aplikasi dan aset berinteraksi lintas jaringan, tetapi perpindahan lintas-chain menambahkan komponen kepercayaan dan risiko. Sebelum menggunakan layanan, cari jawaban atas pertanyaan berikut.</p>
   <ol><li>Apakah alamat kontrak dan jaringan tujuan cocok dengan dokumentasi resmi proyek?</li><li>Siapa yang mengamankan bridge atau mekanisme pesan lintas-chain tersebut?</li><li>Apakah sistem memakai validator, multisig, light client, atau bukti kriptografis; apa asumsi kepercayaannya?</li><li>Bagaimana proses finalisasi, penundaan, pembatalan, dan pemulihan jika salah satu jaringan terganggu?</li><li>Apakah biaya, token yang diterima, dan risiko likuiditas dijelaskan dengan transparan?</li><li>Apakah ada audit independen dan riwayat insiden yang dapat ditinjau?</li></ol>
   <p>Audit bukan jaminan bebas risiko. Hindari mengirim aset hanya berdasarkan tautan dari pesan pribadi; verifikasi alamat dan panduan melalui kanal resmi.</p>
 
-  <h2>Penutup</h2>
-  <p>Memahami interoperabilitas membantu pemula mengenali bagaimana berbagai blockchain dapat bekerja bersama. Dengan memahami manfaat dan risikonya, pengguna dapat melihat perkembangan teknologi Web3 secara lebih kritis.</p>
+  <h2>12. Penutup</h2>
+  <p>Memahami interoperabilitas dalam konteks skalabilitas membantu pembaca menilai apakah koneksi antarjaringan benar-benar meningkatkan kapasitas layanan atau justru menambah latensi, biaya, dan titik kegagalan. Untuk memahami interoperabilitas secara lebih luas, lanjutkan ke <a href="${p1}">panduan umum Blockchain Interoperability</a>.</p>
 
   <footer>
     <p>LUKI DIGITAL VISION — Explore Web3. Connect the Future. Build Opportunities.</p>
