@@ -45,7 +45,21 @@
       color: #9eb2c8;
       font-size: 14px;
     }
-  </style>
+  
+/* Editorial treatment: Runbook Monitoring: Dari Metrik ke Tindakan Operator */
+body{background:#1b190e;}
+article,main,.container{max-width:940px!important;margin-left:auto!important;margin-right:auto!important;}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.035em;border-left:5px solid #ffd166;padding-left:18px;margin-top:28px;}
+h2{color:#ffd166!important;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #ffd16655;}
+.field-guide{margin:38px 0;padding:clamp(18px,4vw,30px);background:#302a16;border:1px solid #ffd16688;border-radius:18px;box-shadow:0 18px 45px #0003;}
+.field-guide h2{margin-top:0;color:#ffd166!important;border:0;font-size:1.55rem;}
+.field-guide table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+.field-guide th,.field-guide td{padding:11px;text-align:left;vertical-align:top;border:1px solid #ffd16655;}
+.field-guide th{background:#ffd16622;color:#ffd166;}
+.field-guide pre{white-space:pre-wrap;background:#050b12;color:#eaf3ff;padding:16px;border-radius:10px;overflow:auto;}
+.field-guide li{margin:.55em 0;}
+@media(max-width:650px){.field-guide{overflow-wrap:anywhere}.field-guide table{display:block;overflow-x:auto;white-space:normal}}
+</style>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-network-scalability-resource-monitoring-untuk-pemula.html">
 
 <!-- Google Analytics -->
@@ -168,6 +182,7 @@ gtag('config', 'G-FCG528L8HQ');
 </ul>
 </section>
 
+<section class="field-guide"><h2>Runbook: Apa yang Dilakukan Saat Metrik Berubah?</h2><p>Monitoring baru berguna ketika setiap peringatan memiliki pemeriksaan lanjutan. Gunakan tabel ini sebagai titik awal, lalu sesuaikan dengan dokumentasi klien dan baseline node.</p><table><thead><tr><th>Peringatan</th><th>Pemeriksaan awal</th><th>Jangan langsung melakukan</th></tr></thead><tbody><tr><td>CPU meningkat</td><td>Proses teratas, beban transaksi, sinkronisasi, log</td><td>Menambah core tanpa mencari proses penyebab</td></tr><tr><td>RAM hampir habis</td><td>Memori per proses, swap, tren penggunaan</td><td>Menghentikan proses node secara paksa</td></tr><tr><td>Disk hampir penuh</td><td>Pertumbuhan database, log, ruang bebas</td><td>Menghapus file database secara manual</td></tr><tr><td>Node tertinggal</td><td>Tinggi blok lokal vs jaringan, peer, koneksi, log</td><td>Menganggap CPU sebagai satu-satunya penyebab</td></tr></tbody></table><h3>Contoh aturan operasional</h3><p>Buat alert berdasarkan baseline dan durasi kondisi, bukan satu nilai sesaat. Catat waktu kejadian, metrik terkait, tindakan operator, dan waktu pemulihan. Dengan catatan itu, tim dapat membedakan gangguan berulang dari lonjakan normal.</p><p>Monitoring mengamati dan memberi sinyal; diagnosis mencari penyebab; optimasi mengubah sistem. Ketiganya adalah tahapan berbeda.</p></section>
 </main>
 </body>
 </html>
