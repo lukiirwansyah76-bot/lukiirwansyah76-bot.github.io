@@ -43,6 +43,25 @@
       color: #9fb2c9;
       font-size: 14px;
     }
+  
+    /* Solutions: blue technical selection guide */
+    body { background:radial-gradient(circle at 90% 0%,#173d68 0,#081b32 50%,#061322 100%); }
+    main { background:#102943; border:1px solid #2e6a94; box-shadow:0 18px 48px #0007; }
+    h1,h2 { color:#83d9ff; }
+    a { color:#8be2ff; }
+    .note { background:#123653; border-left-color:#42c7ef; }
+    .solution-scope { margin:22px 0; padding:18px 20px; background:#123653; border:1px solid #398bb5; border-left:5px solid #42c7ef; border-radius:12px; }
+    .solution-scope strong { color:#b4edff; }
+    .solution-path { margin:26px 0; padding:20px; background:#0c2943; border:1px solid #398bb5; border-radius:14px; }
+    .solution-path h2 { margin-top:0; }
+    .solution-path ol { padding-left:22px; }
+    .solution-path li { margin:.7em 0; }
+    .related-solutions { margin:26px 0; padding:18px; background:#123653; border:1px solid #398bb5; border-radius:12px; }
+    .table-wrap { overflow-x:auto; }
+    .table-wrap table { min-width:620px; border-collapse:collapse; }
+    .table-wrap th { background:#174c70; color:#d8f5ff; }
+    .table-wrap th,.table-wrap td { padding:11px; border:1px solid #398bb566; text-align:left; }
+    @media(max-width:600px){body{padding:10px;}main{padding:18px;margin:14px auto;}h1{font-size:25px;}}
   </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3795917704079662" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/blockchain-network-scalability-solutions-untuk-pemula.html">
@@ -66,6 +85,9 @@ gtag('config', 'G-FCG528L8HQ');
   <p>Seiring meningkatnya penggunaan blockchain, jaringan harus mampu menangani lebih banyak transaksi tanpa mengorbankan keamanan dan desentralisasi. Tantangan ini dikenal sebagai masalah skalabilitas atau scalability.</p>
 
   <p>Untuk mengatasinya, pengembang blockchain menggunakan berbagai pendekatan teknologi. Beberapa solusi memproses transaksi di luar Layer 1, sementara solusi lainnya mengoptimalkan pemrosesan dan kapasitas jaringan utama.</p>
+
+
+  <div class="solution-scope"><strong>Ruang lingkup artikel:</strong> halaman ini adalah panduan memilih dan membandingkan pendekatan teknis untuk meningkatkan kapasitas—Layer 2, rollups, sharding, state channels, sidechains, dan optimasi infrastruktur. Fokusnya <em>bagaimana pendekatan bekerja, kapan dipertimbangkan, dan apa trade-off yang harus diuji</em>. Untuk memahami gejala serta investigasi awal, baca <a href="blockchain-network-scalability-challenges-untuk-pemula.html">Scalability Challenges</a>.</div>
 
   <h2>1. Apa Itu Blockchain Network Scalability Solutions?</h2>
 
@@ -197,6 +219,8 @@ gtag('config', 'G-FCG528L8HQ');
   <ul><li>Gunakan beban kerja dan periode pengujian yang sebanding.</li><li>Catat throughput berhasil, latency, biaya, dan tingkat kegagalan.</li><li>Identifikasi pihak yang mengoperasikan sequencer, validator, bridge, atau komponen tambahan.</li><li>Baca dokumentasi keamanan dan prosedur pemulihan, bukan hanya halaman pemasaran.</li><li>Nyatakan batasan data dan kondisi uji saat mempublikasikan hasil.</li></ul>
   <p>Kerangka ini tidak menghasilkan satu pemenang universal. Hasilnya adalah daftar pendekatan yang relevan untuk diuji sesuai kebutuhan aplikasi dan model ancamannya.</p>
 
+  <section class="solution-path"><h2>Alur memilih solusi secara bertanggung jawab</h2><ol><li>Tentukan bottleneck berdasarkan metrik, bukan asumsi.</li><li>Pastikan masalah berada pada protokol, eksekusi, data, atau layanan infrastruktur.</li><li>Pilih dua atau lebih pendekatan yang relevan untuk dibandingkan.</li><li>Uji throughput, latency, biaya, tingkat kegagalan, dan model keamanan dengan beban sebanding.</li><li>Dokumentasikan trade-off, batas pengujian, dan kebutuhan operasional.</li></ol><p>Solusi yang cocok untuk satu aplikasi atau jaringan belum tentu tepat untuk jaringan lain.</p></section>
+
   <h2>12. Kesimpulan</h2>
 
   <p>Blockchain Network Scalability Solutions mencakup berbagai pendekatan untuk meningkatkan kapasitas dan efisiensi jaringan blockchain. Teknologi seperti Layer 2, Rollups, Sharding, State Channels, Sidechains, dan Parallel Processing memiliki cara kerja yang berbeda.</p>
@@ -221,6 +245,7 @@ gtag('config', 'G-FCG528L8HQ');
 </main>
 
 <footer>
+  <div class="related-solutions"><strong>Artikel pendamping:</strong> <a href="blockchain-network-scalability-challenges-untuk-pemula.html">Scalability Challenges</a> menjelaskan gejala dan proses diagnosis. Halaman ini melanjutkan dengan opsi teknologi, kriteria pemilihan, serta pengujian trade-off.</div>
   <p>© 2026 LUKI DIGITAL VISION. Educational content for Web3 learners.</p>
   <p>
     <a href="about.html">About</a> |
