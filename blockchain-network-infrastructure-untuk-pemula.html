@@ -153,7 +153,11 @@ gtag('config', 'G-FCG528L8HQ');
 
   <p>Tanpa infrastruktur yang memadai, aplikasi blockchain akan kesulitan mengakses data, mengirim transaksi, dan berinteraksi dengan jaringan secara konsisten.</p>
 
-  <h2>9. Kesimpulan</h2>
+  <h2>9. Contoh Rancangan Infrastruktur dan Titik Kegagalan</h2>
+<p>Bayangkan sebuah aplikasi Web3 digunakan oleh banyak pengguna. Rancangan sederhana dapat memisahkan komponen menjadi lapisan aplikasi, RPC, node blockchain, penyimpanan, serta sistem pemantauan. Pemisahan ini membantu operator mengetahui layanan mana yang perlu diperiksa ketika terjadi gangguan.</p>
+<table><thead><tr><th>Komponen</th><th>Fungsi operasional</th><th>Hal yang perlu direncanakan</th></tr></thead><tbody><tr><td>Aplikasi</td><td>Antarmuka pengguna dan permintaan transaksi</td><td>Penanganan kegagalan, pembatasan permintaan, dan pesan status</td></tr><tr><td>RPC endpoint</td><td>Jalur komunikasi aplikasi dengan node</td><td>Autentikasi, rate limit, pemantauan, dan opsi cadangan</td></tr><tr><td>Node</td><td>Membaca serta memvalidasi data sesuai peran node</td><td>Versi perangkat lunak, sinkronisasi, kapasitas, dan backup</td></tr><tr><td>Monitoring</td><td>Mengamati kesehatan layanan</td><td>Alert, retensi data, akses dashboard, dan prosedur respons</td></tr></tbody></table>
+<p>Jangan menganggap satu penyedia cloud atau satu RPC sebagai jaminan ketersediaan. Identifikasi titik kegagalan tunggal, tentukan komponen yang benar-benar perlu redundansi, dan uji pemulihannya. Untuk jaringan publik, operator juga perlu membedakan gangguan infrastrukturnya sendiri dari gangguan pada protokol atau jaringan blockchain secara keseluruhan.</p>
+/<h2[^>]*>\s*9\.\s*Kesimpulan\s*<\/h2>/i
 
   <p>Blockchain Network Infrastructure adalah fondasi teknis yang mendukung operasional jaringan blockchain. Komponennya mencakup node, validator, server, koneksi jaringan, penyimpanan, RPC endpoint, dan sistem monitoring.</p>
 
