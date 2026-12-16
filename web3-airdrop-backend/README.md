@@ -1,6 +1,6 @@
 # WEB3 VISION — Airdrop Campaign API
 
-Backend scaffold untuk menerima pengajuan kampanye dari Airdrop Live Hub dan meninjaunya melalui endpoint admin. Ini **belum aktif/deployed** sampai D1 dan Worker dipasang di akun Cloudflare.
+Backend scaffold untuk menerima pengajuan kampanye dari Airdrop Live Hub dan meninjaunya melalui endpoint admin. Backend telah diuji terhubung ke form publik dan panel admin. Perubahan keamanan pada branch ini belum digabungkan atau dideploy.
 
 ## Isolasi & prasyarat
 - Buat **database D1 khusus WEB3 VISION**. Jangan gunakan database LDV Finance yang sudah ada.
@@ -34,6 +34,23 @@ npx wrangler secret put ADMIN_TOKEN
 npx wrangler deploy
 ```
 
+## Rate limit Worker (wajib sebelum deploy patch)
+Worker memakai binding Rate Limiting bernama `CAMPAIGN_SUBMISSION_LIMITER` khusus pada `POST /api/submissions`.
+
+Tambahkan binding berikut pada konfigurasi Wrangler (`wrangler.toml`):
+```toml
+[[ratelimits]]
+name = "CAMPAIGN_SUBMISSION_LIMITER"
+namespace_id = "GANTI_DENGAN_ID_INTEGER_UNIK"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+```
+Ganti `GANTI_DENGAN_ID_INTEGER_UNIK` dengan bilangan bulat positif yang belum dipakai namespace rate limit lain di akun Cloudflare ini. `period` hanya boleh `10` atau `60` detik. Batas ini bersifat perkiraan per lokasi Cloudflare, bukan kuota global yang ketat; beberapa pengguna di jaringan/IP yang sama dapat berbagi hitungan. Jika binding belum dipasang atau gagal, Worker menolak pengajuan publik dengan HTTP 503 agar endpoint tidak berjalan tanpa perlindungan.
+
+Jika Worker dikelola lewat Dashboard, tambahkan binding Rate Limiting dengan nama yang sama dan konfigurasi setara sebelum memublikasikan kode. Jangan menghapus binding D1 `WEB3_DB` atau secret `ADMIN_TOKEN` yang sudah ada.
+
 ## API
 - `GET /api/health` — status layanan.
 - `POST /api/submissions` — kiriman publik, wajib nama proyek, URL website resmi, URL pengumuman resmi, dan persyaratan.
@@ -49,4 +66,4 @@ npx wrangler deploy
 5. Periksa backup D1 dan kebijakan retensi data sebelum produksi.
 
 ## Status saat ini
-File ini adalah fondasi backend. Worker belum dipasang ke akun Cloudflare dan form publik belum diarahkan ke API. Airdrop Live Hub yang sekarang tetap berjalan dengan penyimpanan draft lokal sampai integrasi backend selesai.
+Integrasi form publik → Worker → D1 → panel admin telah diuji. Patch keamanan pada branch ini belum aktif sampai ditinjau, digabungkan, binding Rate Limiting dikonfigurasi, dan Worker dideploy.
