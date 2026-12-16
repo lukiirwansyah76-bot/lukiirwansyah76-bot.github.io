@@ -120,7 +120,7 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
   <label class="submission-consent"><input type="checkbox" name="attest" required><span>Saya sudah memeriksa sumber yang dicantumkan dan memahami bahwa usulan ini belum diverifikasi WEB3 VISION. Saya tidak mengirim seed phrase, private key, password, OTP, atau data wallet rahasia.</span></label>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
    <button type="submit" class="submission-primary">KIRIM USULAN KE ADMIN</button>
-   <button type="reset" class="submission-secondary">KOSONGKAN FORM</button>
+   <button type="reset" class="submission-secondary">KOSONGKAN FORM &amp; HAPUS DRAFT AKTIF</button>
   </div>
   <p id="submission-message" role="status" aria-live="polite" style="font-size:12px;color:#c9d6cc;margin:12px 0 0"></p>
  </form>
@@ -330,7 +330,7 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
      var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='web3vision-campaign-'+item.id+'.json';a.click();URL.revokeObjectURL(url);
     });
     var remove=document.createElement('button');remove.type='button';remove.className='submission-delete';remove.textContent='Hapus';
-    remove.addEventListener('click',function(){submissions=submissions.filter(function(x){return x.id!==item.id;});persistSubmissions();renderSubmissions();});
+    remove.addEventListener('click',function(){if(activeDraftId===item.id)activeDraftId=null;submissions=submissions.filter(function(x){return x.id!==item.id;});persistSubmissions();renderSubmissions();});
     actions.appendChild(edit);actions.appendChild(copy);actions.appendChild(download);actions.appendChild(remove);
     row.appendChild(info);row.appendChild(actions);submissionDrafts.appendChild(row);
    });
@@ -397,7 +397,7 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
   ['input','change'].forEach(function(eventName){submissionForm.addEventListener(eventName,function(event){
    if(event.target&&event.target.name!=='attest')saveFormDraft();
   });});
-  submissionForm.addEventListener('reset',function(){activeDraftId=null;});
+  submissionForm.addEventListener('reset',function(){var removedDraftId=activeDraftId;activeDraftId=null;if(removedDraftId){submissions=submissions.filter(function(x){return x.id!==removedDraftId;});persistSubmissions();renderSubmissions();submissionMessage.textContent='Form dikosongkan dan draft aktif dihapus dari perangkat ini. Draft lain tetap tersimpan.';}});
   renderSubmissions();
   function addDeadlinePanel(card){
    var panel=document.createElement('div');
