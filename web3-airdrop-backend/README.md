@@ -59,7 +59,7 @@ Jika Worker dikelola lewat Dashboard, tambahkan binding Rate Limiting dengan nam
 - `PATCH /api/admin/submissions` — ubah status menjadi `pending|reviewing|approved|rejected`, wajib token admin.
 
 ## Pengamanan sebelum dibuka untuk publik
-1. Aktifkan Cloudflare rate limiting/WAF untuk `POST /api/submissions` (misalnya batas awal 5 request per IP per 10 menit, sesuaikan setelah pemantauan).
+1. Binding Worker pada patch ini membatasi `POST /api/submissions` hingga 5 hit per key per 60 detik secara perkiraan di setiap lokasi Cloudflare. Ini bukan batas global yang ketat. Jika perlu perlindungan tambahan, buat aturan WAF terpisah dan sesuaikan agar tidak bertentangan dengan limiter aplikasi.
 2. Jangan pernah meminta seed phrase, private key, OTP, atau password wallet.
 3. Admin token hanya dimasukkan melalui pengaturan secret Worker; jangan taruh di repo, URL, atau localStorage.
 4. Persetujuan admin belum otomatis menerbitkan kampanye. Publikasi tetap harus melalui verifikasi manual sumber resmi, syarat, wilayah, biaya, dan tenggat.
