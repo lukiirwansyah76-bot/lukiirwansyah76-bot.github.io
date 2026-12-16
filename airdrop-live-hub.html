@@ -374,7 +374,8 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
       deadline:item.deadline,
       known_cost:item.cost,
       requirements:item.requirements,
-      notes:item.notes
+      notes:item.notes,
+      attest:data.get('attest')==='on'
      })
     });
     var result=await apiResponse.json();
