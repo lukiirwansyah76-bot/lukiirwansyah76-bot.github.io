@@ -35,9 +35,10 @@
 const $=id=>document.getElementById(id);
 let adminToken="";
 let filterStatus="";
-const savedApi=localStorage.getItem("web3vision_admin_api")||"";
-$("api").value=savedApi;
-const apiBase=()=> $("api").value.trim().replace(/\/+$/,"");
+const EXPECTED_API="https://web3-vision-airdrop-api.lukiirwansyah76.workers.dev";
+$("api").value=EXPECTED_API;
+$("api").readOnly=true;
+const apiBase=()=>EXPECTED_API;
 const setMessage=(message,ok=false)=>{$("connection").textContent=message;$("connection").style.borderLeftColor=ok?"#718078":"#d7b45a"};
 async function request(path,options={}){
  const base=apiBase();if(!base)throw new Error("Masukkan URL Worker API.");
@@ -48,7 +49,15 @@ async function request(path,options={}){
  if(!res.ok)throw new Error(data.error||("HTTP "+res.status));
  return data;
 }
-function safeLink(url,label){const a=document.createElement("a");a.href=url;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";return a}
+function safeLink(url,label){
+ try{
+  const parsed=new URL(String(url||""));
+  if(parsed.protocol!=="https:"||parsed.username||parsed.password)throw new Error("URL tidak aman");
+  const a=document.createElement("a");a.href=parsed.href;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";return a;
+ }catch{
+  const span=document.createElement("span");span.textContent=String(label||"Tautan tidak valid")+" (tautan HTTPS tidak valid)";span.className="danger";return span;
+ }
+}
 function render(items){
  const root=$("list");root.replaceChildren();
  if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada kiriman pada filter ini.";root.append(e);return}
@@ -82,7 +91,6 @@ async function load(){
 $("connect").addEventListener("click",async()=>{
  adminToken=$("token").value.trim();
  if(!adminToken){setMessage("Token admin wajib diisi.");return}
- localStorage.setItem("web3vision_admin_api",apiBase());
  try{await request("/api/admin/submissions");$("token").value="";await load()}
  catch(e){setMessage(e.message)}
 });
