@@ -110,6 +110,9 @@ export default {
       const website = clean(body.website_url, 500);
       const announcement = clean(body.announcement_url, 500);
       const requirements = clean(body.requirements, 3000);
+      if (body.attest !== true) {
+        return response({ error: "Persetujuan pemeriksaan sumber dan keamanan wallet wajib dicentang." }, 400);
+      }
       if (project.length < 2 || !validHttpUrl(website) || !validHttpUrl(announcement) || requirements.length < 10) {
         return response({ error: "Nama proyek, dua URL sumber, dan persyaratan yang valid wajib diisi." }, 400);
       }
