@@ -35,9 +35,10 @@
 const $=id=>document.getElementById(id);
 let adminToken="";
 let filterStatus="";
-const savedApi=localStorage.getItem("web3vision_admin_api")||"";
-$("api").value=savedApi;
-const apiBase=()=> $("api").value.trim().replace(/\/+$/,"");
+const EXPECTED_API="https://web3-vision-airdrop-api.lukiirwansyah76.workers.dev";
+$("api").value=EXPECTED_API;
+$("api").readOnly=true;
+const apiBase=()=>EXPECTED_API;
 const setMessage=(message,ok=false)=>{$("connection").textContent=message;$("connection").style.borderLeftColor=ok?"#718078":"#d7b45a"};
 async function request(path,options={}){
  const base=apiBase();if(!base)throw new Error("Masukkan URL Worker API.");
