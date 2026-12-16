@@ -17,8 +17,10 @@ function clean(value, max = 2000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 function validHttpUrl(value) {
-  try { const u = new URL(value); return u.protocol === "https:" || u.protocol === "http:"; }
-  catch { return false; }
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" && !u.username && !u.password;
+  } catch { return false; }
 }
 async function authorized(request, env) {
   const expected = env.ADMIN_TOKEN;
@@ -51,10 +53,16 @@ export default {
     }
 
     if (url.pathname === "/api/submissions" && request.method === "POST") {
-      const length = Number(request.headers.get("content-length") || 0);
-      if (length > 12000) return response({ error: "Payload terlalu besar." }, 413);
+      let rawBody;
+      try { rawBody = await request.arrayBuffer(); }
+      catch { return response({ error: "Body permintaan tidak dapat dibaca." }, 400); }
+      if (rawBody.byteLength > 12000) return response({ error: "Payload terlalu besar." }, 413);
       let body;
-      try { body = await request.json(); } catch { return response({ error: "JSON tidak valid." }, 400); }
+      try { body = JSON.parse(new TextDecoder().decode(rawBody)); }
+      catch { return response({ error: "JSON tidak valid." }, 400); }
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return response({ error: "Format data tidak valid." }, 400);
+      }
       const project = clean(body.project_name, 100);
       const website = clean(body.website_url, 500);
       const announcement = clean(body.announcement_url, 500);
