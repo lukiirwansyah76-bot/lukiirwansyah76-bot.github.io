@@ -8,7 +8,7 @@
 <title>Admin Airdrop | WEB3 VISION</title>
 <style>
 :root{--gold:#d7b45a;--ink:#171719;--panel:#222326;--ivory:#f3ebdd;--muted:#b8b1a5;--line:#49443a;--sage:#718078;--red:#c87970}
-*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--ivory);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--gold)}.wrap{width:min(1120px,94%);margin:auto;padding:28px 0 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:800;letter-spacing:.12em;color:var(--gold)}h1{font-size:clamp(1.7rem,5vw,2.7rem);margin:24px 0 6px}h2{font-size:1.1rem;margin:0 0 12px}.muted,.hint{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}.grid{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px}label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:5px}input,select,textarea{width:100%;background:#141517;color:var(--ivory);border:1px solid #625a49;border-radius:9px;padding:11px;font:inherit}button{border:1px solid var(--gold);background:var(--gold);color:#171719;padding:10px 14px;border-radius:9px;font-weight:750;cursor:pointer}button.secondary{background:transparent;color:var(--gold)}button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:.82rem;padding:4px 9px;border-radius:99px;background:#3b392f;color:var(--gold);display:inline-block}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#2a2924;border-radius:7px;color:var(--muted)}.cards{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#1b1c1e}.itemhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.item h3{margin:0;font-size:1.08rem}.meta{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}.item a{overflow-wrap:anywhere}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.danger{color:#e4a19a}.small{font-size:.82rem}.hidden{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{width:92%}.panel{padding:14px}}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--ivory);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--gold)}.wrap{width:min(1120px,94%);margin:auto;padding:28px 0 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:800;letter-spacing:.12em;color:var(--gold)}h1{font-size:clamp(1.7rem,5vw,2.7rem);margin:24px 0 6px}h2{font-size:1.1rem;margin:0 0 12px}.muted,.hint{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}.grid{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px}label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:5px}input,select,textarea{width:100%;background:#141517;color:var(--ivory);border:1px solid #625a49;border-radius:9px;padding:11px;font:inherit}button{border:1px solid var(--gold);background:var(--gold);color:#171719;padding:10px 14px;border-radius:9px;font-weight:750;cursor:pointer}button.secondary{background:transparent;color:var(--gold)}button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:.82rem;padding:4px 9px;border-radius:99px;background:#3b392f;color:var(--gold);display:inline-block}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#2a2924;border-radius:7px;color:var(--muted)}.cards{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:12px;padding:15px;background:#1b1c1e}.itemhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.item h3{margin:0;font-size:1.08rem}.meta{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}.item a{overflow-wrap:anywhere}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.danger{color:#e4a19a}.small{font-size:.82rem}.hidden{display:none!important}.filterbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filter-btn{background:#141517;color:var(--ivory);border:1px solid #625a49;padding:9px 12px;border-radius:999px;font-size:.88rem}.filter-btn.active{background:var(--gold);color:#171719;border-color:var(--gold)}@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{width:92%}.panel{padding:14px}}
 </style>
 </head>
 <body><main class="wrap">
@@ -25,7 +25,7 @@
 <div id="connection" class="notice" role="status">Belum terhubung. Deploy Worker dan isi alamatnya terlebih dahulu.</div>
 </section>
 <section class="panel">
-<div class="itemhead"><div><h2>2. Kiriman kampanye</h2><p class="muted small">Maksimal 200 kiriman terbaru dari API.</p></div><div class="actions" style="margin:0"><select id="filter" aria-label="Filter status"><option value="">Semua status</option><option value="pending">Menunggu</option><option value="reviewing">Sedang diperiksa</option><option value="approved">Disetujui</option><option value="rejected">Ditolak</option></select><button id="refresh" class="secondary">Muat ulang</button></div></div>
+<div class="itemhead"><div><h2>2. Kiriman kampanye</h2><p class="muted small">Maksimal 200 kiriman terbaru dari API.</p></div><div class="actions" style="margin:0"><div id="filterBar" class="filterbar" role="group" aria-label="Filter status"><button type="button" class="filter-btn active" data-status="">Semua</button><button type="button" class="filter-btn" data-status="pending">Menunggu</button><button type="button" class="filter-btn" data-status="reviewing">Diperiksa</button><button type="button" class="filter-btn" data-status="approved">Disetujui</button><button type="button" class="filter-btn" data-status="rejected">Ditolak</button></div><button id="refresh" class="secondary">Muat ulang</button></div></div>
 <div id="list" class="cards"><div class="empty">Hubungkan API untuk memuat data.</div></div>
 </section>
 <p class="notice small">Keputusan admin bukan jaminan proyek aman atau reward tersedia. Periksa domain, pengumuman resmi, syarat wilayah, biaya, tenggat, kontrak, dan risiko secara manual. Jangan meminta seed phrase, private key, OTP, atau password.</p>
@@ -34,6 +34,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 let adminToken="";
+let filterStatus="";
 const savedApi=localStorage.getItem("web3vision_admin_api")||"";
 $("api").value=savedApi;
 const apiBase=()=> $("api").value.trim().replace(/\/+$/,"");
@@ -72,9 +73,10 @@ function render(items){
   root.append(card);
  }
 }
+function updateFilterButtons(){$("filterBar").querySelectorAll("[data-status]").forEach(btn=>{const active=btn.dataset.status===filterStatus;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active))})}
 async function load(){
  $("list").innerHTML='<div class="empty">Memuat kiriman…</div>';
- try{const status=$("filter").value;const data=await request("/api/admin/submissions"+(status?"?status="+encodeURIComponent(status):""));render(data.submissions||[]);setMessage("API terhubung. Data dimuat dari database.",true)}
+ try{const status=filterStatus;const data=await request("/api/admin/submissions"+(status?"?status="+encodeURIComponent(status):""));render(data.submissions||[]);setMessage("API terhubung. Data dimuat dari database.",true)}
  catch(e){$("list").innerHTML='<div class="empty">Gagal memuat. Periksa API URL, token, CORS, dan Worker.</div>';setMessage(e.message)}
 }
 $("connect").addEventListener("click",async()=>{
@@ -85,6 +87,6 @@ $("connect").addEventListener("click",async()=>{
  catch(e){setMessage(e.message)}
 });
 $("refresh").addEventListener("click",load);
-$("filter").addEventListener("change",load);
+$("filterBar").addEventListener("click",event=>{const btn=event.target.closest("[data-status]");if(!btn)return;filterStatus=btn.dataset.status;updateFilterButtons();load()});
 })();
 </script></body></html>
