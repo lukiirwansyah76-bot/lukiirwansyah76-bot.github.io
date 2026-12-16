@@ -254,6 +254,34 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
    try{localStorage.setItem(submissionKey,JSON.stringify(submissions));submissionMessage.textContent='Draft tersimpan di browser ini. Belum dikirim ke admin.';}
    catch(e){submissionMessage.textContent='Gagal menyimpan draft. Periksa ruang penyimpanan browser.';}
   }
+  var activeDraftId=null;
+  function readSubmissionForm(){
+   var data=new FormData(submissionForm);
+   return {
+    id:activeDraftId||('draft-'+Date.now().toString(36)),
+    project:String(data.get('project')||'').trim(),
+    officialUrl:String(data.get('officialUrl')||'').trim(),
+    announcementUrl:String(data.get('announcementUrl')||'').trim(),
+    chain:String(data.get('chain')||'').trim(),
+    type:String(data.get('type')||''),
+    status:String(data.get('status')||''),
+    deadline:String(data.get('deadline')||''),
+    cost:String(data.get('cost')||'').trim(),
+    requirements:String(data.get('requirements')||'').trim(),
+    notes:String(data.get('notes')||'').trim(),
+    createdAt:new Date().toISOString()
+   };
+  }
+  function saveFormDraft(){
+   var item=readSubmissionForm();
+   var hasContent=[item.project,item.officialUrl,item.announcementUrl,item.chain,item.deadline,item.cost,item.requirements,item.notes].some(function(v){return !!v;});
+   if(!hasContent)return;
+   activeDraftId=item.id;
+   var index=submissions.findIndex(function(x){return x.id===item.id;});
+   if(index>-1)submissions[index]=item;else submissions.unshift(item);
+   persistSubmissions();renderSubmissions();
+   submissionMessage.textContent='✓ Draft otomatis tersimpan di perangkat ini. Belum dikirim ke admin.';
+  }
   function submissionText(item){
    return [
     'USULAN CAMPAIGN WEB3 VISION',
@@ -280,6 +308,16 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
     var detail=document.createElement('small');detail.textContent=item.type+' · '+item.status+' · Draft lokal';
     info.appendChild(title);info.appendChild(detail);
     var actions=document.createElement('div');actions.style.cssText='display:flex;gap:7px;flex-wrap:wrap';
+    var edit=document.createElement('button');edit.type='button';edit.className='submission-copy';edit.textContent='Lanjutkan edit';
+    edit.addEventListener('click',function(){
+     ['project','officialUrl','announcementUrl','chain','type','status','deadline','cost','requirements','notes'].forEach(function(name){
+      var field=submissionForm.elements.namedItem(name);if(field)field.value=item[name]||'';
+     });
+     var consent=submissionForm.elements.namedItem('attest');if(consent)consent.checked=false;
+     activeDraftId=item.id;
+     submissionMessage.textContent='Draft dimuat ke form. Periksa kembali dan centang persetujuan sebelum mengirim.';
+     submissionForm.scrollIntoView({behavior:'smooth',block:'start'});
+    });
     var copy=document.createElement('button');copy.type='button';copy.className='submission-copy';copy.textContent='Salin ringkasan';
     copy.addEventListener('click',function(){
      var content=submissionText(item);
@@ -293,7 +331,7 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
     });
     var remove=document.createElement('button');remove.type='button';remove.className='submission-delete';remove.textContent='Hapus';
     remove.addEventListener('click',function(){submissions=submissions.filter(function(x){return x.id!==item.id;});persistSubmissions();renderSubmissions();});
-    actions.appendChild(copy);actions.appendChild(download);actions.appendChild(remove);
+    actions.appendChild(edit);actions.appendChild(copy);actions.appendChild(download);actions.appendChild(remove);
     row.appendChild(info);row.appendChild(actions);submissionDrafts.appendChild(row);
    });
    submissionEmpty.style.display=submissions.length?'none':'block';
@@ -305,7 +343,7 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
    if(!submissionForm.reportValidity())return;
    var data=new FormData(submissionForm);
    var item={
-    id:Date.now().toString(36),
+    id:activeDraftId||Date.now().toString(36),
     project:String(data.get('project')||'').trim(),
     officialUrl:String(data.get('officialUrl')||'').trim(),
     announcementUrl:String(data.get('announcementUrl')||'').trim(),
@@ -341,16 +379,25 @@ footer{text-align:center;padding:24px;color:#999387;font-size:12px;border-top:1p
     });
     var result=await apiResponse.json();
     if(!apiResponse.ok||!result.ok)throw new Error(result.error||'Server menolak pengajuan.');
-    submissionForm.reset();
+    submissions=submissions.filter(function(x){return x.id!==item.id;});
+    activeDraftId=null;
+    persistSubmissions();renderSubmissions();
     submissionMessage.textContent='✓ Usulan berhasil dikirim ke server. ID: '+result.id+'. Status: menunggu pemeriksaan admin.';
+    submissionForm.reset();
    }catch(error){
-    submissions.unshift(item);persistSubmissions();renderSubmissions();
+    var existingIndex=submissions.findIndex(function(x){return x.id===item.id;});
+    if(existingIndex>-1)submissions[existingIndex]=item;else submissions.unshift(item);
+    activeDraftId=item.id;persistSubmissions();renderSubmissions();
     submissionMessage.textContent='Pengiriman ke server gagal. Draft disimpan di perangkat ini agar tidak hilang. '+(error&&error.message?error.message:'Periksa koneksi lalu coba lagi.');
    }finally{
     submitButton.disabled=false;
     submitButton.textContent='KIRIM USULAN KE ADMIN';
    }
   });
+  ['input','change'].forEach(function(eventName){submissionForm.addEventListener(eventName,function(event){
+   if(event.target&&event.target.name!=='attest')saveFormDraft();
+  });});
+  submissionForm.addEventListener('reset',function(){activeDraftId=null;});
   renderSubmissions();
   function addDeadlinePanel(card){
    var panel=document.createElement('div');
