@@ -53,6 +53,17 @@ export default {
     }
 
     if (url.pathname === "/api/submissions" && request.method === "POST") {
+      // Public submission throttling: approximate per-IP counter in each Cloudflare location.
+      if (!env.CAMPAIGN_SUBMISSION_LIMITER) {
+        return response({ error: "Perlindungan rate limit belum dikonfigurasi." }, 503);
+      }
+      const clientIp = request.headers.get("cf-connecting-ip") || "unknown";
+      try {
+        const { success } = await env.CAMPAIGN_SUBMISSION_LIMITER.limit({ key: clientIp });
+        if (!success) return response({ error: "Terlalu banyak pengajuan dari jaringan ini. Coba lagi sebentar." }, 429);
+      } catch {
+        return response({ error: "Perlindungan rate limit sedang tidak tersedia." }, 503);
+      }
       let rawBody;
       try { rawBody = await request.arrayBuffer(); }
       catch { return response({ error: "Body permintaan tidak dapat dibaca." }, 400); }
