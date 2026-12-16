@@ -3,41 +3,30 @@
 Backend scaffold untuk menerima pengajuan kampanye dari Airdrop Live Hub dan meninjaunya melalui endpoint admin. Backend telah diuji terhubung ke form publik dan panel admin. Perubahan keamanan pada branch ini belum digabungkan atau dideploy.
 
 ## Isolasi & prasyarat
-- Buat **database D1 khusus WEB3 VISION**. Jangan gunakan database LDV Finance yang sudah ada.
-- Buat Worker baru, misalnya `web3-vision-airdrop-api`.
-- Binding D1 pada Worker: variable name `WEB3_DB`, pilih database khusus tersebut.
-- Tambahkan Worker secret bernama `ADMIN_TOKEN` (token acak panjang, minimal 32 karakter). Jangan commit token ke GitHub atau masukkan ke file HTML.
+- Gunakan **database D1 khusus WEB3 VISION**. Jangan gunakan database LDV Finance.
+- Worker yang sudah berjalan bernama `web3-vision-airdrop-api`.
+- Binding D1 pada Worker: variable name `WEB3_DB`, terhubung ke database khusus WEB3 VISION.
+- Secret Worker bernama `ADMIN_TOKEN`. Nilai secret tetap dikelola di Cloudflare dan tidak boleh dimasukkan ke GitHub, file konfigurasi, atau HTML.
 - Worker membatasi CORS ke `https://lukiirwansyah76-bot.github.io`.
 
-## Buat database & tabel
-Dengan Wrangler:
+## Status konfigurasi yang sudah ada
+Worker dan D1 yang aktif sudah pernah diuji: form publik → Worker → D1 → panel admin. Jangan membuat Worker atau database baru, jangan menjalankan ulang schema, dan jangan mengganti `WEB3_DB` maupun `ADMIN_TOKEN` untuk menerapkan patch ini.
+
+## Menyiapkan Wrangler dari Worker Dashboard yang sudah ada
+Rate Limiting binding **tidak dapat dibuat atau dilihat dari Cloudflare Dashboard**. Binding ini harus didefinisikan dalam konfigurasi Wrangler. Karena Worker awalnya dikelola melalui Dashboard, langkah aman adalah mengimpor konfigurasi Worker yang sudah ada terlebih dahulu, bukan membuat konfigurasi kosong.
+
+Gunakan Wrangler versi 4.36.0 atau lebih baru. Di Termux, buat direktori kerja sementara agar file proyek yang ada tidak tertimpa:
 ```bash
-npx wrangler d1 create web3-vision-airdrop
-npx wrangler d1 execute web3-vision-airdrop --remote --file=./schema.sql
+mkdir -p ~/web3-airdrop-worker-import
+cd ~/web3-airdrop-worker-import
+npx wrangler --version
+npx wrangler init --from-dash web3-vision-airdrop-api
 ```
 
-Catat database_id dari output create, lalu isi konfigurasi Worker:
-```toml
-name = "web3-vision-airdrop-api"
-main = "worker.js"
-compatibility_date = "2026-12-16"
+Ikuti proses login Cloudflare jika diminta. Periksa file konfigurasi yang dihasilkan Wrangler sebelum mengedit atau deploy. Pastikan konfigurasi hasil impor tetap memuat binding D1 `WEB3_DB` yang mengarah ke database yang sama. Secret `ADMIN_TOKEN` tetap disimpan di Cloudflare; jangan menyalin nilainya ke file. Perintah impor tidak boleh dianggap sebagai bukti bahwa perubahan sudah diterapkan.
 
-[[d1_databases]]
-binding = "WEB3_DB"
-database_name = "web3-vision-airdrop"
-database_id = "ISI_DATABASE_ID_DARI_CLOUDFLARE"
-```
+Setelah konfigurasi hasil impor diperiksa dan diselaraskan dengan source `worker.js` dari branch ini, tambahkan binding rate limit berikut ke konfigurasi yang sama:
 
-Pasang secret dan deploy:
-```bash
-npx wrangler secret put ADMIN_TOKEN
-npx wrangler deploy
-```
-
-## Rate limit Worker (wajib sebelum deploy patch)
-Worker memakai binding Rate Limiting bernama `CAMPAIGN_SUBMISSION_LIMITER` khusus pada `POST /api/submissions`.
-
-Tambahkan binding berikut pada konfigurasi Wrangler (`wrangler.toml`):
 ```toml
 [[ratelimits]]
 name = "CAMPAIGN_SUBMISSION_LIMITER"
@@ -47,9 +36,10 @@ namespace_id = "GANTI_DENGAN_ID_INTEGER_UNIK"
   limit = 5
   period = 60
 ```
-Ganti `GANTI_DENGAN_ID_INTEGER_UNIK` dengan bilangan bulat positif yang belum dipakai namespace rate limit lain di akun Cloudflare ini. `period` hanya boleh `10` atau `60` detik. Batas ini bersifat perkiraan per lokasi Cloudflare, bukan kuota global yang ketat; beberapa pengguna di jaringan/IP yang sama dapat berbagi hitungan. Jika binding belum dipasang atau gagal, Worker menolak pengajuan publik dengan HTTP 503 agar endpoint tidak berjalan tanpa perlindungan.
 
-Jika Worker dikelola lewat Dashboard, tambahkan binding Rate Limiting dengan nama yang sama dan konfigurasi setara sebelum memublikasikan kode. Jangan menghapus binding D1 `WEB3_DB` atau secret `ADMIN_TOKEN` yang sudah ada.
+Ganti placeholder namespace dengan bilangan bulat positif yang unik untuk akun Cloudflare ini. Jangan menebak atau memakai contoh ID tanpa memastikan belum dipakai. Periode yang didukung hanya 10 atau 60 detik. Batas 5/60 detik ini bersifat perkiraan per lokasi Cloudflare, bukan kuota global yang ketat. Pembatasan berdasarkan IP juga dapat membuat beberapa pengguna pada jaringan seluler/Wi-Fi yang sama berbagi hitungan.
+
+**Jangan jalankan `wrangler deploy` sebelum konfigurasi hasil impor, nama Worker, entry point, binding D1, dan binding rate limit diperiksa.** Jangan jalankan `wrangler d1 create`, jangan eksekusi ulang `schema.sql`, dan jangan jalankan `wrangler secret put ADMIN_TOKEN` untuk patch ini. Jika binding rate limit belum tersedia atau gagal, kode patch menolak pengajuan publik dengan HTTP 503 sebagai fail-closed.
 
 ## API
 - `GET /api/health` — status layanan.
@@ -59,11 +49,11 @@ Jika Worker dikelola lewat Dashboard, tambahkan binding Rate Limiting dengan nam
 - `PATCH /api/admin/submissions` — ubah status menjadi `pending|reviewing|approved|rejected`, wajib token admin.
 
 ## Pengamanan sebelum dibuka untuk publik
-1. Binding Worker pada patch ini membatasi `POST /api/submissions` hingga 5 hit per key per 60 detik secara perkiraan di setiap lokasi Cloudflare. Ini bukan batas global yang ketat. Jika perlu perlindungan tambahan, buat aturan WAF terpisah dan sesuaikan agar tidak bertentangan dengan limiter aplikasi.
+1. Binding Worker pada patch ini membatasi `POST /api/submissions` hingga 5 hit per key per 60 detik secara perkiraan di setiap lokasi Cloudflare. Ini bukan batas global yang ketat.
 2. Jangan pernah meminta seed phrase, private key, OTP, atau password wallet.
-3. Admin token hanya dimasukkan melalui pengaturan secret Worker; jangan taruh di repo, URL, atau localStorage.
+3. Admin token hanya dikelola sebagai Worker secret; jangan taruh di repo, URL, atau localStorage.
 4. Persetujuan admin belum otomatis menerbitkan kampanye. Publikasi tetap harus melalui verifikasi manual sumber resmi, syarat, wilayah, biaya, dan tenggat.
 5. Periksa backup D1 dan kebijakan retensi data sebelum produksi.
 
 ## Status saat ini
-Integrasi form publik → Worker → D1 → panel admin telah diuji. Patch keamanan pada branch ini belum aktif sampai ditinjau, digabungkan, binding Rate Limiting dikonfigurasi, dan Worker dideploy.
+Integrasi form publik → Worker → D1 → panel admin telah diuji. Patch keamanan pada branch ini belum aktif sampai ditinjau, konfigurasi Wrangler hasil impor diperiksa, namespace rate limit dipilih, lalu perubahan digabungkan dan Worker dideploy dengan binding yang sudah lengkap.
