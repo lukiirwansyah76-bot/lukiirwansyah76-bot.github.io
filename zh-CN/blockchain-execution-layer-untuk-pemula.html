@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>区块链执行层入门：定义、工作原理与作用 | LUKI DIGITAL VISION</title>
+<meta name="description" content="了解区块链执行层的含义、交易处理方式、与共识层的关系，以及相关优势和挑战。">
+<meta name="google-adsense-account" content="ca-pub-3795917704079662">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/zh-CN/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/blockchain-execution-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/blockchain-execution-layer-untuk-pemula.html">
+<style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #07111f;
+      color: #e8f1ff;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+    h1, h2 {
+      color: #39dcff;
+      line-height: 1.4;
+    }
+    a {
+      color: #39dcff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .content {
+      background: #101e30;
+      padding: 25px;
+      border-radius: 12px;
+    }
+    footer {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid #26384d;
+      color: #9aacc2;
+      text-align: center;
+      font-size: 14px;
+    }
+  
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .content{direction:rtl}
+html[dir="rtl"] aside{border-left:0!important;border-right:5px solid #c2410c}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FCG528L8HQ');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3795917704079662" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../web3-gold-theme.css">
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← 返回首页</a>
+<div class="content">
+<h1>区块链执行层入门</h1>
+<aside data-ldv-scope="true" style="margin:18px 0;padding:16px 18px;border-left:5px solid #c2410c;background:#fff7ed;border-radius:10px;color:#172033"><strong style="display:block;margin-bottom:6px;color:#c2410c">本指南重点：执行层</strong><p style="margin:0;line-height:1.65">介绍交易如何执行、状态规则如何应用，以及计算结果如何生成。执行层与共识层相互配合，但不会取代共识层协调网络达成一致的职责。</p><p style="margin:10px 0 0;line-height:1.5">另请阅读： <a href="../blockchain-consensus-layer-untuk-pemula.html">共识层</a></p></aside>
+<p>区块链由多个协同工作的组件组成，以处理交易并维持网络运行。其中一个重要组件是<strong>执行层（Execution Layer）</strong>。</p><p>执行层负责运行交易、处理区块链状态变化，并确保每项操作遵循网络规则。</p>
+<h2>1. 什么是执行层？</h2><p>执行层是区块链系统中负责运行交易并计算网络状态变化的部分。</p><p>当用户转移数字资产或与智能合约交互时，执行层会按照区块链协议规则处理这些指令。</p><p>简单来说，执行层就是负责运行区块链内部活动和操作的部分。</p>
+<h2>2. 执行层如何工作？</h2><p>交易执行通常包括以下几个阶段：</p><ol><li><strong>创建交易：</strong>用户通过钱包或去中心化应用创建交易。</li><li><strong>广播交易：</strong>交易被发送到区块链网络。</li><li><strong>初步验证：</strong>网络检查数字签名、余额和交易费用等条件。</li><li><strong>执行：</strong>按照协议规则运行交易指令，智能合约也可能在此阶段执行。</li><li><strong>更新状态：</strong>如果交易成功，区块链状态将根据执行结果更新。</li></ol><p>具体流程可能因区块链而异。</p>
+<h2>3. 什么是区块链状态？</h2><p>状态（State）是区块链在某一时刻的状况记录，可能包括账户余额、智能合约数据以及协议管理的其他信息。</p><p>交易成功执行后，状态可能发生变化。例如，用户向另一位用户发送代币时，双方账户余额都会更新。</p>
+<h2>4. 执行层与共识层有何关系？</h2><p>执行层与共识层职责不同，但彼此关联。</p><ul><li><strong>执行层：</strong>运行交易并计算状态变化。</li><li><strong>共识层：</strong>根据共识机制协调网络对区块顺序和接受结果达成一致。</li></ul><p>在明确分层的区块链中，这两个组件会协作以保持网络一致性。不过，不同协议的架构设计并不相同。</p>
+<h2>5. 区块链执行层的示例</h2><p>具有交易执行机制的区块链生态系统示例包括：</p><ul><li><strong>Ethereum：</strong>使用以太坊虚拟机（EVM）运行智能合约。</li><li><strong>Solana：</strong>通过为其架构设计的执行环境处理交易和程序。</li><li><strong>Polygon：</strong>其生态系统包含兼容 EVM、可运行智能合约的网络。</li></ul><p>这些示例采用的设计和技术方案并不完全相同。</p>
+<h2>6. 执行层为何重要？</h2><p>执行层在区块链中承担多项重要功能：</p><ul><li>处理用户交易。</li><li>运行智能合约。</li><li>计算区块链状态变化。</li><li>支持去中心化应用。</li><li>执行协议定义的规则。</li></ul>
+<h2>7. 执行层面临的挑战</h2><p>执行层虽然重要，也面临多种技术挑战：</p><ul><li><strong>可扩展性：</strong>在不损害网络性能的情况下处理大量交易。</li><li><strong>交易成本：</strong>执行活动可能需要计算资源并产生费用。</li><li><strong>智能合约安全：</strong>代码错误可能造成漏洞或损失。</li><li><strong>技术复杂性：</strong>构建和维护执行系统需要谨慎设计。</li></ul>
+<h2>8. 模块化区块链架构中的执行层</h2><p>在模块化区块链架构中，区块链功能可以拆分到不同层。执行层可以专注于交易处理，而共识和数据可用性等功能则由其他组件负责。</p><p>这种拆分为开发者提供了更大的灵活性，但跨层协调和安全性仍然是重要挑战。</p>
+<h2>9. 总结</h2><p>执行层是区块链的重要组成部分，负责运行交易、处理智能合约并计算区块链状态变化。</p><p>理解执行层有助于初学者认识区块链活动如何被处理，以及它如何与其他层协作。</p><p>越了解区块链架构，就越容易理解 Web3 技术的发展。</p>
+<h2>了解更多 Web3 内容</h2><p>欢迎在 LUKI DIGITAL VISION 探索更多区块链、加密资产与 Web3 技术指南。</p><p><a href="../index.html">访问 LUKI DIGITAL VISION 首页 →</a></p>
+</div>
+<footer>
+<p>© 2026 LUKI DIGITAL VISION. Explore Web3. Connect the Future. Build Opportunities.</p>
+<p><a href="../about.html">关于</a> | <a href="../privacy-policy.html">隐私政策</a> | <a href="../disclaimer.html">免责声明</a> | <a href="../contact.html">联系</a></p>
+<p class="site-policy-links"><a href="../about.html">关于我们</a> · <a href="../editorial-policy.html">编辑政策</a> · <a href="../privacy.html">隐私</a> · <a href="../contact.html">联系</a></p>
+</footer>
+</div>
+<script src="/assets/web3-global-language.js" defer></script>
+</body>
+</html>

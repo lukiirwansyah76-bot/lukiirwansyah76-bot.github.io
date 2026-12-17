@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العقد الكاملة والعقد الخفيفة في البلوكشين للمبتدئين: الاختلافات وآلية العمل والاستخدامات | LUKI DIGITAL VISION</title><meta name="description" content="تعرّف على الاختلافات بين العقد الكاملة والخفيفة في بيانات البلوكشين والتخزين والتحقق من المعاملات والموارد والقيود.">
+<meta name="google-adsense-account" content="ca-pub-3795917704079662">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/ar/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/blockchain-full-node-vs-light-node-untuk-pemula.html">
+<style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #07111f;
+      color: #e6f1ff;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+    h1, h2, h3 { color: #39dcff; line-height: 1.4; }
+    h1 { font-size: 30px; }
+    h2 { margin-top: 32px; font-size: 23px; }
+    a { color: #39dcff; }
+    .back { display: inline-block; margin-bottom: 20px; }
+    .intro, .note {
+      background: #10243a;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    .note { border-left: 4px solid #39dcff; }
+    .comparison {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+    th, td {
+      border: 1px solid #29445f;
+      padding: 12px;
+      text-align: left;
+    }
+    th { background: #15334e; color: #39dcff; }
+    td { background: #0d1c2d; }
+    footer {
+      margin-top: 45px;
+      padding-top: 20px;
+      border-top: 1px solid #29445f;
+      color: #9db2c8;
+      font-size: 14px;
+    }
+  
+    .full-light-scope{margin:22px 0;padding:19px;border:1px solid #2f91bd;border-left:6px solid #55d9f5;border-radius:8px 20px 8px 20px;background:linear-gradient(135deg,#102a45,#123b4a)}.full-light-scope strong{color:#8deaff;text-transform:uppercase;font-size:12px;letter-spacing:.08em}.full-light-scope p{margin:8px 0 0;color:#e2f8ff}.full-light-scope a{color:#8deaff;text-decoration:underline}
+  
+html[dir="rtl"] body{text-align:right}html[dir="rtl"] .note,html[dir="rtl"] .full-light-scope{border-left:0;border-right:4px solid #39dcff}html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FCG528L8HQ');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3795917704079662" crossorigin="anonymous"></script><link rel="stylesheet" href="../web3-gold-theme.css"></head>
+<body><div class="container">
+<a class="back" href="../index.html">← العودة إلى LUKI DIGITAL VISION</a>
+<h1>العقد الكاملة والعقد الخفيفة في البلوكشين للمبتدئين</h1>
+<section class="full-light-scope" aria-label="محور الدليل: تخزين البيانات والتحقق منها"><strong>محور الدليل: تخزين البيانات والتحقق منها</strong><p>تركز هذه المقارنة على كمية البيانات التي يتم تنزيلها أو تخزينها، وطرق فحص معلومات البلوكشين، ومتطلبات الأجهزة، والموازنة بين التحقق المستقل والكفاءة. يصف مصطلحا العقدة الكاملة والعقدة الخفيفة أساليب الوصول إلى البيانات، ولا يحددان تلقائيًا ما إذا كان الجهاز يؤدي دور المدقق. لمعرفة الفرق بين العقدة العامة ومهام المدقق، اقرأ <a href="../blockchain-node-vs-validator-untuk-pemula.html">دليل العقدة مقابل المدقق</a>.</p></section>
+<p><small>دليل تعليمي حول Web3 لفهم أنواع عقد البلوكشين.</small></p><div class="intro"><p>تؤدي العقد دورًا مهمًا في تخزين المعلومات وفحصها ونشرها داخل شبكة البلوكشين. لكن ليست كل العقد تخزن البيانات بالطريقة نفسها.</p><p>من النوعين الشائعين <strong>العقدة الكاملة (Full Node)</strong> و<strong>العقدة الخفيفة (Light Node)</strong>. يساعد كلاهما المستخدمين على التفاعل مع البلوكشين، لكن احتياجات التخزين وقدرات التحقق تختلف بينهما.</p></div>
+<h2>1. ما العقدة الكاملة؟</h2><p><strong>العقدة الكاملة</strong> هي عقدة تنزّل بيانات البلوكشين وتتحقق منها وفق قواعد بروتوكول الشبكة. وتخزن البيانات اللازمة لفحص صحة الكتل والمعاملات.</p><p>في بعض الشبكات، تخزن العقدة الكاملة سجل البلوكشين بأكمله. وتستخدم تطبيقات أخرى تقنية التقليم (Pruning) التي تسمح بحذف البيانات القديمة بعد عمليات تحقق معينة.</p><p>تساعد العقد الكاملة على دعم اللامركزية، إذ يستطيع المشغّلون التحقق من قواعد البلوكشين بشكل مستقل دون الثقة الكاملة بطرف آخر.</p>
+<h2>2. ما العقدة الخفيفة؟</h2><p><strong>العقدة الخفيفة</strong> تستخدم موارد أقل من العقدة الكاملة، ولا تنزّل عادة جميع بيانات البلوكشين.</p><p>قد تنزّل معلومات مختصرة مثل رؤوس الكتل، ثم تطلب بيانات إضافية من العقد الكاملة عند الحاجة.</p><p>في بعض التصاميم، تستخدم العقدة الخفيفة أدلة تشفيرية مثل Merkle Proof للتحقق مما إذا كانت بيانات معينة جزءًا من كتلة. ويعتمد مستوى التحقق وافتراضات الثقة على البروتوكول.</p>
+<h2>3. الفرق بين العقدة الكاملة والعقدة الخفيفة</h2><div class="comparison"><table><thead><tr><th>الجانب</th><th>العقدة الكاملة</th><th>العقدة الخفيفة</th></tr></thead><tbody><tr><td>بيانات البلوكشين</td><td>تنزّل بيانات أكثر شمولًا وتتحقق منها</td><td>تنزّل البيانات المختصرة المطلوبة فقط</td></tr><tr><td>التخزين</td><td>أكبر عادةً</td><td>أصغر عادةً</td></tr><tr><td>استخدام الموارد</td><td>أعلى</td><td>أقل</td></tr><tr><td>التحقق</td><td>يمكنها فحص قواعد الإجماع وصحة الكتل وفق التطبيق</td><td>تعتمد على الأدلة والبيانات من الشبكة أو عقد أخرى</td></tr><tr><td>الاتصال</td><td>تتواصل مع العقد الأخرى</td><td>غالبًا ما تطلب البيانات من العقد الكاملة أو مزودي الخدمة</td></tr></tbody></table></div>
+<h2>4. كيف تعمل العقدة الكاملة؟</h2><ol><li>تتصل العقدة الكاملة بعقد أخرى عبر شبكة نظير إلى نظير.</li><li>تستقبل معلومات الكتل والمعاملات الجديدة.</li><li>تفحص ما إذا كانت البيانات تتوافق مع قواعد البروتوكول.</li><li>تُقبل البيانات الصحيحة وتُخزن وفق إعدادات العقدة.</li><li>يمكن إعادة إرسال المعلومات الصحيحة إلى عقد أخرى.</li></ol><p>تتيح هذه العملية للمشغّلين فحص نشاط البلوكشين بصورة مستقلة ضمن قدرات التطبيق المستخدم.</p>
+<h2>5. كيف تعمل العقدة الخفيفة؟</h2><ol><li>تتصل العقدة الخفيفة بشبكة البلوكشين أو بعقدة كاملة.</li><li>تنزّل معلومات مختصرة مثل رؤوس الكتل.</li><li>عند الحاجة إلى بيانات المعاملات، تطلب معلومات إضافية.</li><li>تفحص الأدلة التشفيرية التي يدعمها البروتوكول.</li><li>تساعد نتيجة الفحص المستخدم على التفاعل مع الشبكة.</li></ol><div class="note"><strong>ملاحظة:</strong> لا تتحقق العقدة الخفيفة دائمًا من كل شيء بشكل مستقل. يعتمد مستوى الأمان والثقة على تصميم البروتوكول والأدلة المتاحة ومصادر البيانات المستخدمة.</div>
+<h2>6. مزايا العقدة الكاملة</h2><ul><li>يمكنها التحقق من قواعد البلوكشين بشكل مستقل.</li><li>تساعد على تعزيز لامركزية الشبكة.</li><li>يمكنها توفير البيانات لعقد أو مستخدمين آخرين.</li><li>تقلل الاعتماد على مزودي الخدمات المركزيين.</li></ul>
+<h2>7. عيوب العقدة الكاملة</h2><ul><li>تحتاج إلى سعة تخزين أكبر.</li><li>قد تتطلب اتصالًا مستقرًا بالإنترنت.</li><li>تحتاج إلى موارد الجهاز وصيانته.</li><li>قد تستغرق المزامنة الأولية وقتًا.</li></ul>
+<h2>8. مزايا العقدة الخفيفة</h2><ul><li>توفر في مساحة التخزين والموارد.</li><li>مناسبة للأجهزة محدودة السعة.</li><li>تسهل الوصول إلى البلوكشين.</li><li>لا تحتاج إلى تنزيل سجل البلوكشين بالكامل.</li></ul>
+<h2>9. عيوب العقدة الخفيفة</h2><ul><li>تعتمد غالبًا على العقد الكاملة أو مزودي البيانات.</li><li>قد لا تتحقق من جميع البيانات بشكل مستقل.</li><li>تعتمد قدرات التحقق على دعم البروتوكول.</li><li>قد تتأثر الخصوصية عند طلب البيانات من أطراف أخرى.</li></ul>
+<h2>10. متى تستخدم العقدة الكاملة أو الخفيفة؟</h2><p>تناسب العقدة الكاملة المستخدمين الذين يريدون التحقق من قواعد الشبكة بأنفسهم، أو المساهمة في بنية البلوكشين، أو تشغيل خدمات تحتاج إلى وصول أوسع للبيانات.</p><p>تناسب العقدة الخفيفة المستخدمين ذوي سعة التخزين والموارد الحاسوبية المحدودة ممن يرغبون مع ذلك في استخدام البلوكشين.</p><p>يعتمد الاختيار الأفضل على الاحتياجات وقدرات الجهاز ومستوى استقلالية التحقق المطلوب.</p>
+<h2>11. هل العقدة الكاملة هي نفسها المدقق؟</h2><p>ليس بالضرورة. تتحقق العقدة الكاملة من البيانات وقواعد البلوكشين، لكنها لا تتولى تلقائيًا مهمة اقتراح الكتل أو التصديق عليها بصفتها مدققًا.</p><p>في شبكات إثبات الحصة (Proof of Stake)، يؤدي المدققون أدوارًا محددة في الإجماع، ويجب عليهم عادة استيفاء متطلبات البروتوكول. وتختلف العلاقة بين العقد والمدققين من شبكة إلى أخرى.</p>
+<h2>12. الخلاصة</h2><p>تساعد العقد الكاملة والخفيفة المستخدمين على الاتصال بالبلوكشين، لكن لكل منهما أسلوب مختلف.</p><p>توفر العقدة الكاملة تحققًا ووصولًا أشمل إلى البيانات مقابل استهلاك موارد أكبر. أما العقدة الخفيفة فهي أقل استهلاكًا للموارد، لكنها تعتمد غالبًا على بيانات أو أدلة من أطراف أخرى.</p><p>يساعد فهم الفرق على معرفة كيفية عمل بنية البلوكشين واختيار طريقة التفاعل المناسبة مع الشبكة.</p><div class="note"><strong>تعلّم Web3 مع LUKI DIGITAL VISION.</strong><p>Explore Web3. Connect the Future. Build Opportunities.</p><a href="../index.html">زيارة الصفحة الرئيسية لـ LUKI DIGITAL VISION →</a></div>
+<footer><p>© 2026 LUKI DIGITAL VISION. Educational content for informational purposes only.</p><p><a href="../about.html">من نحن</a> | <a href="../privacy-policy.html">سياسة الخصوصية</a> | <a href="../disclaimer.html">إخلاء المسؤولية</a> | <a href="../contact.html">اتصل بنا</a> | <a href="../editorial-policy.html">السياسة التحريرية</a></p><p class="site-policy-links"><a href="../about.html">من نحن</a> · <a href="../editorial-policy.html">السياسة التحريرية</a> · <a href="../privacy.html">سياسة الخصوصية</a> · <a href="../disclaimer.html">إخلاء المسؤولية</a> · <a href="../contact.html">اتصل بنا</a></p></footer>
+</div><script src="/assets/web3-global-language.js" defer></script></body></html>
