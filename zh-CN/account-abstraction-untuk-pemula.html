@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>账户抽象入门：ERC-4337、智能账户与社交恢复 | LUKI DIGITAL VISION</title>
+<meta name="description" content="了解 Web3 账户抽象、智能账户、ERC-4337、社交恢复及其优势与风险。">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/zh-CN/account-abstraction-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/account-abstraction-untuk-pemula.html">
+<style>
+body{margin:0;padding:20px;background:#07111f;color:#e8f1ff;font-family:Arial,sans-serif;line-height:1.85}main{max-width:850px;margin:auto}h1,h2,h3{color:#39dcff;line-height:1.45}a{color:#39dcff}.intro,.content-box{background:#101f33;padding:18px;border-radius:10px;margin:20px 0}section{margin:28px 0}li{margin:8px 0}footer{margin-top:40px;padding-top:20px;border-top:1px solid #29405a;color:#a9bbcf}
+</style>
+</head>
+<body><main>
+<p><a href="../index.html">← 返回 LUKI DIGITAL VISION</a></p>
+<h1>账户抽象入门：ERC-4337、智能账户与社交恢复</h1>
+<div class="intro">账户抽象是 Web3 生态中的重要发展方向，旨在让区块链钱包更灵活、更易使用，同时兼顾数字资产安全。</div>
+<section><h2>1. 什么是账户抽象？</h2><p>账户抽象是一种让区块链账户采用更灵活交易管理机制的概念。用户可以设置规则，决定交易如何创建、验证和执行。</p>
+<p>在 Ethereum 中，它有助于改善钱包体验，不再局限于传统账户直接依赖单一私钥签名的方式。</p></section>
+<section><h2>2. EOA 与智能账户的区别</h2><p>需要了解两种常见账户类型：</p>
+<ul><li><strong>EOA（外部拥有账户）：</strong>由私钥或助记词控制，例如传统 Ethereum 钱包。</li><li><strong>智能账户（Smart Account）：</strong>使用智能合约代码管理交易规则和账户操作。</li></ul>
+<p>根据具体实现，智能账户可以支持交易限额、多方批准和账户恢复等功能。</p></section>
+<section><h2>3. 什么是 ERC-4337？</h2><p>ERC-4337 是一种 Ethereum 标准，它在无需直接修改 Ethereum 核心协议的情况下引入账户抽象。</p>
+<p>该标准使用 <strong>UserOperation（用户操作）</strong>来描述用户希望执行的操作。UserOperation 会先经过专门的基础设施处理，再由智能合约执行。</p>
+<ul><li><strong>UserOperation：</strong>用户请求执行的操作数据。</li><li><strong>Bundler：</strong>收集并提交 UserOperation 的服务。</li><li><strong>EntryPoint：</strong>协调验证与执行流程的核心合约。</li><li><strong>Paymaster：</strong>可按特定规则代付交易费用的可选组件。</li><li><strong>智能账户：</strong>验证并执行用户指令的账户合约。</li></ul></section>
+<section><h2>4. 它如何运作？</h2><p>基于 ERC-4337 的智能账户交易流程简述：</p>
+<ol><li>用户通过钱包创建交易指令。</li><li>钱包生成 UserOperation。</li><li>Bundler 收集待处理的 UserOperation。</li><li>EntryPoint 调用智能账户验证指令。</li><li>验证通过后，交易按照账户规则执行。</li></ol>
+<p>具体技术流程可能因钱包实现和基础设施而异。</p></section>
+<section><h2>5. 什么是社交恢复？</h2><p>社交恢复是一种通过预先指定的可信人员或设备协助恢复钱包访问权限的机制。</p>
+<p>例如，用户可以设置多名 guardian（守护者）。如果主要设备无法使用，守护者可以按照预设规则协助批准恢复流程。</p>
+<p>社交恢复并不意味着他人可以自动控制钱包。批准门槛和恢复规则必须谨慎设计。</p></section>
+<section><h2>6. 账户抽象的优势</h2><ul><li><strong>更易使用：</strong>钱包可以提供更简单的交易流程。</li><li><strong>灵活的安全规则：</strong>账户可以采用自定义交易规则。</li><li><strong>社交恢复：</strong>部分实现支持恢复访问权限。</li><li><strong>Gas 支付选项：</strong>Paymaster 可以提供替代费用支付方式。</li><li><strong>自动化：</strong>账户规则可以帮助管理部分钱包操作。</li></ul></section>
+<section><h2>7. 需要了解的风险</h2><p>账户抽象并不能保证钱包绝对安全，需要注意以下风险：</p>
+<ul><li><strong>智能合约漏洞：</strong>代码错误可能造成资产损失。</li><li><strong>守护者风险：</strong>薄弱的恢复机制可能被滥用。</li><li><strong>服务依赖：</strong>部分功能依赖 Bundler 或 Paymaster。</li><li><strong>网络钓鱼：</strong>用户仍可能被诱骗批准恶意交易。</li><li><strong>复杂性：</strong>复杂的账户规则可能让权限更难理解。</li></ul></section>
+<section><h2>8. 安全使用智能账户的建议</h2><ul><li>选择信誉良好的钱包服务商。</li><li>启用恢复功能前先理解相关规则。</li><li>核对合约地址和交易权限。</li><li>绝不分享助记词或私钥。</li><li>在可用时启用额外安全功能。</li><li>不要批准自己无法理解的交易。</li></ul></section>
+<section><h2>9. 启用智能账户前的检查</h2><p>额外功能可以提升钱包灵活性，但用户需要了解谁能控制账户规则，以及各项功能如何运作。</p>
+<ul><li>检查账户合约地址及其部署网络。</li><li>确认签名者、守护者以及能够修改账户规则的参与方。</li><li>了解可用的交易限额、延迟机制和恢复条件。</li><li>使用 Paymaster 或 Gas 赞助服务时，阅读服务限制、可能产生的费用及数据要求。</li><li>不要认为社交恢复允许服务商绕过预设批准规则恢复账户。</li><li>安全保存恢复信息，并仅依据官方指南以低风险方式测试流程。</li></ul>
+<p>不同智能账户的功能各不相同。请查阅所用钱包的官方文档；ERC-4337 并不代表所有钱包都提供相同功能。</p></section>
+<section><h2>10. 总结</h2><p>账户抽象为打造更灵活、更易用且可按需求定制的 Web3 钱包带来可能。</p>
+<p>通过 ERC-4337 等标准，智能账户可以支持 UserOperation、Bundler、Paymaster 和恢复机制。但安全性仍取决于实现质量、账户设置和用户习惯。</p></section>
+<div class="content-box"><h2>Learn More with LUKI DIGITAL VISION</h2><p>LUKI DIGITAL VISION helps beginners understand blockchain, crypto, digital security, and developments in Web3.</p><p><a href="../index.html">Explore more Web3 articles →</a></p></div>
+<section><h2>Official References</h2><p>Use these primary references to verify terminology and technical details. Implementations may change over time.</p><ul><li><a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">EIP-4337: Account Abstraction Using Alt Mempool</a> — specification for UserOperation, bundlers, EntryPoint, and paymasters.</li><li><a href="https://ethereum.org/developers/docs/accounts/" target="_blank" rel="noopener noreferrer">Ethereum: Accounts</a> — introduction to Ethereum accounts.</li></ul></section>
+<footer><p>© 2026 LUKI DIGITAL VISION. Learn • Explore • Build.</p><p><a href="../about.html">About</a> | <a href="../privacy-policy.html">Privacy Policy</a> | <a href="../disclaimer.html">Disclaimer</a> | <a href="../contact.html">Contact</a></p></footer>
+</main><script src="../assets/web3-global-language.js" defer></script></body></html>
