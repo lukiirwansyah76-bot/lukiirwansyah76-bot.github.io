@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عُقد الأرشيف في البلوك تشين للمبتدئين: المفهوم وآلية العمل والاستخدام | LUKI DIGITAL VISION</title>
+<meta name="description" content="تعرّف على عقدة الأرشيف وآلية عملها والفرق بينها وبين العقدة الكاملة وكيفية تخزين بيانات البلوك تشين التاريخية واستخدامها.">
+<meta name="google-adsense-account" content="ca-pub-3795917704079662">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/ar/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/blockchain-archive-node-untuk-pemula.html">
+<link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/blockchain-archive-node-untuk-pemula.html">
+<style>*{box-sizing:border-box}body{margin:0;padding:20px;background:#07111f;color:#e6f1ff;font-family:Arial,sans-serif;line-height:1.8}.container{max-width:850px;margin:auto}h1,h2,h3{color:#39dcff;line-height:1.4}h1{font-size:30px}h2{margin-top:32px;font-size:23px}a{color:#39dcff}.back{display:inline-block;margin-bottom:20px}.intro,.note{background:#10243a;padding:18px;border-radius:12px;margin:20px 0}.note{border-left:4px solid #39dcff}.comparison{overflow-x:auto;margin:20px 0}table{width:100%;border-collapse:collapse;min-width:520px}th,td{border:1px solid #29445f;padding:12px;text-align:start}th{background:#15334e;color:#39dcff}td{background:#0d1c2d}footer{margin-top:45px;padding-top:20px;border-top:1px solid #29445f;color:#9db2c8;font-size:14px}.archive-node-scope{margin:22px 0;padding:20px;border:1px solid #b77c37;border-top:5px solid #f2bd70;border-radius:16px;background:linear-gradient(145deg,#3b2a19,#292d3b);box-shadow:0 10px 24px rgba(0,0,0,.2)}.archive-node-scope strong{color:#ffdda7;text-transform:uppercase;font-size:12px;letter-spacing:.08em}.archive-node-scope p{margin:8px 0 0;color:#fff0dc}.archive-node-scope a{color:#ffdda7;text-decoration:underline}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FCG528L8HQ');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3795917704079662" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../web3-gold-theme.css">
+</head>
+<body><div class="container">
+<a class="back" href="../index.html">← العودة إلى LUKI DIGITAL VISION</a>
+<h1>عُقد الأرشيف في البلوك تشين للمبتدئين</h1>
+<section class="archive-node-scope" aria-label="محور الدليل: الوصول إلى البيانات التاريخية والحالات السابقة"><strong>محور الدليل: الوصول إلى البيانات التاريخية والحالات السابقة</strong><p>يتناول هذا الدليل الاحتفاظ بالبيانات التاريخية وإمكانية الوصول إلى حالة الشبكة في كتل أو أوقات سابقة. ويشرح متطلبات التخزين واستخدامات التحليل وخدمات البيانات والاختلافات بين تطبيقات شبكات البلوك تشين. لا يركز الدليل على معالجة كل طلبات التطبيقات عبر نقطة RPC؛ لهذا الغرض، راجع <a href="blockchain-rpc-node-untuk-pemula.html">دليل عقدة RPC</a>.</p></section>
+<p><small>دليل تعليمي في Web3 لفهم بنية البلوك تشين التحتية وتخزين البيانات التاريخية.</small></p>
+<div class="intro"><p>تسجل البلوك تشين معاملات يزداد عددها باستمرار مع مرور الوقت. وتُعد هذه البيانات التاريخية مهمة لأغراض متعددة، من البحث إلى تطوير تطبيقات Web3.</p><p>ومن أنواع البنية التحتية المستخدمة للوصول المتعمق إلى هذه البيانات <strong>عقدة الأرشيف (Archive Node)</strong>.</p></div>
+<h2>1. ما عقدة الأرشيف؟</h2>
+<strong>عقدة الأرشيف</strong> هي نوع من عقد البلوك تشين يحتفظ بالبيانات التاريخية بصورة شاملة وفق قدرات وتصميم برنامج العميل المستخدم في الشبكة. وفي شبكات قائمة على الحسابات مثل Ethereum، يمكنها إتاحة الوصول إلى حالات عدد كبير من الكتل السابقة.
+<p>قد تشمل البيانات سجل المعاملات ومعلومات الكتل والتغييرات التي طرأت على حالة الشبكة عبر تاريخ البلوك تشين.</p>
+<p>تكون مفيدة عندما يحتاج التطبيق إلى معلومات تاريخية قد لا تتوفر في إعدادات العقدة العادية.</p>
+<h2>2. لماذا نحتاج إلى عقد الأرشيف؟</h2>
+<p>لا تقتصر البلوك تشين على أحدث المعاملات. فقد يحتاج المطورون والباحثون ومقدمو الخدمات إلى فحص حالة الشبكة في وقت محدد من الماضي.</p>
+<p>ومن الأمثلة معرفة رصيد حساب عند كتلة معينة، وتحليل نشاط عقد ذكي، وبناء خدمات تحليلية اعتماداً على البيانات التاريخية.</p>
+<p>تساعد عقدة الأرشيف على توفير هذه المعلومات دون الحاجة إلى إعادة بناء البيانات التاريخية من مصدر آخر في كل مرة.</p>
+<h2>3. كيف تعمل عقدة الأرشيف؟</h2>
+<ol><li>تزامن عقدة الأرشيف نفسها مع شبكة البلوك تشين.</li><li>تستقبل الكتل والبيانات المطلوبة وفق البروتوكول.</li><li>تعالج البيانات وتتحقق منها وفق قواعد برنامج العميل المستخدم.</li><li>تخزن البيانات التاريخية ومعلومات الحالة لإتاحتها لاحقاً.</li><li>يمكن للتطبيقات طلب قراءة معلومات من كتل سابقة.</li></ol>
+<p>تختلف عملية التخزين وتنسيقات البيانات بحسب شبكة البلوك تشين وبرنامج العقدة.</p>
+<h2>4. الفرق بين عقدة الأرشيف والعقدة الكاملة</h2>
+<p>غالباً ما يُعتقد أن العقدة الكاملة وعقدة الأرشيف شيء واحد، لكن إعدادات التخزين قد تختلف بينهما.</p>
+<div class="comparison"><table><thead><tr><th>الجانب</th><th>العقدة الكاملة</th><th>عقدة الأرشيف</th></tr></thead><tbody><tr><td>التحقق</td><td>تتحقق من البيانات وفق قواعد البروتوكول</td><td>تؤدي أيضاً وظائف العقدة وفق الإعداد والتنفيذ</td></tr><tr><td>البيانات التاريخية</td><td>قد تستخدم تقليم البيانات لتقليل التخزين</td><td>تحتفظ بمجموعة تاريخية أكثر اكتمالاً</td></tr><tr><td>الوصول إلى الحالات القديمة</td><td>قد يقتصر على البيانات التي ما زالت متاحة</td><td>قد تتيح الوصول إلى الحالات التاريخية إذا كان العميل يدعم ذلك</td></tr><tr><td>احتياجات التخزين</td><td>عادة أقل من إعدادات الأرشيف</td><td>عادة أكبر بكثير</td></tr><tr><td>الاستخدام</td><td>التحقق والوصول اليومي إلى الشبكة</td><td>التحليل وطلبات البيانات التاريخية</td></tr></tbody></table></div>
+<div class="note"><strong>ملاحظة مهمة:</strong> تعتمد هذه الاختلافات على بنية شبكة البلوك تشين. ولا تستخدم جميع الشبكات مصطلح عقدة الأرشيف بالتعريف أو الميزات نفسها.</div>
+<h2>5. ما الحالة التاريخية؟</h2>
+<p>الحالة التاريخية هي وضع البلوك تشين عند نقطة زمنية أو كتلة سابقة.</p>
+<p>في الشبكات القائمة على الحسابات، قد تشمل أرصدة الحسابات وقيم التخزين في العقود الذكية ومعلومات أخرى تصف حالة الشبكة عند كتلة معينة.</p>
+<p>يمكن استخدام بيانات الحالة التاريخية لفحص كيفية تغير حالة حساب أو عقد بمرور الوقت.</p>
+<h2>6. فوائد عقد الأرشيف</h2>
+<ul><li><strong>تحليل البلوك تشين:</strong> تساعد الباحثين على دراسة نشاط الشبكة في الماضي.</li><li><strong>تطوير التطبيقات:</strong> توفر بيانات تاريخية لخدمات Web3.</li><li><strong>تدقيق العقود الذكية:</strong> تساعد على فحص نشاط العقود وتغييراتها.</li><li><strong>تحليل الحسابات:</strong> تدعم فحص حالة حساب عند كتلة محددة.</li><li><strong>تحليل البيانات:</strong> توفر معلومات للوحات المعلومات ومنصات التحليل.</li></ul>
+<h2>7. قيود عقد الأرشيف</h2>
+<ul><li>تحتاج إلى سعة تخزين كبيرة.</li><li>قد تكون تكاليف الأجهزة والتشغيل أعلى.</li><li>قد يتطلب التزامن الأولي وقتاً وموارد كبيرة.</li><li>تحتاج إلى صيانة ومراقبة منتظمة.</li><li>لا يحتاج كل المستخدمين إلى هذا المستوى الشامل من الوصول التاريخي.</li></ul>
+<h2>8. من يحتاج إلى عقدة أرشيف؟</h2>
+<p>تكون عقد الأرشيف أكثر ملاءمة عادةً لـ: <ul><li>مطوري التطبيقات التي تستخدم البيانات التاريخية.</li><li>منصات تحليل البلوك تشين.</li><li>الباحثين والمحللين على السلسلة.</li><li>مزودي البنية التحتية وخدمات بيانات Web3.</li><li>الفرق التي تحتاج إلى حالات تاريخية لأغراض تقنية.</li></ul></p>
+<p>لا يحتاج المستخدم العادي الذي يرسل الأصول الرقمية ويستقبلها فقط إلى تشغيل عقدة أرشيف خاصة به في العادة.</p>
+<h2>9. هل تتحقق عقدة الأرشيف من المعاملات؟</h2>
+<p>يمكن لعقدة الأرشيف تنفيذ وظائف التحقق الخاصة بالعقدة وفق تنفيذ العميل وقواعد الشبكة. لكن مصطلح عقدة الأرشيف يصف أساساً قدرة تخزين البيانات التاريخية والوصول إليها، وليس دوراً في الإجماع مثل دور المدقق.</p>
+<p>لذلك، لا تعني عقدة الأرشيف تلقائياً أنها مدقق، ولا تمنح مكافآت التخزين تلقائياً.</p>
+<h2>10. هل عقد الأرشيف متطابقة في جميع شبكات البلوك تشين؟</h2>
+<p>لا. تختلف كل شبكة في بنية التخزين وآلية التزامن وطريقة الوصول إلى البيانات التاريخية.</p>
+<p>تستخدم بعض الشبكات مصطلح الأرشيف للعقد التي تحتفظ بالحالات التاريخية، بينما توفر شبكات أخرى البيانات التاريخية عبر آليات أو خدمات مختلفة.</p>
+<p>قبل تشغيل عقدة أرشيف، راجع الوثائق الرسمية لشبكة البلوك تشين وبرنامج العميل المستخدم.</p>
+<h2>11. الخلاصة</h2>
+<p>تُعد عقدة الأرشيف جزءاً مهماً من البنية التحتية للبلوك تشين عندما تكون هناك حاجة إلى الوصول المتعمق للبيانات التاريخية.</p>
+<p>وبالمقارنة مع العقدة الكاملة التي قد تستخدم تقليم البيانات في بعض الإعدادات، يمكن لعقدة الأرشيف الاحتفاظ بالبيانات التاريخية والحالات السابقة، لكنها تحتاج إلى مساحة تخزين أكبر.</p>
+<p>يساعد فهم عقد الأرشيف على معرفة كيفية تخزين بيانات البلوك تشين والوصول إليها والاستفادة منها في بناء منظومة Web3.</p>
+<div class="note"><strong>Learn Web3 with LUKI DIGITAL VISION.</strong><p>Explore Web3. Connect the Future. Build Opportunities.</p><a href="../index.html">Visit the LUKI DIGITAL VISION homepage →</a></div>
+<footer><p>© 2026 LUKI DIGITAL VISION. Educational content for informational purposes only.</p><p><a href="../about.html">About</a> | <a href="../privacy-policy.html">Privacy Policy</a> | <a href="../disclaimer.html">Disclaimer</a> | <a href="../contact.html">Contact</a> | <a href="../editorial-policy.html">Editorial Policy</a></p><p class="site-policy-links"><a href="../about.html">About Us</a> · <a href="../editorial-policy.html">Editorial Policy</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../contact.html">Contact</a></p></footer>
+</div><script src="/assets/web3-global-language.js" defer></script></body></html>
