@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>초보자를 위한 계정 추상화: ERC-4337, 스마트 계정, 소셜 복구 | LUKI DIGITAL VISION</title>
+<meta name="description" content="Web3 계정 추상화와 스마트 계정, ERC-4337, 소셜 복구의 장점과 위험을 알아봅니다.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/ko/account-abstraction-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/account-abstraction-untuk-pemula.html">
+<style>
+body{margin:0;padding:20px;background:#07111f;color:#e8f1ff;font-family:Arial,sans-serif;line-height:1.85}main{max-width:850px;margin:auto}h1,h2,h3{color:#39dcff;line-height:1.45}a{color:#39dcff}.intro,.content-box{background:#101f33;padding:18px;border-radius:10px;margin:20px 0}section{margin:28px 0}li{margin:8px 0}footer{margin-top:40px;padding-top:20px;border-top:1px solid #29405a;color:#a9bbcf}
+</style>
+</head>
+<body><main>
+<p><a href="../index.html">← LUKI DIGITAL VISION으로 돌아가기</a></p>
+<h1>초보자를 위한 계정 추상화: ERC-4337, 스마트 계정, 소셜 복구</h1>
+<div class="intro">계정 추상화는 Web3 생태계의 중요한 발전 중 하나입니다. 디지털 자산의 보안 원칙을 고려하면서 블록체인 지갑을 더 유연하고 쉽게 사용할 수 있도록 하는 것이 목표입니다.</div>
+<section><h2>1. 계정 추상화란?</h2><p>계정 추상화는 블록체인 계정이 더 유연한 거래 관리 방식을 사용하도록 하는 개념입니다. 거래의 생성, 검증, 실행 방식을 규칙으로 설정할 수 있습니다.</p>
+<p>Ethereum에서는 하나의 개인 키로 직접 서명하는 기존 계정 방식보다 지갑 사용 경험을 개선할 수 있습니다.</p></section>
+<section><h2>2. EOA와 스마트 계정의 차이</h2><p>알아둘 주요 계정 유형은 두 가지입니다.</p>
+<ul><li><strong>EOA(Externally Owned Account):</strong> 개인 키 또는 시드 구문으로 제어되는 계정입니다. 기존 Ethereum 지갑이 이에 해당합니다.</li><li><strong>스마트 계정(Smart Account):</strong> 스마트 계약 코드를 사용해 거래 및 계정 관리 규칙을 정하는 계정입니다.</li></ul>
+<p>구현 방식에 따라 거래 한도, 여러 당사자의 승인, 계정 복구 기능을 지원할 수 있습니다.</p></section>
+<section><h2>3. ERC-4337이란?</h2><p>ERC-4337은 Ethereum 핵심 프로토콜을 직접 변경하지 않고 계정 추상화를 도입하는 Ethereum 표준입니다.</p>
+<p>사용자가 수행하려는 작업을 나타내는 <strong>UserOperation</strong> 객체를 사용합니다. UserOperation은 전용 인프라를 거친 뒤 스마트 계약을 통해 실행됩니다.</p>
+<ul><li><strong>UserOperation:</strong> 사용자가 요청한 작업 데이터.</li><li><strong>Bundler:</strong> UserOperation을 모아 제출하는 서비스.</li><li><strong>EntryPoint:</strong> 검증과 실행을 조정하는 핵심 계약.</li><li><strong>Paymaster:</strong> 정해진 규칙에 따라 거래 수수료를 대신 낼 수 있는 선택적 구성 요소.</li><li><strong>스마트 계정:</strong> 사용자 지시를 검증하고 실행하는 계정 계약.</li></ul></section>
+<section><h2>4. 작동 방식</h2><p>ERC-4337 기반 스마트 계정 거래의 간단한 흐름은 다음과 같습니다.</p>
+<ol><li>사용자가 지갑에서 거래 지시를 만듭니다.</li><li>지갑이 UserOperation을 생성합니다.</li><li>Bundler가 처리할 UserOperation을 모읍니다.</li><li>EntryPoint가 스마트 계정을 호출해 지시를 검증합니다.</li><li>유효하면 계정 규칙에 따라 거래가 실행됩니다.</li></ol>
+<p>실제 기술 흐름은 지갑과 인프라 구현에 따라 달라질 수 있습니다.</p></section>
+<section><h2>5. 소셜 복구란?</h2><p>소셜 복구는 미리 지정한 신뢰할 수 있는 사람이나 기기의 도움으로 지갑 접근 권한을 복원하는 방식입니다.</p>
+<p>예를 들어 여러 guardian(보호자)을 설정할 수 있습니다. 기본 기기에 접근할 수 없게 되면 보호자들이 사전에 정한 규칙에 따라 복구를 승인할 수 있습니다.</p>
+<p>소셜 복구가 다른 사람에게 지갑을 자동으로 넘긴다는 뜻은 아닙니다. 승인 기준과 복구 규칙을 신중하게 설계해야 합니다.</p></section>
+<section><h2>6. 계정 추상화의 장점</h2><ul><li><strong>사용 편의성:</strong> 더 간단한 거래 절차를 제공할 수 있습니다.</li><li><strong>유연한 보안:</strong> 계정별 거래 규칙을 적용할 수 있습니다.</li><li><strong>소셜 복구:</strong> 일부 구현은 접근 권한 복구를 지원합니다.</li><li><strong>가스비 결제 옵션:</strong> Paymaster가 대체 수수료 결제 방식을 제공할 수 있습니다.</li><li><strong>자동화:</strong> 특정 지갑 활동을 규칙으로 관리할 수 있습니다.</li></ul></section>
+<section><h2>7. 이해해야 할 위험</h2><p>계정 추상화가 지갑의 완전한 안전을 보장하지는 않습니다. 다음 위험을 고려해야 합니다.</p>
+<ul><li><strong>스마트 계약 버그:</strong> 코드 오류로 손실이 발생할 수 있습니다.</li><li><strong>보호자 위험:</strong> 취약한 복구 설정이 악용될 수 있습니다.</li><li><strong>서비스 의존성:</strong> 일부 기능은 Bundler 또는 Paymaster에 의존합니다.</li><li><strong>피싱:</strong> 악성 거래를 승인하도록 속을 수 있습니다.</li><li><strong>복잡성:</strong> 복잡한 계정 규칙은 권한 이해를 어렵게 할 수 있습니다.</li></ul></section>
+<section><h2>8. 스마트 계정을 안전하게 사용하는 방법</h2><ul><li>평판이 좋은 제공업체의 지갑을 선택하세요.</li><li>복구 기능을 켜기 전에 규칙을 이해하세요.</li><li>계약 주소와 거래 권한을 확인하세요.</li><li>시드 구문이나 개인 키를 절대 공유하지 마세요.</li><li>가능하다면 추가 보안 기능을 사용하세요.</li><li>이해하지 못한 거래는 승인하지 마세요.</li></ul></section>
+<section><h2>9. 스마트 계정 활성화 전 확인 사항</h2><p>추가 기능은 지갑을 더 유연하게 만들 수 있지만, 누가 계정 규칙을 제어하는지와 각 기능의 작동 방식을 이해해야 합니다.</p>
+<ul><li>계정 계약 주소와 배포된 네트워크를 확인하세요.</li><li>서명자, guardian, 계정 규칙 변경 권한자를 확인하세요.</li><li>제공되는 거래 한도, 지연 시간, 복구 조건을 이해하세요.</li><li>Paymaster나 가스 후원을 이용한다면 서비스 한도, 발생 가능한 비용, 요청 데이터를 확인하세요.</li><li>소셜 복구가 사전 승인 규칙 없이 계정을 복구해 준다고 생각하지 마세요.</li><li>복구 정보를 안전하게 보관하고 공식 안내에 따라 낮은 위험으로 절차를 시험하세요.</li></ul>
+<p>기능은 스마트 계정 구현마다 다릅니다. ERC-4337을 사용한다고 해서 모든 지갑이 같은 기능을 제공하는 것은 아닙니다.</p></section>
+<section><h2>10. 결론</h2><p>계정 추상화는 더 유연하고 사용하기 쉬우며 사용자 요구에 맞게 조정할 수 있는 Web3 지갑의 가능성을 넓힙니다.</p>
+<p>ERC-4337 같은 표준을 통해 스마트 계정은 UserOperation, Bundler, Paymaster, 복구 메커니즘을 지원할 수 있습니다. 하지만 보안은 구현 품질, 계정 설정, 사용 습관에 달려 있습니다.</p></section>
+<div class="content-box"><h2>Learn More with LUKI DIGITAL VISION</h2><p>LUKI DIGITAL VISION helps beginners understand blockchain, crypto, digital security, and developments in Web3.</p><p><a href="../index.html">Explore more Web3 articles →</a></p></div>
+<section><h2>Official References</h2><p>Use these primary references to verify terminology and technical details. Implementations may change over time.</p><ul><li><a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">EIP-4337: Account Abstraction Using Alt Mempool</a> — specification for UserOperation, bundlers, EntryPoint, and paymasters.</li><li><a href="https://ethereum.org/developers/docs/accounts/" target="_blank" rel="noopener noreferrer">Ethereum: Accounts</a> — introduction to Ethereum accounts.</li></ul></section>
+<footer><p>© 2026 LUKI DIGITAL VISION. Learn • Explore • Build.</p><p><a href="../about.html">About</a> | <a href="../privacy-policy.html">Privacy Policy</a> | <a href="../disclaimer.html">Disclaimer</a> | <a href="../contact.html">Contact</a></p></footer>
+</main><script src="../assets/web3-global-language.js" defer></script></body></html>
