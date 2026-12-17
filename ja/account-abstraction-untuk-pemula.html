@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初心者向けアカウント抽象化：ERC-4337、スマートアカウント、ソーシャルリカバリー | LUKI DIGITAL VISION</title>
+<meta name="description" content="Web3のアカウント抽象化、スマートアカウント、ERC-4337、ソーシャルリカバリーの利点とリスクを解説します。">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/ja/account-abstraction-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/account-abstraction-untuk-pemula.html">
+<style>
+body{margin:0;padding:20px;background:#07111f;color:#e8f1ff;font-family:Arial,sans-serif;line-height:1.85}main{max-width:850px;margin:auto}h1,h2,h3{color:#39dcff;line-height:1.45}a{color:#39dcff}.intro,.content-box{background:#101f33;padding:18px;border-radius:10px;margin:20px 0}section{margin:28px 0}li{margin:8px 0}footer{margin-top:40px;padding-top:20px;border-top:1px solid #29405a;color:#a9bbcf}
+</style>
+</head>
+<body><main>
+<p><a href="../index.html">← LUKI DIGITAL VISIONに戻る</a></p>
+<h1>初心者向けアカウント抽象化：ERC-4337、スマートアカウント、ソーシャルリカバリー</h1>
+<div class="intro">アカウント抽象化はWeb3における重要な発展の一つです。デジタル資産の安全性を考慮しながら、ブロックチェーンウォレットをより柔軟で使いやすくすることを目指します。</div>
+<section><h2>1. アカウント抽象化とは？</h2><p>アカウント抽象化とは、ブロックチェーンアカウントに柔軟なトランザクション管理の仕組みを持たせる考え方です。取引の作成、検証、実行方法をルールとして設定できます。</p>
+<p>Ethereumでは、単一の秘密鍵による直接署名に依存する従来型アカウントと比べ、ウォレットの利用体験を改善できます。</p></section>
+<section><h2>2. EOAとスマートアカウントの違い</h2><p>理解しておきたいアカウントは主に二種類です。</p>
+<ul><li><strong>EOA（Externally Owned Account）：</strong>秘密鍵またはシードフレーズで管理されるアカウント。従来のEthereumウォレットが例です。</li><li><strong>スマートアカウント：</strong>スマートコントラクトのコードで取引やアカウント管理のルールを設定するアカウント。</li></ul>
+<p>実装によっては、取引上限、複数人の承認、アクセス復旧などに対応できます。</p></section>
+<section><h2>3. ERC-4337とは？</h2><p>ERC-4337は、Ethereumのコアプロトコルを直接変更せずにアカウント抽象化を実現するEthereum標準です。</p>
+<p><strong>UserOperation</strong>という、ユーザーが実行したい操作を表すデータを使用します。UserOperationは専用のインフラを経由し、スマートコントラクトによって実行されます。</p>
+<ul><li><strong>UserOperation：</strong>ユーザーが要求する操作データ。</li><li><strong>Bundler：</strong>UserOperationを集めて送信するサービス。</li><li><strong>EntryPoint：</strong>検証と実行を調整する中心的なコントラクト。</li><li><strong>Paymaster：</strong>一定のルールに従って手数料を負担できる任意の構成要素。</li><li><strong>スマートアカウント：</strong>ユーザーの指示を検証し実行するアカウントコントラクト。</li></ul></section>
+<section><h2>4. どのように動作する？</h2><p>ERC-4337を利用するスマートアカウントの簡単な流れ：</p>
+<ol><li>ユーザーがウォレットで取引指示を作成します。</li><li>ウォレットがUserOperationを生成します。</li><li>Bundlerが処理対象のUserOperationを集めます。</li><li>EntryPointがスマートアカウントを呼び出して指示を検証します。</li><li>有効であれば、アカウントのルールに従って取引が実行されます。</li></ol>
+<p>具体的な技術フローはウォレットやインフラの実装によって異なります。</p></section>
+<section><h2>5. ソーシャルリカバリーとは？</h2><p>ソーシャルリカバリーは、事前に指定した信頼できる人やデバイスの協力によってウォレットへのアクセスを復旧する仕組みです。</p>
+<p>例えば複数のguardian（ガーディアン）を設定できます。メイン端末にアクセスできなくなった場合、事前ルールに従ってガーディアンが復旧を承認します。</p>
+<p>他人が自動的にウォレットを支配できるという意味ではありません。承認条件と復旧ルールを慎重に設計する必要があります。</p></section>
+<section><h2>6. アカウント抽象化の利点</h2><ul><li><strong>使いやすさ：</strong>取引手順を簡単にできる。</li><li><strong>柔軟なセキュリティ：</strong>独自の取引ルールを設定できる。</li><li><strong>ソーシャルリカバリー：</strong>実装によってアクセス復旧に対応する。</li><li><strong>Gas支払いの選択肢：</strong>Paymasterで別の手数料支払い方式を提供できる。</li><li><strong>自動化：</strong>一定のウォレット操作をルール化できる。</li></ul></section>
+<section><h2>7. 理解しておくべきリスク</h2><p>アカウント抽象化はウォレットの完全な安全を保証するものではありません。次のリスクに注意してください。</p>
+<ul><li><strong>スマートコントラクトのバグ：</strong>コードの不具合が損失につながる可能性があります。</li><li><strong>ガーディアンのリスク：</strong>弱い復旧設計が悪用される可能性があります。</li><li><strong>サービスへの依存：</strong>一部機能はBundlerやPaymasterに依存します。</li><li><strong>フィッシング：</strong>悪意ある取引を承認させられる可能性があります。</li><li><strong>複雑さ：</strong>複雑なルールは権限の理解を難しくします。</li></ul></section>
+<section><h2>8. スマートアカウントを安全に使うためのヒント</h2><ul><li>信頼できる提供元のウォレットを選びましょう。</li><li>復旧機能を有効にする前にルールを理解しましょう。</li><li>コントラクトアドレスと取引権限を確認しましょう。</li><li>シードフレーズや秘密鍵を決して共有しないでください。</li><li>利用可能なら追加のセキュリティ機能を使いましょう。</li><li>理解できない取引を承認しないでください。</li></ul></section>
+<section><h2>9. 有効化前の確認事項</h2><p>追加機能によってウォレットは柔軟になりますが、誰がアカウントのルールを管理し、各機能がどう動くかを理解することが重要です。</p>
+<ul><li>アカウントコントラクトのアドレスと展開先ネットワークを確認する。</li><li>署名者、ガーディアン、ルール変更権限を持つ人を確認する。</li><li>利用可能な取引上限、待機期間、復旧条件を理解する。</li><li>PaymasterやGasスポンサーを使う場合、サービス制限、追加費用、要求データを確認する。</li><li>ソーシャルリカバリーが事前の承認ルールを省略できると考えない。</li><li>復旧情報を安全に保管し、公式手順に従って低リスクでテストする。</li></ul>
+<p>機能はスマートアカウントの実装ごとに異なります。ERC-4337対応でも、すべてのウォレットが同じ機能を提供するわけではありません。</p></section>
+<section><h2>10. まとめ</h2><p>アカウント抽象化は、より柔軟で使いやすく、利用者のニーズに合わせられるWeb3ウォレットの可能性を広げます。</p>
+<p>ERC-4337などの標準により、スマートアカウントはUserOperation、Bundler、Paymaster、復旧機能をサポートできます。ただし安全性は実装、設定、利用者の習慣に左右されます。</p></section>
+<div class="content-box"><h2>Learn More with LUKI DIGITAL VISION</h2><p>LUKI DIGITAL VISION helps beginners understand blockchain, crypto, digital security, and developments in Web3.</p><p><a href="../index.html">Explore more Web3 articles →</a></p></div>
+<section><h2>Official References</h2><p>Use these primary references to verify terminology and technical details. Implementations may change over time.</p><ul><li><a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">EIP-4337: Account Abstraction Using Alt Mempool</a> — specification for UserOperation, bundlers, EntryPoint, and paymasters.</li><li><a href="https://ethereum.org/developers/docs/accounts/" target="_blank" rel="noopener noreferrer">Ethereum: Accounts</a> — introduction to Ethereum accounts.</li></ul></section>
+<footer><p>© 2026 LUKI DIGITAL VISION. Learn • Explore • Build.</p><p><a href="../about.html">About</a> | <a href="../privacy-policy.html">Privacy Policy</a> | <a href="../disclaimer.html">Disclaimer</a> | <a href="../contact.html">Contact</a></p></footer>
+</main><script src="../assets/web3-global-language.js" defer></script></body></html>
