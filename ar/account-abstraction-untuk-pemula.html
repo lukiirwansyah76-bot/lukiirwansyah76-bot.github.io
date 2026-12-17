@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تجريد الحسابات للمبتدئين: ERC-4337 والحسابات الذكية والاسترداد الاجتماعي | LUKI DIGITAL VISION</title>
+<meta name="description" content="تعرّف على تجريد الحسابات في Web3 والحسابات الذكية وERC-4337 والاسترداد الاجتماعي وفوائدها ومخاطرها.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/ar/account-abstraction-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/account-abstraction-untuk-pemula.html">
+  <link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/account-abstraction-untuk-pemula.html">
+<style>
+body{margin:0;padding:20px;background:#07111f;color:#e8f1ff;font-family:Arial,sans-serif;line-height:1.85}main{max-width:850px;margin:auto}h1,h2,h3{color:#39dcff;line-height:1.45}a{color:#39dcff}.intro,.content-box{background:#101f33;padding:18px;border-radius:10px;margin:20px 0}section{margin:28px 0}li{margin:8px 0}footer{margin-top:40px;padding-top:20px;border-top:1px solid #29405a;color:#a9bbcf}
+</style>
+</head>
+<body><main>
+<p><a href="../index.html">← العودة إلى LUKI DIGITAL VISION</a></p>
+<h1>تجريد الحسابات للمبتدئين: ERC-4337 والحسابات الذكية والاسترداد الاجتماعي</h1>
+<div class="intro">يُعد تجريد الحسابات من التطورات المهمة في منظومة Web3. ويهدف إلى جعل محافظ البلوك تشين أكثر مرونة وسهولة في الاستخدام، مع مراعاة مبادئ حماية الأصول الرقمية.</div>
+<section><h2>1. ما المقصود بتجريد الحسابات؟</h2><p>تجريد الحسابات مفهوم يتيح لحسابات البلوك تشين استخدام آليات أكثر مرونة لإدارة المعاملات. ويمكن للمستخدم تحديد قواعد لكيفية إنشاء المعاملات والتحقق منها وتنفيذها.</p>
+<p>في Ethereum، يساعد ذلك على تحسين تجربة المحفظة مقارنة بالحسابات التقليدية التي تعتمد على توقيع مباشر بمفتاح خاص واحد.</p></section>
+<section><h2>2. الفرق بين EOA والحساب الذكي</h2><p>هناك نوعان أساسيان ينبغي معرفتهما:</p>
+<ul><li><strong>EOA (حساب مملوك خارجياً):</strong> يتحكم فيه مفتاح خاص أو عبارة استرداد، مثل محفظة Ethereum التقليدية.</li><li><strong>الحساب الذكي (Smart Account):</strong> يستخدم شيفرة العقد الذكي لتحديد قواعد المعاملات وإدارة الحساب.</li></ul>
+<p>بحسب طريقة التنفيذ، قد يدعم الحساب حدوداً للإنفاق وموافقات متعددة الأطراف واستعادة الوصول.</p></section>
+<section><h2>3. ما هو ERC-4337؟</h2><p>ERC-4337 معيار في Ethereum يقدم تجريد الحسابات دون الحاجة إلى تعديل مباشر في البروتوكول الأساسي للشبكة.</p>
+<p>يستخدم المعيار كائناً يسمى <strong>UserOperation</strong> لوصف الإجراء الذي يريد المستخدم تنفيذه. وتمر هذه العمليات عبر بنية تحتية مخصصة قبل تنفيذها بواسطة عقد ذكي.</p>
+<ul><li><strong>UserOperation:</strong> بيانات الإجراء الذي يطلبه المستخدم.</li><li><strong>Bundler:</strong> خدمة تجمع عمليات UserOperation وترسلها للمعالجة.</li><li><strong>EntryPoint:</strong> العقد الرئيسي الذي ينسق التحقق والتنفيذ.</li><li><strong>Paymaster:</strong> مكوّن اختياري قد يدفع رسوم المعاملة وفق قواعد محددة.</li><li><strong>الحساب الذكي:</strong> عقد الحساب الذي يتحقق من تعليمات المستخدم وينفذها.</li></ul></section>
+<section><h2>4. كيف تعمل الآلية؟</h2><p>فيما يلي مسار مبسط لمعاملة باستخدام حساب ذكي قائم على ERC-4337:</p>
+<ol><li>ينشئ المستخدم تعليمات المعاملة داخل المحفظة.</li><li>تنشئ المحفظة عملية UserOperation.</li><li>تجمع خدمة Bundler العمليات المطلوب معالجتها.</li><li>يستدعي EntryPoint الحساب الذكي للتحقق من التعليمات.</li><li>إذا كانت صحيحة، تُنفذ المعاملة وفق قواعد الحساب.</li></ol>
+<p>قد يختلف المسار التقني بحسب تنفيذ المحفظة والبنية التحتية المستخدمة.</p></section>
+<section><h2>5. ما هو الاسترداد الاجتماعي؟</h2><p>الاسترداد الاجتماعي آلية لاستعادة الوصول إلى المحفظة بمساعدة أشخاص أو أجهزة موثوقة يحددها المستخدم مسبقاً.</p>
+<p>على سبيل المثال، يمكن للمستخدم تعيين عدة أوصياء (Guardians). وإذا تعذر الوصول إلى الجهاز الأساسي، يمكنهم المساعدة في الموافقة على عملية الاسترداد وفق القواعد المحددة مسبقاً.</p>
+<p>لا يعني الاسترداد الاجتماعي أن الآخرين يستطيعون التحكم في المحفظة تلقائياً. يجب تصميم شروط الموافقة وقواعد الاسترداد بعناية.</p></section>
+<section><h2>6. فوائد تجريد الحسابات</h2><ul><li><strong>سهولة الاستخدام:</strong> يمكن تبسيط خطوات المعاملات.</li><li><strong>مرونة الأمان:</strong> يمكن تطبيق قواعد مخصصة للمعاملات.</li><li><strong>الاسترداد الاجتماعي:</strong> تدعم بعض التطبيقات استعادة الوصول.</li><li><strong>خيارات دفع الغاز:</strong> قد يتيح Paymaster طرقاً بديلة لدفع الرسوم.</li><li><strong>الأتمتة:</strong> تساعد القواعد على إدارة بعض أنشطة المحفظة.</li></ul></section>
+<section><h2>7. مخاطر ينبغي فهمها</h2><p>لا يضمن تجريد الحسابات أن تصبح المحفظة آمنة تماماً. ومن المخاطر التي يجب الانتباه إليها:</p>
+<ul><li><strong>أخطاء العقود الذكية:</strong> قد تؤدي أخطاء الشيفرة إلى خسائر.</li><li><strong>مخاطر الأوصياء:</strong> قد يُساء استخدام آلية استرداد ضعيفة.</li><li><strong>الاعتماد على الخدمات:</strong> تعتمد بعض الميزات على Bundler أو Paymaster.</li><li><strong>التصيد الاحتيالي:</strong> قد يُخدع المستخدم للموافقة على معاملات ضارة.</li><li><strong>التعقيد:</strong> قد تجعل قواعد الحساب المعقدة فهم الصلاحيات أكثر صعوبة.</li></ul></section>
+<section><h2>8. نصائح لاستخدام الحساب الذكي بأمان</h2><ul><li>اختر محفظة من مزود يتمتع بسمعة جيدة.</li><li>افهم قواعد الاسترداد قبل تفعيلها.</li><li>تحقق من عناوين العقود وصلاحيات المعاملات.</li><li>لا تشارك عبارة الاسترداد أو المفتاح الخاص أبداً.</li><li>استخدم ميزات الأمان الإضافية عند توفرها.</li><li>لا توافق على معاملات لا تفهمها.</li></ul></section>
+<section><h2>9. ما الذي يجب فحصه قبل تفعيل الحساب الذكي؟</h2><p>قد تجعل الميزات الإضافية المحفظة أكثر مرونة، لكن ينبغي فهم من يتحكم في قواعد الحساب وكيف تعمل كل ميزة.</p>
+<ul><li>تحقق من عنوان عقد الحساب والشبكة التي نُشر عليها.</li><li>حدد الموقّعين والأوصياء والأطراف التي يمكنها تغيير قواعد الحساب.</li><li>افهم حدود المعاملات وفترات الانتظار وشروط الاسترداد إن توفرت.</li><li>عند استخدام Paymaster أو رعاية رسوم الغاز، راجع حدود الخدمة والتكاليف المحتملة والبيانات المطلوبة.</li><li>لا تفترض أن الاسترداد الاجتماعي يسمح لمزود الخدمة باستعادة الحساب دون الموافقات المحددة.</li><li>احفظ معلومات الاسترداد بأمان واختبر الإجراءات بمخاطر منخفضة ووفق الإرشادات الرسمية.</li></ul>
+<p>تختلف الميزات بين تطبيقات الحسابات الذكية. راجع الوثائق الرسمية للمحفظة؛ فدعم ERC-4337 لا يعني أن جميع المحافظ تقدم الميزات نفسها.</p></section>
+<section><h2>10. الخلاصة</h2><p>يفتح تجريد الحسابات المجال أمام محافظ Web3 أكثر مرونة وسهولة وقدرة على التكيف مع احتياجات المستخدمين.</p>
+<p>تتيح معايير مثل ERC-4337 للحسابات الذكية دعم UserOperation وBundler وPaymaster وآليات الاسترداد. ومع ذلك، تظل السلامة مرتبطة بجودة التنفيذ وإعدادات الحساب وسلوك المستخدم.</p></section>
+<div class="content-box"><h2>Learn More with LUKI DIGITAL VISION</h2><p>LUKI DIGITAL VISION helps beginners understand blockchain, crypto, digital security, and developments in Web3.</p><p><a href="../index.html">Explore more Web3 articles →</a></p></div>
+<section><h2>Official References</h2><p>Use these primary references to verify terminology and technical details. Implementations may change over time.</p><ul><li><a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">EIP-4337: Account Abstraction Using Alt Mempool</a> — specification for UserOperation, bundlers, EntryPoint, and paymasters.</li><li><a href="https://ethereum.org/developers/docs/accounts/" target="_blank" rel="noopener noreferrer">Ethereum: Accounts</a> — introduction to Ethereum accounts.</li></ul></section>
+<footer><p>© 2026 LUKI DIGITAL VISION. Learn • Explore • Build.</p><p><a href="../about.html">About</a> | <a href="../privacy-policy.html">Privacy Policy</a> | <a href="../disclaimer.html">Disclaimer</a> | <a href="../contact.html">Contact</a></p></footer>
+</main><script src="../assets/web3-global-language.js" defer></script></body></html>
