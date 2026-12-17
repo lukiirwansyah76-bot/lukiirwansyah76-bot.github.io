@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>区块链共识层入门：验证者、最终性与执行层 | LUKI DIGITAL VISION</title><meta name="description" content="了解区块链共识层如何协调验证者、区块共识、最终性，以及它与执行层的关系。"><meta name="google-adsense-account" content="ca-pub-3795917704079662"><link rel="canonical" href="https://lukiirwansyah76-bot.github.io/zh-CN/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/en/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lukiirwansyah76-bot.github.io/zh-CN/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="ja" href="https://lukiirwansyah76-bot.github.io/ja/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="ko" href="https://lukiirwansyah76-bot.github.io/ko/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="es" href="https://lukiirwansyah76-bot.github.io/es/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lukiirwansyah76-bot.github.io/pt-BR/blockchain-consensus-layer-untuk-pemula.html">
+<link rel="alternate" hreflang="ar" href="https://lukiirwansyah76-bot.github.io/ar/blockchain-consensus-layer-untuk-pemula.html">
+<style>body{margin:0;padding:20px;background:#07111f;color:#e8f1ff;font-family:Arial,sans-serif;line-height:1.8}.container{max-width:850px;margin:30px auto}.content{background:#101e30;padding:25px;border-radius:12px}h1,h2,h3{color:#39dcff;line-height:1.4}a{color:#39dcff;text-decoration:none}a:hover{text-decoration:underline}.back{display:inline-block;margin-bottom:20px}footer{margin-top:35px;padding-top:20px;border-top:1px solid #26384d;color:#9aacc2;text-align:center;font-size:14px}.scope{margin:18px 0;padding:16px 18px;border-left:5px solid #39dcff;background:#142b40;border-radius:10px;color:#e8f1ff}.scope strong{display:block;margin-bottom:6px;color:#8deeff}</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-FCG528L8HQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FCG528L8HQ');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3795917704079662" crossorigin="anonymous"></script><link rel="stylesheet" href="../web3-gold-theme.css"></head><body><main class="container"><a class="back" href="../index.html">← 返回首页</a><article class="content"><h1>区块链共识层入门</h1><aside class="scope"><strong>指南重点：共识层</strong><p>本指南介绍负责协调网络共识的协议层，包括验证者、最终性和共识规则。它不同于负责执行交易和处理状态变化的执行层。</p><p>另请阅读：<a href="blockchain-execution-layer-untuk-pemula.html">Execution Layer（执行层）</a>，了解互补视角。</p></aside><p>本文聚焦于<strong>共识层在协议架构中的作用</strong>：验证者如何协调、区块如何提出和确认，以及记录何时被视为最终确定。这不同于 Proof of Work 和 Proof of Stake 等共识算法类型的概述。有关这些机制的基础知识，请阅读<a href="blockchain-consensus-mechanism-untuk-pemula.html">共识机制指南</a>。</p>
+<p>区块链是一种分布式系统，允许多台计算机共同存储和验证数据。为了让整个网络保持一致的记录，需要一种称为共识的机制。</p>
+<p>在区块链架构中，这项功能通常由一个称为<strong>Consensus Layer（共识层）</strong>的组件承担。</p>
+<h2>1. 什么是共识层？</h2><p>共识层是区块链协议的组成部分，负责规定网络参与者如何就状态以及已接受区块的顺序达成一致。</p>
+<p>即使网络中的计算机不由同一个中心机构管理，共识层也能帮助网络确定哪些区块属于被认可的链。</p>
+<h2>2. 为什么区块链需要共识？</h2><p>在去中心化网络中，许多节点可能同时收到交易信息。如果没有共同规则，不同节点对交易或区块顺序的看法可能不同。</p>
+<p>共识机制帮助网络参与者依据协议规则，就有效的区块链历史达成一致。</p>
+<h2>3. 共识层如何工作？</h2><p>不同区块链的工作流程各异，但通常包括以下阶段：</p>
+<ol><li><strong>收集交易：</strong>交易被广播到网络并等待处理。</li><li><strong>提出区块：</strong>符合协议要求的参与者可以提出新区块。</li><li><strong>检查区块：</strong>节点检查区块及其内容是否符合网络规则。</li><li><strong>达成共识：</strong>参与者按照共识机制确定接受哪个区块。</li><li><strong>更新链：</strong>被接受的区块按照协议最终性规则成为区块链历史的一部分。</li></ol>
+<h2>4. 共识机制的类型</h2><p>区块链使用不同机制来达成共识。两种广为人知的方法是：</p>
+<h3>工作量证明（PoW）</h3><p>工作量证明使用计算工作来帮助确定谁有资格提出区块。矿工按照协议规则竞争解决计算挑战。</p><p>比特币是采用工作量证明的区块链示例。</p><h3>权益证明（PoS）</h3><p>权益证明涉及按照协议要求锁定资产或质押资产的验证者。验证者参与区块的提出和确认。</p><p>以太坊自 2022 年共识机制转换后采用权益证明。</p>
+<h2>5. 共识层与执行层</h2><p>共识层与执行层的功能不同，但相互配合。</p>
+<ul><li><strong>执行层：</strong>执行交易和智能合约，并计算状态变化。</li><li><strong>共识层：</strong>协调网络对区块及区块链历史顺序的共识。</li></ul>
+<p>在以太坊中，执行客户端与共识客户端之间的交互体现了这种职责分离。两者共同处理网络状态并就其达成一致。</p>
+<h2>6. 区块链中的共识层示例</h2><ul><li><strong>比特币：</strong>使用工作量证明来保障新区块添加过程。</li><li><strong>以太坊：</strong>使用权益证明，由验证者提出并确认区块。</li><li><strong>Solana：</strong>在协议设计中结合权益证明与历史证明（Proof of History）。</li></ul>
+<p>每个网络都有不同的规则、设计和技术方案。并非所有区块链都会将共识层称为一个独立的层。</p>
+<h2>7. 什么是最终性？</h2><p>最终性是指根据协议规则，某个区块或交易通常被认为不可逆转的状态。</p>
+<p>一些区块链具有概率性最终性，另一些则采用更明确的最终性机制。因此，最终性所需时间及其确定程度可能不同。</p>
+<h2>8. 共识层的优势</h2><ul><li>帮助节点在没有中心管理者的情况下达成共识。</li><li>维护交易历史的一致性。</li><li>按照协议设计支持网络安全。</li><li>降低接受无效区块的风险。</li><li>为协调分布式网络参与者提供基础。</li></ul>
+<h2>9. 共识层面临的挑战</h2><ul><li><strong>可扩展性：</strong>保持网络处理大量活动的能力。</li><li><strong>去中心化：</strong>避免控制权集中在少数参与者手中。</li><li><strong>安全性：</strong>应对攻击和参与者的不良行为。</li><li><strong>效率：</strong>平衡资源需求、速度与安全。</li><li><strong>复杂性：</strong>设计既安全又便于众多参与者运行的共识规则。</li></ul>
+<h2>10. 总结</h2><p>共识层是区块链架构的重要组成部分，帮助网络参与者就区块和交易历史达成一致。</p>
+<p>理解工作量证明、权益证明、最终性，以及共识层与执行层之间的关系，有助于初学者认识区块链如何维护网络的一致性与安全性。</p>
+<h2>11. 进一步学习 Web3</h2><p>欢迎在 LUKI DIGITAL VISION 探索更多区块链、加密货币和 Web3 技术指南。</p>
+<a href="../index.html">访问 LUKI DIGITAL VISION 首页 →</a><h2>进一步学习 Web3</h2><p>欢迎在 LUKI DIGITAL VISION 探索更多区块链、加密货币和 Web3 技术指南。</p><p><a href="../index.html">访问 LUKI DIGITAL VISION 首页 →</a></p><h2>技术参考</h2><p>技术参考：<a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/" target="_blank" rel="noopener noreferrer">以太坊共识机制</a>和<a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/" target="_blank" rel="noopener noreferrer">以太坊权益证明</a>。协议细节可能变化，请查阅对应网络和客户端版本的文档。</p></article><footer><p>© 2026 LUKI DIGITAL VISION. Explore Web3. Connect the Future. Build Opportunities.</p><p>Educational content for informational purposes only; not investment advice.</p><p><a href="../about.html">About</a> · <a href="../editorial-policy.html">Editorial Policy</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../contact.html">Contact</a></p></footer></main><script src="/assets/web3-global-language.js" defer></script></body></html>
