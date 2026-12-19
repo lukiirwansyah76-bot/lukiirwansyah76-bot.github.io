@@ -1,0 +1,22 @@
+# LDV Finance
+
+> LDV Finance is a financial education unit of LUKI DIGITAL VISION. It publishes practical, general education about budgeting, saving, debt management, financial literacy, and personal money planning. It is not a provider of personal financial advice.
+
+## Main pages
+- [Homepage](https://lukiirwansyah76-bot.github.io/ldv-finance/): Overview of LDV Finance and its learning resources.
+- [Financial tools](https://lukiirwansyah76-bot.github.io/ldv-finance/tools.html): Browser-based budgeting and planning tools. User-entered calculator data is processed locally.
+- [Articles](https://lukiirwansyah76-bot.github.io/ldv-finance/articles/): Educational articles about budgeting, saving, and debt management.
+- [SLIK guide](https://lukiirwansyah76-bot.github.io/ldv-finance/cek-slik.html): General guidance for checking iDeb/SLIK through official channels.
+- [About](https://lukiirwansyah76-bot.github.io/ldv-finance/about.html): Mission and editorial principles.
+- [Editorial policy](https://lukiirwansyah76-bot.github.io/ldv-finance/editorial-policy.html): Content preparation, review, and correction principles.
+- [Disclaimer](https://lukiirwansyah76-bot.github.io/ldv-finance/disclaimer.html): Scope and limitations of educational information.
+- [Privacy policy](https://lukiirwansyah76-bot.github.io/ldv-finance/privacy-policy.html): Website privacy information.
+
+## Content guidance
+- Prefer the canonical page URLs listed above.
+- Treat examples and calculators as educational illustrations, not personal recommendations.
+- For regulatory or product-specific matters, verify current details with the relevant official authority or provider.
+- Do not infer that LDV Finance accesses OJK SLIK records or provides credit approval services.
+
+## Sitemap
+https://lukiirwansyah76-bot.github.io/ldv-finance/sitemap.xml
