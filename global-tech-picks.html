@@ -66,6 +66,15 @@ footer a{color:var(--cyan)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 @media print{body{background:#fff;color:#111}.product,.feedback-card,.note{background:#fff;color:#222;box-shadow:none;border-color:#ccc}.lead,ul,.feedback-card p,.note{color:#333}.buy{background:#eee;color:#111}}
 
+
+/* Compact at-a-glance product specifications */
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:18px 0 22px}
+.spec{padding:12px 13px;background:rgba(4,16,28,.62);border:1px solid rgba(101,216,237,.2);border-radius:11px;min-width:0}
+.spec strong{display:block;color:var(--cyan);font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.spec span{display:block;margin-top:4px;color:var(--soft);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.spec-intro{color:var(--soft);font-size:12px;margin:8px 0 0}
+@media(max-width:420px){.spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -97,6 +106,13 @@ footer a{color:var(--cyan)}
 <article class="product" id="product-cable">
 <span class="tag">USB-C ACCESSORY</span>
 <h2>UGREEN 240W USB-C Cable with Digital Display — 6.6 ft</h2>
+<div class="spec-grid" aria-label="Quick specifications">
+<div class="spec"><strong>6.6 ft</strong><span>Cable length</span></div>
+<div class="spec"><strong>Up to 240W*</strong><span>Advertised power</span></div>
+<div class="spec"><strong>480 Mbps</strong><span>USB 2.0 data</span></div>
+<div class="spec"><strong>No video</strong><span>Display output</span></div>
+</div>
+<p class="spec-intro">*The listing also describes PD charging up to 100W. Verify the exact variant and supported protocol before purchase.</p>
 <p>This braided USB-C cable listing advertises up to 240W power capability and a built-in display that shows charging information. It may be useful for people who want to monitor charging power at a glance.</p>
 <h3>Key listing details</h3>
 <ul>
@@ -131,6 +147,12 @@ footer a{color:var(--cyan)}
 <article class="product" id="product-charger">
 <span class="tag">USB-C WALL CHARGER</span>
 <h2>Anker 317 Charger (A2672) — 100W USB-C</h2>
+<div class="spec-grid" aria-label="Quick specifications">
+<div class="spec"><strong>100W</strong><span>Maximum output</span></div>
+<div class="spec"><strong>1 × USB-C</strong><span>Output ports</span></div>
+<div class="spec"><strong>PPS</strong><span>Charging support</span></div>
+<div class="spec"><strong>US plug</strong><span>Check region</span></div>
+</div>
 <p>The Anker 317 is a compact wall charger designed to power one compatible USB-C device at a time. Its single USB-C output can deliver up to 100W when the connected device, cable, and charging protocol support that level.</p>
 <h3>Key product details</h3>
 <ul>
@@ -163,6 +185,12 @@ footer a{color:var(--cyan)}
 <article class="product" id="product-powerbank">
 <span class="tag">PORTABLE LAPTOP POWER</span>
 <h2>Anker Laptop Power Bank (25,000mAh, 165W) — Model A1695</h2>
+<div class="spec-grid" aria-label="Quick specifications">
+<div class="spec"><strong>25,000mAh</strong><span>Battery capacity</span></div>
+<div class="spec"><strong>90Wh</strong><span>Energy rating</span></div>
+<div class="spec"><strong>165W</strong><span>Combined max output</span></div>
+<div class="spec"><strong>595g</strong><span>Approx. weight</span></div>
+</div>
 <p>This high-capacity power bank is designed for people who need portable power for a laptop, phone, tablet, or several devices while travelling or working away from a desk. Its 90Wh battery capacity and built-in USB-C cables reduce the need to carry a separate charging cable, although its 595g weight makes it a substantial item to pack.</p>
 <h3>Key manufacturer specifications</h3>
 <ul>
@@ -198,6 +226,13 @@ footer a{color:var(--cyan)}
 <article class="product" id="product-hub">
 <span class="tag">LAPTOP CONNECTIVITY</span>
 <h2>UGREEN Revodok Pro USB-C Hub 6-in-1 — 4K HDMI and 10Gbps Data</h2>
+<div class="spec-grid" aria-label="Quick specifications">
+<div class="spec"><strong>6-in-1</strong><span>Hub expansion</span></div>
+<div class="spec"><strong>4K / 60Hz</strong><span>HDMI listing claim</span></div>
+<div class="spec"><strong>10Gbps</strong><span>Advertised data</span></div>
+<div class="spec"><strong>100W in</strong><span>PD input max</span></div>
+</div>
+<p class="spec-intro">Laptop pass-through is described as up to 85W; confirm exact model and host compatibility.</p>
 <p>This compact USB-C hub is designed to expand a compatible laptop or tablet with an external display, extra USB connections, and pass-through charging. It can be useful for a desk setup, presentations, transferring files, or connecting everyday peripherals without carrying a full-size docking station.</p>
 <h3>Key listed features</h3>
 <ul>
@@ -232,6 +267,12 @@ footer a{color:var(--cyan)}
 <article class="product" id="product-pyrex">
 <span class="tag">KITCHEN & FOOD STORAGE</span>
 <h2>Pyrex Simply Store Glass Food Storage Set — 2, 4 &amp; 7 Cup (6 Pieces)</h2>
+<div class="spec-grid" aria-label="Quick specifications">
+<div class="spec"><strong>2 cups</strong><span>Small container</span></div>
+<div class="spec"><strong>4 cups</strong><span>Medium container</span></div>
+<div class="spec"><strong>7 cups</strong><span>Large container</span></div>
+<div class="spec"><strong>3 + 3</strong><span>Glass + lids</span></div>
+</div>
 <p>A practical reusable set for storing leftovers, preparing meals, and keeping ingredients organized in the refrigerator or freezer. It includes three round tempered-glass containers in different capacities, each with a matching BPA-free plastic lid.</p>
 <h3>What is included</h3>
 <ul>
