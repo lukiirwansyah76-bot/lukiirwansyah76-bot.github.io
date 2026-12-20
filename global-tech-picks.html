@@ -19,10 +19,57 @@ ul{padding-left:22px;color:var(--muted)}li{margin:8px 0}.buy{display:inline-bloc
 .note,.disclosure{padding:16px 18px;background:#0b1b2d;border-left:3px solid var(--cyan);border-radius:8px;color:var(--muted);font-size:14px;margin-top:18px}
 .feedback{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}.feedback-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.feedback-card{padding:16px;background:#0b1b2d;border:1px solid var(--line);border-radius:12px}.feedback-card h4{margin:0 0 8px;color:var(--cyan)}.feedback-card p{margin:0;color:var(--muted);font-size:14px}
 footer{border-top:1px solid var(--line);padding:25px 0;color:#9eb1c5;font-size:13px}a{color:var(--cyan)}
+
+/* LDV editorial refresh */
+:root{color-scheme:dark;--bg:#071321;--panel:#0e2033;--panel2:#122a40;--line:#29465f;--cyan:#65d8ed;--gold:#e9bd72;--text:#f3f7fb;--muted:#b5c5d4;--soft:#8298ac}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 82% -8%,rgba(31,112,145,.34),transparent 34%),linear-gradient(180deg,#081827 0%,var(--bg) 45%);color:var(--text);font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(1080px,92%);margin:auto}
+header{position:relative;padding:22px 0 17px;border-bottom:1px solid rgba(101,216,237,.18);background:rgba(7,19,33,.82)}
+.brand{font-size:14px;font-weight:850;letter-spacing:2px;color:var(--cyan)}
+header small{display:block;margin-top:4px;color:var(--soft);font-size:10px;font-weight:700;letter-spacing:2px}
+main{padding:42px 0 76px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2.6px}
+h1{font-size:clamp(38px,7vw,66px);line-height:1.04;letter-spacing:-1.8px;margin:13px 0 18px;max-width:780px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.2;letter-spacing:-.45px;margin:12px 0}
+h3{font-size:17px;line-height:1.35;margin:27px 0 9px;color:#e7f2f8}
+p{margin:12px 0}
+.lead{color:#c5d5e2;max-width:720px;font-size:18px;line-height:1.7}
+.disclosure{padding:15px 18px;background:rgba(233,189,114,.08);border:1px solid rgba(233,189,114,.35);border-left:3px solid var(--gold);border-radius:12px;color:#d6dce2;font-size:13px;margin:24px 0 28px}
+.product{margin-top:25px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,rgba(18,42,64,.96),rgba(10,27,44,.98));border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 44px rgba(0,0,0,.17)}
+.product>h2{margin-top:14px}
+.product>h3:first-of-type{margin-top:24px}
+.tag{display:inline-flex;align-items:center;color:var(--cyan);border:1px solid rgba(101,216,237,.35);background:rgba(101,216,237,.07);border-radius:99px;padding:5px 12px;font-size:10px;font-weight:800;letter-spacing:1.25px}
+ul{padding-left:22px;color:var(--muted)}
+li{margin:9px 0;padding-left:2px}
+li strong{color:#e7f1f8}
+.buy{display:inline-flex;align-items:center;justify-content:center;margin:14px 0 8px;padding:13px 20px;border-radius:10px;background:linear-gradient(105deg,#d7ad68,#f0d39b);color:#172331;text-decoration:none;font-weight:850;font-size:14px;box-shadow:0 7px 22px rgba(0,0,0,.18);transition:transform .18s ease,filter .18s ease}
+.buy:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.note{padding:14px 16px;background:rgba(5,17,29,.58);border:1px solid rgba(101,216,237,.14);border-left:3px solid #4c9eb4;border-radius:9px;color:#b9c9d7;font-size:13px;margin-top:16px}
+.feedback{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.feedback-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:16px 0}
+.feedback-card{padding:17px 18px;background:rgba(5,17,29,.5);border:1px solid rgba(101,216,237,.17);border-radius:13px}
+.feedback-card h4{margin:0 0 7px;color:var(--cyan);font-size:14px}
+.feedback-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+#quick-guide{margin-top:0}
+.jump-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:26px 0 30px}
+.jump-panel a{display:block;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(14,32,51,.76);color:#dcebf3;text-decoration:none;font-size:13px;font-weight:750;transition:border-color .18s,background .18s}
+.jump-panel a:hover{border-color:var(--cyan);background:rgba(27,65,87,.65)}
+.jump-panel span{display:block;color:var(--soft);font-size:10px;font-weight:650;letter-spacing:1px;margin-bottom:3px}
+.topnav{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px}
+.topnav a{color:#b6cbd8;text-decoration:none;font-size:12px;font-weight:700}
+.topnav a:hover{color:var(--cyan)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#91a7ba;font-size:13px}
+footer a{color:var(--cyan)}
+@media(max-width:600px){main{padding:32px 0 55px}.lead{font-size:16px}.product{margin-top:18px;border-radius:15px}.topnav{gap:12px}.buy{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{body{background:#fff;color:#111}.product,.feedback-card,.note{background:#fff;color:#222;box-shadow:none;border-color:#ccc}.lead,ul,.feedback-card p,.note{color:#333}.buy{background:#eee;color:#111}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">LUKI DIGITAL VISION</div><small>TECH PICKS · PRACTICAL DIGITAL TOOLS</small></div></header>
+<header><div class="wrap"><div class="brand">LUKI DIGITAL VISION</div><small>TECH PICKS · PRACTICAL DIGITAL TOOLS</small><nav class="topnav" aria-label="Page navigation"><a href="#quick-guide">START HERE</a><a href="#product-cable">CABLE</a><a href="#product-charger">CHARGER</a><a href="#product-powerbank">POWER BANK</a><a href="#product-hub">USB-C HUB</a><a href="#product-pyrex">HOME & KITCHEN</a><a href="#buying-guide">BUYING GUIDE</a></nav></div></header>
 <main class="wrap">
 <p class="eyebrow">LDV GLOBAL TECH PICKS</p>
 <h1>Useful tech. Clear information.</h1>
@@ -45,7 +92,9 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#9eb1c5;font-size:1
 <p class="note">Our approach: this page interprets the product listings and manufacturer information described below. LDV has not independently laboratory-tested either product. We distinguish advertised specifications from practical limitations and flag details that buyers should verify.</p>
 </section>
 
-<article class="product">
+<nav class="jump-panel" aria-label="Browse product guides"><a href="#product-cable"><span>01 · USB-C ACCESSORY</span>UGREEN 240W Cable</a><a href="#product-charger"><span>02 · WALL CHARGER</span>Anker 317 · 100W</a><a href="#product-powerbank"><span>03 · PORTABLE POWER</span>Anker 25,000mAh</a><a href="#product-hub"><span>04 · CONNECTIVITY</span>UGREEN 6-in-1 Hub</a><a href="#product-pyrex"><span>05 · HOME & KITCHEN</span>Pyrex Glass Storage</a></nav>
+
+<article class="product" id="product-cable">
 <span class="tag">USB-C ACCESSORY</span>
 <h2>UGREEN 240W USB-C Cable with Digital Display — 6.6 ft</h2>
 <p>This braided USB-C cable listing advertises up to 240W power capability and a built-in display that shows charging information. It may be useful for people who want to monitor charging power at a glance.</p>
@@ -79,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#9eb1c5;font-size:1
 <p class="note">Product information above is a summary of the listing details available when this page was prepared. Specifications, price, availability, shipping, and seller information may change. Check the Amazon product page for the latest details.</p>
 </article>
 
-<article class="product">
+<article class="product" id="product-charger">
 <span class="tag">USB-C WALL CHARGER</span>
 <h2>Anker 317 Charger (A2672) — 100W USB-C</h2>
 <p>The Anker 317 is a compact wall charger designed to power one compatible USB-C device at a time. Its single USB-C output can deliver up to 100W when the connected device, cable, and charging protocol support that level.</p>
@@ -111,7 +160,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#9eb1c5;font-size:1
 </article>
 
 
-<article class="product">
+<article class="product" id="product-powerbank">
 <span class="tag">PORTABLE LAPTOP POWER</span>
 <h2>Anker Laptop Power Bank (25,000mAh, 165W) — Model A1695</h2>
 <p>This high-capacity power bank is designed for people who need portable power for a laptop, phone, tablet, or several devices while travelling or working away from a desk. Its 90Wh battery capacity and built-in USB-C cables reduce the need to carry a separate charging cable, although its 595g weight makes it a substantial item to pack.</p>
@@ -146,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#9eb1c5;font-size:1
 </article>
 
 
-<article class="product">
+<article class="product" id="product-hub">
 <span class="tag">LAPTOP CONNECTIVITY</span>
 <h2>UGREEN Revodok Pro USB-C Hub 6-in-1 — 4K HDMI and 10Gbps Data</h2>
 <p>This compact USB-C hub is designed to expand a compatible laptop or tablet with an external display, extra USB connections, and pass-through charging. It can be useful for a desk setup, presentations, transferring files, or connecting everyday peripherals without carrying a full-size docking station.</p>
@@ -227,9 +276,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#9eb1c5;font-size:1
 <p class="note">Editorial note: Product details on this page are summaries, not a guarantee that every package, regional version, or seller listing is identical. Confirm the exact model and selected option on the retailer's page before purchase.</p>
 </section>
 
-<section class="disclosure">
-<strong>Affiliate disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. If you buy through qualifying links on this page, LUKI DIGITAL VISION may earn a commission at no additional cost to you.
-</section>
 </main>
 <footer><div class="wrap">© 2026 LUKI DIGITAL VISION · <a href="https://lukiirwansyah76-bot.github.io/">LDV home</a></div></footer>
 </body>
