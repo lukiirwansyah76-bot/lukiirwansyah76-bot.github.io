@@ -78,6 +78,23 @@ footer a{color:var(--cyan)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 @media print{body{background:#fff;color:#111}.product,.feedback-card,.note{background:#fff;color:#222;box-shadow:none;border-color:#ccc}.lead,ul,.feedback-card p,.note{color:#333}.buy{background:#eee;color:#111}}
 
+/* Everyday-first landing-page refinement */
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:850}
+.hero-primary{background:linear-gradient(105deg,#d7ad68,#f0d39b);color:#172331!important;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.hero-secondary{border:1px solid rgba(101,216,237,.35);background:rgba(14,32,51,.72);color:#dcebf3}
+.hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 30px}
+.hero-point{padding:14px 15px;border:1px solid rgba(101,216,237,.18);border-radius:13px;background:rgba(14,32,51,.62)}
+.hero-point strong{display:block;color:var(--gold);font-size:13px;line-height:1.35}
+.hero-point span{display:block;margin-top:4px;color:var(--soft);font-size:11px;line-height:1.5}
+.catalog-heading{margin:34px 0 12px}
+.catalog-heading .eyebrow{margin-bottom:7px}
+.catalog-heading p{color:var(--muted);font-size:14px;max-width:680px}
+.future-focus{margin:24px 0;padding:19px 21px;border:1px solid rgba(233,189,114,.3);border-radius:15px;background:linear-gradient(120deg,rgba(233,189,114,.09),rgba(14,32,51,.55))}
+.future-focus strong{color:var(--gold)}
+@media(max-width:600px){.hero-actions a{flex:1 1 100%}.hero-points{grid-template-columns:1fr}.hero-point{padding:12px 14px}}
+
+
 
 /* Compact at-a-glance product specifications */
 .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:18px 0 22px}
@@ -96,6 +113,15 @@ footer a{color:var(--cyan)}
 <p class="eyebrow">LDV GLOBAL PICKS</p>
 <h1>Useful products. Clear information.</h1>
 <p class="lead">A practical guide to useful products across technology, home, kitchen, and everyday life. We explain what product details mean in real use, where options differ, what their limitations are, and what to check before you buy.</p>
+<div class="hero-actions" aria-label="Start exploring">
+<a class="hero-primary" href="#catalog-index">Explore product guides ↓</a>
+<a class="hero-secondary" href="#how-we-choose">How we select products</a>
+</div>
+<div class="hero-points" aria-label="Our shopping guide principles">
+<div class="hero-point"><strong>Useful in real life</strong><span>Practical products for home, work, travel, and everyday routines.</span></div>
+<div class="hero-point"><strong>Clear pros and trade-offs</strong><span>Understand what a product does well—and where it may not fit.</span></div>
+<div class="hero-point"><strong>Check before checkout</strong><span>Verify the exact model, seller, delivery, returns, and final price.</span></div>
+</div>
 <section class="product" aria-labelledby="how-we-choose" style="margin-top:24px">
 <h2 id="how-we-choose">How LDV chooses and explains products</h2>
 <p>Global Picks is an independent editorial guide to products that may solve practical everyday problems. We focus on clear product identity, useful specifications, realistic use cases, and limitations—not on declaring every listed item a must-buy.</p>
@@ -125,6 +151,7 @@ footer a{color:var(--cyan)}
 <p class="note">Our approach: this page interprets the product listings and manufacturer information described below. LDV has not independently laboratory-tested either product. We distinguish advertised specifications from practical limitations and flag details that buyers should verify.</p>
 </section>
 
+<section class="catalog-heading" id="catalog-index"><p class="eyebrow">CURRENT COLLECTION · 10 PRODUCT GUIDES</p><h2>Explore the collection</h2><p>Browse the current technology, home, kitchen, cleaning, lighting, and hydration guides. More everyday household and teen essentials can be added after each listing is checked.</p></section>
 <nav class="jump-panel" aria-label="Browse product guides"><a href="#product-cable"><span>01 · USB-C ACCESSORY</span>UGREEN 240W Cable</a><a href="#product-charger"><span>02 · WALL CHARGER</span>Anker 317 · 100W</a><a href="#product-powerbank"><span>03 · PORTABLE POWER</span>Anker 25,000mAh</a><a href="#product-hub"><span>04 · CONNECTIVITY</span>UGREEN 6-in-1 Hub</a><a href="#product-pyrex"><span>05 · HOME & KITCHEN</span>Pyrex Glass Storage</a><a href="#product-rubbermaid"><span>06 · HOME CLEANING</span>Rubbermaid Power Scrubber</a><a href="#product-lodge"><span>07 · COOKWARE</span>Lodge Cast Iron Skillet</a><a href="#product-lights"><span>08 · HOME LIGHTING</span>MCGOR Motion Sensor Lights</a><a href="#product-cleaner"><span>09 · HOME CLEANING</span>BISSELL Little Green Mini</a><a href="#product-bottle"><span>10 · EVERYDAY HYDRATION</span>Owala FreeSip 32 oz</a></nav>
 
 <article class="product" id="product-cable">
@@ -516,6 +543,7 @@ footer a{color:var(--cyan)}
 <p class="note">Confirm the exact size, color, seller, current price, stock, and shipping destination on Amazon before checkout.</p>
 </article>
 
+<aside class="future-focus"><strong>What's next for Global Picks?</strong><p>We plan to expand beyond the current collection into everyday household supplies, personal care, family needs, school supplies, and practical teen essentials. New items will be added only after product identity, seller details, and buying information are checked.</p></aside>
 <section class="product" aria-labelledby="learning-guides" style="margin-top:28px">
 <h2 id="learning-guides">Free buying guides: understand before you order</h2>
 <p>Not sure which charger wattage you need, or whether a USB-C cable can carry video? Read these practical explainers before comparing products.</p>
