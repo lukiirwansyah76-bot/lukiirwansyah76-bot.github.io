@@ -145,6 +145,19 @@ a:focus-visible{outline-color:#b77932}
 @media print{body{background:#fff;color:#111}.product,.feedback-card,.note,.spec{background:#fff;color:#222;box-shadow:none;border-color:#ccc}.lead,ul,.feedback-card p,.note{color:#333}.buy{background:#eee;color:#111}}
 
 .brand-kicker{display:block;margin-bottom:5px;color:#b77932;font-size:12px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}
+
+.ldv-amazon-feature{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;overflow:hidden;margin:22px 0 26px;padding:clamp(22px,4vw,38px);border:1px solid #cbded8;border-radius:22px;background:linear-gradient(120deg,#123b43 0%,#176c69 58%,#d5ebe2 145%);color:#f7fffc;box-shadow:0 16px 36px rgba(23,65,65,.13)}
+.ldv-feature-copy{position:relative;z-index:2}.ldv-feature-label{display:inline-block;margin-bottom:15px;color:#d9f3e9;font-size:11px;font-weight:900;letter-spacing:2.3px}.ldv-feature-label span{padding:0 5px;color:#f2c783}
+.ldv-feature-copy h2{max-width:470px;margin:0 0 11px;color:#fff;font-size:clamp(25px,4vw,39px);line-height:1.12;letter-spacing:-.8px}
+.ldv-feature-copy p{max-width:430px;margin:0 0 21px;color:#e0f0eb;font-size:14px}
+.ldv-feature-copy>a{display:inline-block;padding:11px 15px;border-radius:8px;background:#f4c982;color:#263d3a;font-size:11px;font-weight:900;letter-spacing:.7px;text-decoration:none}
+.ldv-feature-copy>a span{padding-left:8px}.ldv-feature-visual{position:relative;min-height:210px;display:flex;align-items:center;justify-content:center;gap:9px}
+.ldv-orbit{position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.28);border-radius:50%;box-shadow:0 0 0 25px rgba(255,255,255,.045),0 0 0 52px rgba(255,255,255,.035)}
+.ldv-feature-tile{position:relative;z-index:1;width:88px;height:112px;padding:10px 9px;border:1px solid rgba(255,255,255,.55);border-radius:13px;background:rgba(255,255,255,.92);color:#23494a;box-shadow:0 12px 25px rgba(4,30,33,.18);transform:rotate(-7deg)}
+.ldv-feature-tile span{display:block;color:#6e918b;font-size:9px;font-weight:800}.ldv-feature-tile b{display:block;margin-top:8px;font-size:11px;letter-spacing:1px}.ldv-feature-tile i{display:block;margin-top:4px;color:#16877d;font-size:34px;font-style:normal;line-height:1}
+.ldv-tile-home{transform:translateY(-13px) rotate(3deg);background:#fff9ed}.ldv-tile-daily{transform:rotate(9deg);background:#e8f4ef}
+.ldv-feature-caption{position:absolute;right:0;bottom:0;color:#d6eee6;font-size:9px;line-height:1.5;letter-spacing:2px;text-align:right}.ldv-feature-caption strong{color:#fff;font-size:12px}
+@media(max-width:620px){.ldv-amazon-feature{grid-template-columns:1fr;gap:6px}.ldv-feature-copy h2{max-width:360px}.ldv-feature-visual{min-height:175px}.ldv-feature-tile{width:78px;height:100px}.ldv-orbit{width:175px;height:175px}.ldv-feature-caption{right:3px;bottom:-2px}}
 </style>
 
 <!-- Google tag (gtag.js) - LDV Global Picks -->
@@ -162,6 +175,21 @@ a:focus-visible{outline-color:#b77932}
 <main class="wrap" id="main-content" tabindex="-1">
 <p class="eyebrow">LDV GLOBAL PICKS</p>
 <h1>Useful products. Clear information.</h1>
+<section class="ldv-amazon-feature" aria-label="LDV and Amazon product guide introduction">
+  <div class="ldv-feature-copy">
+    <span class="ldv-feature-label">LUKI DIGITAL VISION <span aria-hidden="true">×</span> AMAZON</span>
+    <h2>Discover useful things. Choose with confidence.</h2>
+    <p>Thoughtful product guides for smarter choices in tech, home, and everyday life.</p>
+    <a href="#catalog-index">EXPLORE 50 PRODUCT GUIDES <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="ldv-feature-visual" aria-hidden="true">
+    <div class="ldv-orbit"></div>
+    <div class="ldv-feature-tile ldv-tile-tech"><span>01</span><b>TECH</b><i>⌁</i></div>
+    <div class="ldv-feature-tile ldv-tile-home"><span>02</span><b>HOME</b><i>⌂</i></div>
+    <div class="ldv-feature-tile ldv-tile-daily"><span>03</span><b>DAILY</b><i>✳</i></div>
+    <div class="ldv-feature-caption">PRACTICAL PICKS<br><strong>MADE CLEAR.</strong></div>
+  </div>
+</section>
 <p class="lead">A practical guide to useful products across technology, home, kitchen, and everyday life. We explain what product details mean in real use, where options differ, what their limitations are, and what to check before you buy.</p>
 <div class="hero-actions" aria-label="Start exploring">
 <a class="hero-primary" href="#catalog-index">Explore product guides ↓</a>
