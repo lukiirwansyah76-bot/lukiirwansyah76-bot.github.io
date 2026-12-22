@@ -17,7 +17,7 @@
 <style id="ldv-heading-refresh">h1,.hero h1{font-size:clamp(3rem,8.5vw,5.6rem)!important;line-height:1.02!important;font-weight:950!important;letter-spacing:-.045em!important;color:#fff!important;text-shadow:0 4px 28px #00d9ff65!important;text-wrap:balance}h2,.section h2{font-size:clamp(2.35rem,5.2vw,3.35rem)!important;line-height:1.08!important;font-weight:950!important;color:#ffcf4a!important;text-shadow:0 3px 22px #ffb30045!important;text-wrap:balance;border-left:6px solid #ffcf4a;padding-left:14px}h3,.card h3{font-size:clamp(1.55rem,3.2vw,2rem)!important;line-height:1.18!important;font-weight:900!important;color:#65e6ff!important}.article-item b{font-size:clamp(1.3rem,2.5vw,1.65rem)!important;line-height:1.22!important;font-weight:900!important;color:#ffd45c!important;display:block;margin-bottom:8px;text-shadow:0 2px 12px #ffbf3535!important}.feature h3{font-size:clamp(1.8rem,3.5vw,2.3rem)!important;color:#ffd45c!important}@media(max-width:600px){h1,.hero h1{font-size:clamp(2.65rem,11vw,3.5rem)!important}h2,.section h2{font-size:clamp(2.05rem,9vw,2.65rem)!important;padding-left:11px}h3,.card h3{font-size:1.5rem!important}.article-item b{font-size:1.32rem!important}}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#artikel">Artikel</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="kicker">LDV KNOWLEDGE MEDIA · ANIMAL & FARM WORLD</div><h1>Selami dunia <span>hewan.</span><br>Belajar, merawat, berkembang.</h1><p class="lead">Pusat informasi dan edukasi tentang hewan peliharaan, ikan hias, unggas, burung, breeding, kesehatan, serta peternakan. Dari hobi rumahan hingga pengelolaan usaha.</p><div class="hero-panel"><div class="kicker">ANIMAL NEWS · BREEDING · PET CARE · FARMING</div><strong>One living world. Many ways to learn.</strong><p>Berita dan panduan dipilih berdasarkan manfaat, ketepatan informasi, sumber yang dapat diperiksa, serta kesejahteraan hewan.</p></div></section>
 <section class="section" id="animal-news">
@@ -49,6 +49,39 @@
 <article class="card"><div class="emoji">🌾</div><h3>Feed & Farm Management</h3><p>Nutrisi, air, kebersihan, kandang, pencatatan, efisiensi pakan, dan manajemen operasional peternakan.</p></article>
 </div></section>
 <section class="section"><div class="feature"><span class="tag">FIELD EXPERIENCE · PRACTICAL KNOWLEDGE</span><h3>Belajar dari pengalaman lapangan</h3><p>LDV akan mengangkat pengalaman breeder, penghobi, peternak, dan perawat hewan. Topik seperti perjalanan cupang dari pemijahan hingga penjualan, pengembangan persilangan genetik, serta manajemen ayam petelur dan pedaging dapat dibahas sebagai pengetahuan praktis—dengan pemisahan jelas antara pengalaman pribadi, panduan umum, dan fakta yang memerlukan rujukan ahli.</p></div></section>
+
+<section class="section" id="animal-tools">
+<div class="kicker">LDV ANIMAL WORLD · PRACTICAL ONLINE TOOLS</div>
+<h2>Tools interaktif untuk penghobi & peternak</h2>
+<p class="lead" style="font-size:15px">Gunakan alat sederhana langsung dari halaman ini. Kalkulator menghitung estimasi berdasarkan angka yang kamu masukkan. Catatan breeding tersimpan di browser perangkat ini.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+<article class="card">
+<span class="tag">FEED COST CALCULATOR</span>
+<h3>Kalkulator biaya pakan</h3>
+<p>Hitung kebutuhan dan estimasi biaya pakan berdasarkan jumlah hewan, konsumsi harian, harga pakan, dan lama pemeliharaan.</p>
+<label for="feed-count">Jumlah hewan (ekor)</label><input id="feed-count" type="number" min="1" step="1" value="100">
+<label for="feed-grams">Konsumsi pakan per ekor / hari (gram)</label><input id="feed-grams" type="number" min="0" step="0.1" value="110">
+<label for="feed-days">Lama pemeliharaan (hari)</label><input id="feed-days" type="number" min="1" step="1" value="30">
+<label for="feed-price">Harga pakan per kilogram (Rp)</label><input id="feed-price" type="number" min="0" step="100" value="8000">
+<button type="button" id="feed-calc" class="tool-button">Hitung estimasi</button>
+<div class="tool-result" id="feed-result" aria-live="polite">Masukkan data lalu tekan Hitung estimasi.</div>
+<p class="tool-small">Hasil adalah estimasi matematis, bukan rekomendasi ransum. Kebutuhan nutrisi berbeda menurut spesies, umur, bobot, dan fase produksi.</p>
+</article>
+<article class="card">
+<span class="tag">BETTA BREEDING LOG</span>
+<h3>Buku catatan breeding cupang</h3>
+<p>Catat pasangan, tanggal pemijahan, dan pengamatan agar evaluasi setiap generasi lebih teratur.</p>
+<label for="breed-male">Kode / nama induk jantan</label><input id="breed-male" type="text" maxlength="60" placeholder="Contoh: J-AVT-01">
+<label for="breed-female">Kode / nama induk betina</label><input id="breed-female" type="text" maxlength="60" placeholder="Contoh: B-MC-03">
+<label for="breed-date">Tanggal pemijahan</label><input id="breed-date" type="date">
+<label for="breed-notes">Catatan hasil / pengamatan</label><textarea id="breed-notes" rows="3" maxlength="500" placeholder="Contoh: kondisi induk, hasil pengamatan, perkembangan burayak..."></textarea>
+<button type="button" id="breed-save" class="tool-button">Simpan catatan</button>
+<div class="tool-result" id="breed-status" aria-live="polite">Catatan tersimpan hanya pada browser dan perangkat ini.</div>
+<div id="breed-records" class="saved-records" aria-live="polite"></div>
+<p class="tool-small">Privasi: catatan disimpan lokal di browser (localStorage), tidak dikirim ke server dan tidak otomatis tersinkron ke perangkat lain. Menghapus data browser dapat menghapus catatan.</p>
+</article>
+</div>
+</section>
 <section class="section" id="artikel"><div class="kicker">MULAI MEMBACA</div><h2>Artikel fondasi yang akan dikembangkan</h2><div class="article-list">
 <div class="article-item"><b><a href="#artikel-indukan-cupang">Memilih indukan cupang: lebih dari sekadar warna →</a></b><span>Genetika, riwayat keturunan, kesehatan, dan tujuan breeding.</span></div>
 <div class="article-item"><b>Dari pemijahan hingga burayak cupang</b><span>Persiapan, pemantauan, pakan awal, dan kualitas air.</span></div>
@@ -116,4 +149,53 @@
 <section class="section"><div class="note"><strong>Standar editorial LDV:</strong> berita terbaru mencantumkan tanggal dan sumber; rumor diberi label; harga dan regulasi diperiksa ulang; konten kesehatan tidak menggantikan diagnosis dokter hewan. Spesies dilindungi, satwa liar, dan hewan eksotik hanya dibahas dalam konteks legalitas, konservasi, serta kesejahteraan.</div></section>
 <p><a href="./index.html">← Kembali ke LDV Knowledge Media</a></p>
 </main><footer><div class="wrap">© 2026 LUKI DIGITAL VISION · LDV Animal World · Learn responsibly. Care deeply.</div></footer>
+
+<style id="animal-tools-style">
+#animal-tools .card label{display:block;color:#e8f4ff;font-weight:750;font-size:14px;margin:12px 0 5px}
+#animal-tools input,#animal-tools textarea{display:block;width:100%;padding:12px 13px;border:1px solid #47718c;border-radius:9px;background:#071a2d;color:#fff;font:inherit;font-size:16px;min-height:46px}
+#animal-tools input:focus,#animal-tools textarea:focus{outline:2px solid #65e6ff;outline-offset:2px}
+.tool-button{margin-top:14px;width:100%;padding:13px 16px;border:0;border-radius:10px;background:#ffcf4a;color:#14243a;font-size:16px;font-weight:900;cursor:pointer}
+.tool-button:focus{outline:3px solid #65e6ff;outline-offset:3px}
+.tool-result{margin-top:14px;padding:14px;border:1px solid #3c7894;border-radius:10px;background:#09253a;color:#eafaff;font-weight:750;white-space:pre-line}
+.tool-small{font-size:12px!important;color:#a9bfd2!important}
+.saved-records{margin-top:12px;display:grid;gap:9px}
+.saved-record{padding:12px;border:1px solid #31536c;border-radius:9px;background:#091c30;color:#d9e8f5;font-size:13px;overflow-wrap:anywhere}
+.saved-record strong{color:#ffcf4a}
+.saved-record button{margin-top:8px;padding:7px 10px;border:1px solid #b66c6c;border-radius:7px;background:#3a202b;color:#fff;font-weight:700}
+</style>
+
+<script>
+(function(){
+const byId=id=>document.getElementById(id);
+const rupiah=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+byId('feed-calc').addEventListener('click',function(){
+ const count=Number(byId('feed-count').value), grams=Number(byId('feed-grams').value), days=Number(byId('feed-days').value), price=Number(byId('feed-price').value);
+ if(!Number.isFinite(count)||!Number.isFinite(grams)||!Number.isFinite(days)||!Number.isFinite(price)||count<=0||grams<0||days<=0||price<0){byId('feed-result').textContent='Periksa input. Jumlah hewan dan hari harus lebih dari nol; angka lain tidak boleh negatif.';return;}
+ const kg=count*grams*days/1000, total=kg*price;
+ byId('feed-result').textContent='Estimasi kebutuhan pakan: '+kg.toLocaleString('id-ID',{maximumFractionDigits:2})+' kg\nEstimasi biaya: '+rupiah(total)+'\nBiaya rata-rata per ekor/hari: '+rupiah(total/(count*days));
+});
+const storageKey='ldv_animal_world_betta_breeding_v1';
+function readRecords(){try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function renderRecords(){
+ const host=byId('breed-records');host.textContent='';const records=readRecords();
+ if(!records.length){const p=document.createElement('p');p.className='tool-small';p.textContent='Belum ada catatan breeding tersimpan.';host.appendChild(p);return;}
+ records.slice().reverse().forEach(record=>{
+  const card=document.createElement('div');card.className='saved-record';
+  const title=document.createElement('strong');title.textContent=record.male+' × '+record.female;
+  const date=document.createElement('div');date.textContent='Tanggal: '+record.date;
+  const notes=document.createElement('div');notes.textContent=record.notes||'Belum ada catatan tambahan.';
+  const del=document.createElement('button');del.type='button';del.textContent='Hapus catatan';
+  del.addEventListener('click',()=>{const updated=readRecords().filter(x=>x.id!==record.id);localStorage.setItem(storageKey,JSON.stringify(updated));renderRecords();byId('breed-status').textContent='Catatan dihapus dari browser ini.';});
+  card.append(title,date,notes,del);host.appendChild(card);
+ });
+}
+byId('breed-save').addEventListener('click',function(){
+ const male=byId('breed-male').value.trim(),female=byId('breed-female').value.trim(),date=byId('breed-date').value,notes=byId('breed-notes').value.trim();
+ if(!male||!female||!date){byId('breed-status').textContent='Isi kode induk jantan, betina, dan tanggal pemijahan terlebih dahulu.';return;}
+ try{const records=readRecords();records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),male,female,date,notes});localStorage.setItem(storageKey,JSON.stringify(records));byId('breed-status').textContent='Catatan berhasil disimpan di browser ini.';byId('breed-male').value='';byId('breed-female').value='';byId('breed-date').value='';byId('breed-notes').value='';renderRecords();}
+ catch(e){byId('breed-status').textContent='Browser tidak dapat menyimpan data. Periksa ruang penyimpanan atau pengaturan privasi browser.';}
+});
+renderRecords();
+})();
+</script>
 </body></html>
