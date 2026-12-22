@@ -630,7 +630,50 @@ h1,.hero h1,.page-title,.article-title{font-size:clamp(2.35rem,6.2vw,4.35rem)!im
 h2,.section-title,.section-head h2{font-size:clamp(1.65rem,3.3vw,2.25rem)!important;line-height:1.2!important;font-weight:800!important;color:#8ceaff!important;text-wrap:balance}
 h3,.card h3,.topic h3{font-size:clamp(1.2rem,2.2vw,1.5rem)!important;line-height:1.3!important;font-weight:750!important;color:#e8f2fc!important}
 @media(max-width:600px){h1,.hero h1,.page-title,.article-title{font-size:clamp(2.05rem,9vw,2.8rem)!important;line-height:1.16!important}h2,.section-title,.section-head h2{font-size:clamp(1.45rem,6.5vw,1.85rem)!important}h3,.card h3,.topic h3{font-size:1.2rem!important}}
-</style></head>
+</style>
+<style id="ldv-parent-visual-polish">
+/* Parent LDV visual refinement — scoped to shared shell and non-WEB3 showcases */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% 0%,#102b49 0%,#071326 42%);background-attachment:fixed}
+header{background:rgba(7,19,38,.94);backdrop-filter:blur(14px);box-shadow:0 8px 28px #02091455}
+.logo{white-space:nowrap;color:#f4f8ff}
+.logo span{color:#55dcff}
+#home .hero-inner{max-width:1120px}
+#home .tag{display:inline-flex;align-items:center;background:#0b2944;border-color:#287da2;color:#8beaff;font-weight:800}
+#home .hero-kicker{font-size:12px!important;letter-spacing:2.2px}
+#home .hero h1{text-shadow:0 8px 35px #0006}
+#home .hero-lead{font-size:clamp(16px,2vw,19px);line-height:1.85}
+#home .hero-actions{gap:12px}
+#home .hero-secondary{padding:10px 2px}
+#home .hero-proof span{padding:7px 11px;border:1px solid #ffffff12;border-radius:30px;background:#0b203655}
+#web3-hub{padding-top:68px;padding-bottom:58px}
+#web3-hub .hub-heading{padding:0 0 20px;border-bottom:1px solid #24425e}
+#web3-hub .hub-heading .eyebrow{font-size:11px!important;letter-spacing:2px}
+#web3-hub .hub-heading .section-title{max-width:760px;color:#f4f9ff;line-height:1.2}
+#web3-hub .hub-heading p{font-size:15px;line-height:1.8}
+#web3-hub .hub-card{min-height:245px;padding:25px;background:linear-gradient(145deg,#132d49,#0a1b30);box-shadow:0 12px 30px #02091430}
+#web3-hub .hub-card.featured{background:linear-gradient(145deg,#164568,#0b2038);border-color:#3285a9}
+#web3-hub .hub-card h3{font-size:21px;line-height:1.3;color:#f5faff}
+#web3-hub .hub-card p{font-size:14px;line-height:1.75;color:#c0cede}
+#web3-hub .hub-card>b{font-size:13px}
+#web3-hub .hub-card:focus-visible,#home a:focus-visible,header nav a:focus-visible{outline:3px solid #65e2ff;outline-offset:3px}
+.bha-showcase .bha-showcase-panel{box-shadow:0 20px 55px #02091470}
+@media(min-width:651px){
+  header .navbar{align-items:flex-start;gap:22px}
+  header .logo{padding-top:8px;font-size:19px}
+  header nav{flex:1;max-width:850px;justify-content:flex-end;gap:7px;max-height:78px;overflow-y:auto;padding:2px 4px}
+  header nav a{padding:6px 10px;border:1px solid #1b4565;border-radius:22px;background:#0d223a;color:#d1deec;font-size:12px;white-space:nowrap;transition:.18s}
+  header nav a:hover{background:#123b59;border-color:#39dcff;color:#75e5ff}
+}
+@media(max-width:650px){
+  #web3-hub{padding-top:48px;padding-bottom:38px}
+  #web3-hub .hub-heading{margin-bottom:18px}
+  #web3-hub .hub-card{padding:21px;min-height:0}
+  #web3-hub .hub-card h3{font-size:20px}
+  #home .hero-proof span{width:fit-content}
+}
+</style>
+</head>
 <body>
 <header>
   <div class="wrap navbar">
