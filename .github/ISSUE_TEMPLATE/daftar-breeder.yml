@@ -69,3 +69,15 @@ body:
       options:
         - label: Saya berwenang mengirim data ini dan menyetujui informasi bisnis di atas ditampilkan secara publik jika lolos pemeriksaan LDV.
           required: true
+
+  - type: textarea
+    id: photo_gallery
+    attributes:
+      label: Tautan galeri foto / video ikan
+      description: Kirim tautan album publik atau foto/video milik usaha. Pastikan Anda memiliki izin untuk membagikannya dan jelaskan foto mana yang boleh ditampilkan LDV.
+      placeholder: Tautan Google Photos publik, website, YouTube, atau media sosial resmi
+  - type: textarea
+    id: fish_collection
+    attributes:
+      label: Daftar koleksi dan varietas ikan
+      description: Contoh: Arwana Super Red; Louhan Kamfa; Koi Kohaku dan Showa. Cantumkan ukuran atau kode ikan hanya jika ingin dipublikasikan.
