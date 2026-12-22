@@ -1,0 +1,21 @@
+{
+  "id": "/smart-tools/",
+  "name": "LDV Smart Tools",
+  "short_name": "LDV Tools",
+  "description": "Alat digital gratis dan praktis dari LUKI DIGITAL VISION.",
+  "lang": "id",
+  "start_url": "/smart-tools/",
+  "scope": "/smart-tools/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071326",
+  "theme_color": "#09172b",
+  "icons": [
+    {
+      "src": "/smart-tools/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
