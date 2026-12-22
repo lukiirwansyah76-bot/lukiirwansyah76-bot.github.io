@@ -1,0 +1,71 @@
+name: Ajukan Profil Breeder atau Penjual Ikan Hias
+description: Kirim data usaha arwana, louhan, koi, atau ikan hias lainnya untuk ditinjau LDV Animal World.
+title: "[DIREKTORI IKAN] "
+labels: ["direktori-ikan"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih telah mengajukan profil. Pengiriman formulir tidak otomatis membuat usaha masuk direktori. Tim LDV akan memeriksa kelengkapan dan sumber publik. Jangan tulis nomor identitas pribadi, data rekening, atau informasi rahasia.
+  - type: input
+    id: business
+    attributes:
+      label: Nama usaha / farm
+      placeholder: Nama toko atau breeder
+    validations:
+      required: true
+  - type: dropdown
+    id: fish
+    attributes:
+      label: Fokus ikan
+      options:
+        - Arwana
+        - Louhan / Flowerhorn
+        - Koi
+        - Cupang
+        - Guppy
+        - Ikan hias lainnya
+        - Lebih dari satu kategori
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Kota dan provinsi
+      placeholder: Contoh: Blitar, Jawa Timur
+    validations:
+      required: true
+  - type: textarea
+    id: address
+    attributes:
+      label: Alamat usaha yang boleh dipublikasikan
+      description: Jangan masukkan alamat rumah pribadi jika tidak digunakan sebagai alamat usaha publik.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Kontak bisnis publik
+      description: Nomor WhatsApp bisnis atau akun media sosial usaha. Pastikan pemilik setuju dipublikasikan.
+      placeholder: Nomor / tautan profil
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Situs web / katalog / akun resmi
+      placeholder: https://
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Bukti usaha dan sumber verifikasi
+      description: Cantumkan tautan situs, peta, profil asosiasi, dokumentasi farm, atau sumber publik lain.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Persetujuan publikasi
+      options:
+        - label: Saya berwenang mengirim data ini dan menyetujui informasi bisnis di atas ditampilkan secara publik jika lolos pemeriksaan LDV.
+          required: true
