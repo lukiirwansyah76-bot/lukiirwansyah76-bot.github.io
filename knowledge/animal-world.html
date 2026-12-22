@@ -17,7 +17,7 @@
 <style id="ldv-heading-refresh">h1,.hero h1{font-size:clamp(3rem,8.5vw,5.6rem)!important;line-height:1.02!important;font-weight:950!important;letter-spacing:-.045em!important;color:#fff!important;text-shadow:0 4px 28px #00d9ff65!important;text-wrap:balance}h2,.section h2{font-size:clamp(2.35rem,5.2vw,3.35rem)!important;line-height:1.08!important;font-weight:950!important;color:#ffcf4a!important;text-shadow:0 3px 22px #ffb30045!important;text-wrap:balance;border-left:6px solid #ffcf4a;padding-left:14px}h3,.card h3{font-size:clamp(1.55rem,3.2vw,2rem)!important;line-height:1.18!important;font-weight:900!important;color:#65e6ff!important}.article-item b{font-size:clamp(1.3rem,2.5vw,1.65rem)!important;line-height:1.22!important;font-weight:900!important;color:#ffd45c!important;display:block;margin-bottom:8px;text-shadow:0 2px 12px #ffbf3535!important}.feature h3{font-size:clamp(1.8rem,3.5vw,2.3rem)!important;color:#ffd45c!important}@media(max-width:600px){h1,.hero h1{font-size:clamp(2.65rem,11vw,3.5rem)!important}h2,.section h2{font-size:clamp(2.05rem,9vw,2.65rem)!important;padding-left:11px}h3,.card h3{font-size:1.5rem!important}.article-item b{font-size:1.32rem!important}}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a><a href="#betta-pedigree">Silsilah Cupang</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="kicker">LDV KNOWLEDGE MEDIA · ANIMAL & FARM WORLD</div><h1>Selami dunia <span>hewan.</span><br>Belajar, merawat, berkembang.</h1><p class="lead">Pusat informasi dan edukasi tentang hewan peliharaan, ikan hias, unggas, burung, breeding, kesehatan, serta peternakan. Dari hobi rumahan hingga pengelolaan usaha.</p><div class="hero-panel"><div class="kicker">ANIMAL NEWS · BREEDING · PET CARE · FARMING</div><strong>One living world. Many ways to learn.</strong><p>Berita dan panduan dipilih berdasarkan manfaat, ketepatan informasi, sumber yang dapat diperiksa, serta kesejahteraan hewan.</p></div></section>
 <section class="section" id="animal-news">
@@ -81,6 +81,22 @@
 <p class="tool-small">Privasi: catatan disimpan lokal di browser (localStorage), tidak dikirim ke server dan tidak otomatis tersinkron ke perangkat lain. Menghapus data browser dapat menghapus catatan.</p>
 </article>
 
+<article class="card" id="betta-pedigree">
+<span class="tag">BETTA LINEAGE · PEDIGREE TRACKER</span>
+<h3>Database silsilah & generasi cupang</h3>
+<p>Hubungkan kode anakan dengan induk jantan dan betina. Catat generasi, ciri yang diamati, serta tanggal agar asal-usul ikan lebih mudah ditelusuri.</p>
+<label for="pedigree-fish">Kode ikan / anakan</label><input id="pedigree-fish" type="text" maxlength="60" placeholder="Contoh: F1-AVT-001">
+<label for="pedigree-male">Kode induk jantan (sire)</label><input id="pedigree-male" type="text" maxlength="60" placeholder="Contoh: J-AVT-01">
+<label for="pedigree-female">Kode induk betina (dam)</label><input id="pedigree-female" type="text" maxlength="60" placeholder="Contoh: B-MC-03">
+<label for="pedigree-generation">Generasi</label><select id="pedigree-generation"><option value="P">P · Indukan awal</option><option value="F1" selected>F1</option><option value="F2">F2</option><option value="F3">F3</option><option value="F4+">F4 atau lebih</option><option value="Backcross">Backcross</option><option value="Outcross">Outcross</option></select>
+<label for="pedigree-date">Tanggal lahir / menetas (perkiraan boleh)</label><input id="pedigree-date" type="date">
+<label for="pedigree-traits">Ciri / hasil pengamatan</label><textarea id="pedigree-traits" rows="2" maxlength="400" placeholder="Contoh: dasar gelap, pola marble, bukaan ekor..."></textarea>
+<button type="button" id="pedigree-save" class="tool-button">Simpan data silsilah</button>
+<button type="button" id="pedigree-export" class="tool-button" style="background:#72e4ff">Ekspor cadangan JSON</button>
+<div class="tool-result" id="pedigree-status" aria-live="polite">Data silsilah tersimpan lokal di browser perangkat ini.</div>
+<div id="pedigree-records" class="saved-records" aria-live="polite"></div>
+<p class="tool-small">Data ini bersifat pribadi dan lokal, belum menjadi database publik atau sinkronisasi cloud. Ekspor JSON secara berkala untuk membuat cadangan. Kode induk harus konsisten agar hubungan generasi dapat ditelusuri.</p>
+</article>
 <article class="card" id="animal-care-planner">
 <span class="tag">CARE & FARM REMINDER</span>
 <h3>Kalender perawatan hewan</h3>
@@ -210,6 +226,34 @@ byId('breed-save').addEventListener('click',function(){
  catch(e){byId('breed-status').textContent='Browser tidak dapat menyimpan data. Periksa ruang penyimpanan atau pengaturan privasi browser.';}
 });
 
+const pedigreeKey='ldv_animal_world_pedigree_v1';
+function readPedigree(){try{const v=JSON.parse(localStorage.getItem(pedigreeKey)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function renderPedigree(){
+ const host=byId('pedigree-records');host.textContent='';
+ const records=readPedigree().slice().sort((a,b)=>a.fish.localeCompare(b.fish));
+ if(!records.length){const p=document.createElement('p');p.className='tool-small';p.textContent='Belum ada data silsilah tersimpan.';host.appendChild(p);return;}
+ records.forEach(record=>{
+  const card=document.createElement('div');card.className='saved-record';
+  const title=document.createElement('strong');title.textContent=record.fish+' · '+record.generation;
+  const parents=document.createElement('div');parents.textContent='Jantan: '+record.male+' | Betina: '+record.female;
+  const date=document.createElement('div');date.textContent='Tanggal: '+(record.date||'Belum dicatat');
+  const traits=document.createElement('div');traits.textContent='Ciri: '+(record.traits||'Belum dicatat');
+  const del=document.createElement('button');del.type='button';del.textContent='Hapus data';
+  del.addEventListener('click',()=>{localStorage.setItem(pedigreeKey,JSON.stringify(readPedigree().filter(x=>x.id!==record.id)));renderPedigree();byId('pedigree-status').textContent='Data silsilah dihapus dari browser ini.';});
+  card.append(title,parents,date,traits,del);host.appendChild(card);
+ });
+}
+byId('pedigree-save').addEventListener('click',function(){
+ const fish=byId('pedigree-fish').value.trim(),male=byId('pedigree-male').value.trim(),female=byId('pedigree-female').value.trim(),generation=byId('pedigree-generation').value,date=byId('pedigree-date').value,traits=byId('pedigree-traits').value.trim();
+ if(!fish||!male||!female){byId('pedigree-status').textContent='Isi kode ikan/anakan serta kode kedua induknya.';return;}
+ if(fish.toLowerCase()===male.toLowerCase()||fish.toLowerCase()===female.toLowerCase()){byId('pedigree-status').textContent='Kode ikan tidak boleh sama dengan kode induknya sendiri.';return;}
+ try{const records=readPedigree();if(records.some(x=>x.fish.toLowerCase()===fish.toLowerCase())){byId('pedigree-status').textContent='Kode ikan sudah ada. Gunakan kode unik agar silsilah tidak tertukar.';return;}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),fish,male,female,generation,date,traits});localStorage.setItem(pedigreeKey,JSON.stringify(records));byId('pedigree-status').textContent='Data silsilah berhasil disimpan.';byId('pedigree-fish').value='';byId('pedigree-male').value='';byId('pedigree-female').value='';byId('pedigree-date').value='';byId('pedigree-traits').value='';renderPedigree();}
+ catch(e){byId('pedigree-status').textContent='Browser tidak dapat menyimpan data. Ekspor atau periksa ruang penyimpanan browser.';}
+});
+byId('pedigree-export').addEventListener('click',function(){
+ const data=JSON.stringify({app:'LDV Animal World Betta Pedigree',exportedAt:new Date().toISOString(),records:readPedigree()},null,2);
+ const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ldv-betta-pedigree-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);byId('pedigree-status').textContent='File cadangan JSON dibuat. Simpan file ini di tempat aman.';
+});
 const careKey='ldv_animal_world_care_schedule_v1';
 function readCare(){try{const v=JSON.parse(localStorage.getItem(careKey)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
 function renderCare(){
@@ -234,6 +278,7 @@ byId('care-save').addEventListener('click',function(){
  catch(e){byId('care-status').textContent='Browser tidak dapat menyimpan jadwal. Periksa ruang penyimpanan atau pengaturan privasi.';}
 });
 renderCare();
+renderPedigree();
 
 renderRecords();
 })();
