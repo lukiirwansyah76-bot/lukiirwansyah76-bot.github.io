@@ -81,3 +81,38 @@ body:
     attributes:
       label: Daftar koleksi dan varietas ikan
       description: Contoh: Arwana Super Red; Louhan Kamfa; Koi Kohaku dan Showa. Cantumkan ukuran atau kode ikan hanya jika ingin dipublikasikan.
+
+  - type: dropdown
+    id: listing_submit
+    attributes:
+      label: Apakah ingin mengajukan ikan untuk etalase pilihan LDV?
+      options:
+        - Tidak, hanya profil usaha
+        - Ya, ajukan satu atau beberapa ikan
+    validations:
+      required: true
+  - type: textarea
+    id: fish_listing_details
+    attributes:
+      label: Detail ikan yang diajukan
+      description: Satu ikan per baris. Cantumkan spesies/kategori, varietas, kode ikan bila ada, ukuran dalam cm, harga penawaran dan mata uang, status stok, serta kota. Contoh format: Koi | Kohaku | K-01 | 35 cm | Rp 850.000 | tersedia saat 22-12-2026 | Blitar.
+      placeholder: Arwana | Super Red | AR-01 | 25 cm | Rp ... | tersedia / terjual | Kota
+  - type: input
+    id: listing_photo
+    attributes:
+      label: Tautan foto langsung ikan yang diajukan
+      description: Gunakan tautan publik yang bisa dibuka tanpa login. Foto harus milik sendiri atau ada izin tertulis untuk dipublikasikan.
+      placeholder: https://
+  - type: input
+    id: listing_updated
+    attributes:
+      label: Tanggal terakhir harga dan stok diperbarui
+      description: Gunakan format tanggal yang jelas, misalnya 22 Desember 2026.
+      placeholder: Tanggal / bulan / tahun
+  - type: checkboxes
+    id: listing_consent
+    attributes:
+      label: Persetujuan etalase
+      options:
+        - label: Saya menyatakan informasi harga dan stok adalah benar saat tanggal pembaruan, bersedia memberi tahu LDV jika berubah, serta mengizinkan LDV menampilkan foto dan informasi ikan ini secara publik.
+          required: false
