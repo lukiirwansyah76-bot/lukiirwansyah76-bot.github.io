@@ -7,6 +7,11 @@
 <title>LDV Smart Tools — Alat Online Gratis untuk Kebutuhan Sehari-hari</title>
 <meta name="description" content="Kumpulan alat online gratis LDV Smart Tools: kalkulator diskon, persentase, keuntungan, margin, penghitung kata, pemformat teks, konversi satuan, QR, dan alat gambar.">
 <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/smart-tools/">
+<link rel="manifest" href="/smart-tools/manifest.webmanifest">
+<link rel="icon" href="/smart-tools/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LDV Tools">
+<meta name="mobile-web-app-capable" content="yes">
 <meta property="og:title" content="LDV Smart Tools — Practical tools for everyday life">
 <meta property="og:description" content="Alat digital gratis, praktis, dan mudah digunakan dari LUKI DIGITAL VISION.">
 <meta property="og:type" content="website">
@@ -19,7 +24,7 @@
 <body>
 <header><div class="wrap nav"><a class="brand" href="./">LDV <b>SMART TOOLS</b><small>A LUKI DIGITAL VISION UNIT</small></a><nav class="navlinks"><a href="#tools">Semua Alat</a><a href="#about">Tentang</a><a href="https://lukiirwansyah76-bot.github.io/">LDV Home ↗</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">FREE ONLINE UTILITIES · PRACTICAL DIGITAL SOLUTIONS</div><h1>Smart tools for<br><span>everyday life.</span></h1><p class="lead">Alat digital yang sederhana, cepat, dan mudah digunakan. Bantu hitung, rapikan teks, konversi, dan olah gambar langsung dari browser.</p><div class="proof"><span class="pill">✓ Gratis digunakan</span><span class="pill">✓ Ramah Android</span><span class="pill">✓ Tanpa registrasi</span><span class="pill">✓ Banyak proses di perangkat</span></div></section>
+<section class="hero"><div class="eyebrow">FREE ONLINE UTILITIES · PRACTICAL DIGITAL SOLUTIONS</div><h1>Smart tools for<br><span>everyday life.</span></h1><p class="lead">Alat digital yang sederhana, cepat, dan mudah digunakan. Bantu hitung, rapikan teks, konversi, dan olah gambar langsung dari browser.</p><div class="proof"><span class="pill" id="connectionStatus">● Memeriksa koneksi...</span><span class="pill">✓ Gratis digunakan</span><span class="pill">✓ Ramah Android</span><span class="pill">✓ Tanpa registrasi</span><span class="pill">✓ Banyak proses di perangkat</span></div></section>
 <section id="tools"><div class="sectionhead"><div><div class="eyebrow">TOOL DIRECTORY</div><h2>Temukan alat yang Anda butuhkan</h2><p>Pilih alat, masukkan data, lalu gunakan hasilnya.</p></div><span class="count" id="count">12 alat tersedia</span></div>
 <div class="searchbox"><input id="search" type="search" placeholder="Cari alat, misalnya diskon, kata, gambar..." aria-label="Cari alat"><div class="filters" id="filters"><button class="active" data-cat="all">Semua</button><button data-cat="calc">Kalkulator</button><button data-cat="text">Teks & Produktivitas</button><button data-cat="convert">Konversi</button><button data-cat="image">Gambar</button><button data-cat="digital">Digital</button></div></div>
 <div class="grid" id="cards">
@@ -55,6 +60,21 @@
 <footer><div class="wrap">© <span id="year"></span> <b>LUKI DIGITAL VISION · LDV SMART TOOLS</b><br>Practical digital solutions for everyday life.</div></footer>
 <script>
 const $=id=>document.getElementById(id), num=id=>Number($(id).value), fmt=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:2}).format(n), rup=n=>'Rp'+new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(n), out=(id,html)=>$(id).innerHTML=html;
+function updateConnectionStatus(){
+  const el=$('connectionStatus');
+  if(!el)return;
+  el.textContent=navigator.onLine?'● Online · Mode offline siap setelah tersimpan':'● Offline · Alat lokal tetap bisa digunakan';
+  el.style.borderColor=navigator.onLine?'#2c5978':'#b7791f';
+}
+window.addEventListener('online',updateConnectionStatus);
+window.addEventListener('offline',updateConnectionStatus);
+updateConnectionStatus();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('/smart-tools/sw.js')
+      .catch(error=>console.warn('Service worker belum dapat didaftarkan:',error));
+  });
+}
 $('year').textContent=new Date().getFullYear();
 let category='all';
 function filterCards(){const q=$('search').value.toLowerCase().trim();let n=0;document.querySelectorAll('.toolcard').forEach(c=>{const ok=(category==='all'||c.dataset.cat===category)&&(!q||(c.dataset.key+' '+c.innerText).toLowerCase().includes(q));c.classList.toggle('hidden',!ok);if(ok)n++});$('count').textContent=n+' alat ditampilkan';$('empty').style.display=n?'none':'block'}
