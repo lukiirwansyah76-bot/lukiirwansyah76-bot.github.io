@@ -17,7 +17,7 @@
 <style id="ldv-heading-refresh">h1,.hero h1{font-size:clamp(3rem,8.5vw,5.6rem)!important;line-height:1.02!important;font-weight:950!important;letter-spacing:-.045em!important;color:#fff!important;text-shadow:0 4px 28px #00d9ff65!important;text-wrap:balance}h2,.section h2{font-size:clamp(2.35rem,5.2vw,3.35rem)!important;line-height:1.08!important;font-weight:950!important;color:#ffcf4a!important;text-shadow:0 3px 22px #ffb30045!important;text-wrap:balance;border-left:6px solid #ffcf4a;padding-left:14px}h3,.card h3{font-size:clamp(1.55rem,3.2vw,2rem)!important;line-height:1.18!important;font-weight:900!important;color:#65e6ff!important}.article-item b{font-size:clamp(1.3rem,2.5vw,1.65rem)!important;line-height:1.22!important;font-weight:900!important;color:#ffd45c!important;display:block;margin-bottom:8px;text-shadow:0 2px 12px #ffbf3535!important}.feature h3{font-size:clamp(1.8rem,3.5vw,2.3rem)!important;color:#ffd45c!important}@media(max-width:600px){h1,.hero h1{font-size:clamp(2.65rem,11vw,3.5rem)!important}h2,.section h2{font-size:clamp(2.05rem,9vw,2.65rem)!important;padding-left:11px}h3,.card h3{font-size:1.5rem!important}.article-item b{font-size:1.32rem!important}}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#ikan-unggulan">Arwana · Louhan · Koi</a><a href="#panduan-ikan-unggulan">Panduan Ikan</a><a href="#katalog-varietas">Katalog Varietas</a><a href="#breeder-showcase">Breeder Showcase</a><a href="#buku-koleksi-ikan">Buku Koleksi</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a><a href="#fish-health-center">Fish Health Center</a><a href="#betta-pedigree">Silsilah Cupang</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#ikan-unggulan">Arwana · Louhan · Koi</a><a href="#panduan-ikan-unggulan">Panduan Ikan</a><a href="#katalog-varietas">Katalog Varietas</a><a href="#breeder-showcase">Breeder Showcase</a><a href="#buku-koleksi-ikan">Buku Koleksi</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a><a href="#fish-health-center">Fish Health Center</a><a href="#kalkulator-volume">Kalkulator Volume</a><a href="#betta-pedigree">Silsilah Cupang</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="kicker">LDV KNOWLEDGE MEDIA · ANIMAL & FARM WORLD</div><h1>Selami dunia <span>hewan.</span><br>Belajar, merawat, berkembang.</h1><p class="lead">Pusat informasi dan edukasi tentang hewan peliharaan, ikan hias, unggas, burung, breeding, kesehatan, serta peternakan. Dari hobi rumahan hingga pengelolaan usaha.</p><div class="hero-panel"><div class="kicker">ANIMAL NEWS · BREEDING · PET CARE · FARMING</div><strong>One living world. Many ways to learn.</strong><p>Berita dan panduan dipilih berdasarkan manfaat, ketepatan informasi, sumber yang dapat diperiksa, serta kesejahteraan hewan.</p></div></section>
 <section class="section" id="animal-news">
@@ -245,6 +245,39 @@
 <div class="tool-result" id="care-status" aria-live="polite">Jadwal disimpan lokal pada browser perangkat ini.</div>
 <div id="care-list" class="saved-records" aria-live="polite"></div>
 <p class="tool-small">Ini adalah daftar pengingat di halaman, bukan alarm otomatis. Buka kembali halaman untuk melihat jadwal. Data tidak tersinkron ke perangkat lain.</p>
+</article>
+</div>
+</section>
+<section class="section" id="kalkulator-volume">
+<div class="kicker">LDV ANIMAL WORLD · ONLINE CALCULATOR</div>
+<h2>Kalkulator Volume Kolam & Akuarium</h2>
+<p class="lead" style="font-size:15px">Hitung perkiraan kapasitas air berdasarkan ukuran bagian yang terisi air, lalu hitung kebutuhan air untuk penggantian berkala.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+<article class="card">
+<span class="tag">VOLUME AIR</span><h3>Hitung kapasitas</h3>
+<label for="tank-shape">Bentuk wadah</label><select id="tank-shape"><option value="rect">Persegi / persegi panjang</option><option value="cyl">Silinder / bulat</option></select>
+<div id="tank-rect-fields">
+<label for="tank-length">Panjang bagian dalam (cm)</label><input id="tank-length" type="number" min="1" step="0.1" placeholder="Contoh: 120">
+<label for="tank-width">Lebar bagian dalam (cm)</label><input id="tank-width" type="number" min="1" step="0.1" placeholder="Contoh: 50">
+</div>
+<div id="tank-cyl-fields" hidden>
+<label for="tank-diameter">Diameter bagian dalam (cm)</label><input id="tank-diameter" type="number" min="1" step="0.1" placeholder="Contoh: 80">
+</div>
+<label for="tank-height">Tinggi air (cm)</label><input id="tank-height" type="number" min="1" step="0.1" placeholder="Contoh: 45">
+<label for="tank-change">Persentase air yang akan diganti (%)</label><input id="tank-change" type="number" min="0" max="100" step="1" value="20">
+<button type="button" class="tool-button" id="tank-calculate">Hitung volume</button>
+<div class="tool-result" id="tank-result" aria-live="polite">Masukkan ukuran bagian dalam wadah dan tinggi air.</div>
+</article>
+<article class="card">
+<span class="tag">PANDUAN PENGUKURAN</span><h3>Cara membaca hasil</h3>
+<ul>
+<li>Ukur panjang, lebar, diameter, dan tinggi air dari sisi dalam wadah, bukan ukuran luar.</li>
+<li>Untuk wadah persegi: panjang × lebar × tinggi air.</li>
+<li>Untuk wadah silinder: π × radius² × tinggi air.</li>
+<li>Hasil cm³ dibagi 1.000 untuk perkiraan liter.</li>
+<li>Persentase penggantian air dihitung dari volume geometris yang diperkirakan.</li>
+</ul>
+<p class="tool-small">Hasil adalah estimasi geometris. Substrat, batu, dekorasi, filter internal, bentuk tidak beraturan, dan ruang kosong membuat volume air nyata bisa lebih kecil. Jangan gunakan angka ini sebagai aturan jumlah ikan per liter. Kebutuhan populasi bergantung spesies, ukuran dewasa, perilaku, filtrasi, aerasi, dan kualitas pemeliharaan.</p>
 </article>
 </div>
 </section>
@@ -506,5 +539,26 @@ byId('fish-health-export').addEventListener('click',()=>{const data=JSON.stringi
 healthRender(water,'wq-records');healthRender(quar,'q-records');healthRender(obs,'health-records');
 }
 healthInit();
+
+(function initTankCalculator(){
+ const shape=byId('tank-shape'),rect=byId('tank-rect-fields'),cyl=byId('tank-cyl-fields'),result=byId('tank-result');
+ shape.addEventListener('change',()=>{const isRect=shape.value==='rect';rect.hidden=!isRect;cyl.hidden=isRect;result.textContent='Masukkan ukuran wadah dan tinggi air.';});
+ byId('tank-calculate').addEventListener('click',()=>{
+  const height=Number(byId('tank-height').value),change=Number(byId('tank-change').value);
+  if(!Number.isFinite(height)||height<=0||byId('tank-height').value===''||!Number.isFinite(change)||change<0||change>100){result.textContent='Masukkan tinggi air yang valid dan persentase penggantian antara 0–100%.';return;}
+  let volume;
+  if(shape.value==='rect'){
+   const length=Number(byId('tank-length').value),width=Number(byId('tank-width').value);
+   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||byId('tank-length').value===''||byId('tank-width').value===''){result.textContent='Isi panjang dan lebar bagian dalam dengan angka lebih dari nol.';return;}
+   volume=length*width*height/1000;
+  }else{
+   const diameter=Number(byId('tank-diameter').value);
+   if(!Number.isFinite(diameter)||diameter<=0||byId('tank-diameter').value===''){result.textContent='Isi diameter bagian dalam dengan angka lebih dari nol.';return;}
+   volume=Math.PI*Math.pow(diameter/2,2)*height/1000;
+  }
+  const replacement=volume*change/100;
+  result.textContent='Perkiraan volume: '+volume.toLocaleString('id-ID',{maximumFractionDigits:2})+' liter. Air untuk diganti ('+change+'%): '+replacement.toLocaleString('id-ID',{maximumFractionDigits:2})+' liter. Ukuran ini belum mengurangi ruang yang ditempati dekorasi dan peralatan.';
+ });
+})();
 </script>
 </body></html>
