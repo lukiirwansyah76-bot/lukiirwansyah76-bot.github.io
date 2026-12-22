@@ -17,7 +17,7 @@
 <style id="ldv-heading-refresh">h1,.hero h1{font-size:clamp(3rem,8.5vw,5.6rem)!important;line-height:1.02!important;font-weight:950!important;letter-spacing:-.045em!important;color:#fff!important;text-shadow:0 4px 28px #00d9ff65!important;text-wrap:balance}h2,.section h2{font-size:clamp(2.35rem,5.2vw,3.35rem)!important;line-height:1.08!important;font-weight:950!important;color:#ffcf4a!important;text-shadow:0 3px 22px #ffb30045!important;text-wrap:balance;border-left:6px solid #ffcf4a;padding-left:14px}h3,.card h3{font-size:clamp(1.55rem,3.2vw,2rem)!important;line-height:1.18!important;font-weight:900!important;color:#65e6ff!important}.article-item b{font-size:clamp(1.3rem,2.5vw,1.65rem)!important;line-height:1.22!important;font-weight:900!important;color:#ffd45c!important;display:block;margin-bottom:8px;text-shadow:0 2px 12px #ffbf3535!important}.feature h3{font-size:clamp(1.8rem,3.5vw,2.3rem)!important;color:#ffd45c!important}@media(max-width:600px){h1,.hero h1{font-size:clamp(2.65rem,11vw,3.5rem)!important}h2,.section h2{font-size:clamp(2.05rem,9vw,2.65rem)!important;padding-left:11px}h3,.card h3{font-size:1.5rem!important}.article-item b{font-size:1.32rem!important}}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#ikan-unggulan">Arwana · Louhan · Koi</a><a href="#panduan-ikan-unggulan">Panduan Ikan</a><a href="#katalog-varietas">Katalog Varietas</a><a href="#breeder-showcase">Breeder Showcase</a><a href="#buku-koleksi-ikan">Buku Koleksi</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a><a href="#fish-health-center">Fish Health Center</a><a href="#kalkulator-volume">Kalkulator Volume</a><a href="#betta-pedigree">Silsilah Cupang</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#ikan-unggulan">Arwana · Louhan · Koi</a><a href="#panduan-ikan-unggulan">Panduan Ikan</a><a href="#katalog-varietas">Katalog Varietas</a><a href="#breeder-showcase">Breeder Showcase</a><a href="#buku-koleksi-ikan">Buku Koleksi</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a><a href="#fish-health-center">Fish Health Center</a><a href="#kalkulator-volume">Kalkulator Volume</a><a href="#kalkulator-biaya-koi">Biaya Kolam Koi</a><a href="#betta-pedigree">Silsilah Cupang</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="kicker">LDV KNOWLEDGE MEDIA · ANIMAL & FARM WORLD</div><h1>Selami dunia <span>hewan.</span><br>Belajar, merawat, berkembang.</h1><p class="lead">Pusat informasi dan edukasi tentang hewan peliharaan, ikan hias, unggas, burung, breeding, kesehatan, serta peternakan. Dari hobi rumahan hingga pengelolaan usaha.</p><div class="hero-panel"><div class="kicker">ANIMAL NEWS · BREEDING · PET CARE · FARMING</div><strong>One living world. Many ways to learn.</strong><p>Berita dan panduan dipilih berdasarkan manfaat, ketepatan informasi, sumber yang dapat diperiksa, serta kesejahteraan hewan.</p></div></section>
 <section class="section" id="animal-news">
@@ -280,6 +280,36 @@
 <p class="tool-small">Hasil adalah estimasi geometris. Substrat, batu, dekorasi, filter internal, bentuk tidak beraturan, dan ruang kosong membuat volume air nyata bisa lebih kecil. Jangan gunakan angka ini sebagai aturan jumlah ikan per liter. Kebutuhan populasi bergantung spesies, ukuran dewasa, perilaku, filtrasi, aerasi, dan kualitas pemeliharaan.</p>
 </article>
 </div>
+</section>
+<section class="section" id="kalkulator-biaya-koi">
+<div class="kicker">LDV ANIMAL WORLD · KOI POND MANAGEMENT</div>
+<h2>Kalkulator Biaya Pakan & Perawatan Kolam Koi</h2>
+<p class="lead" style="font-size:15px">Perkirakan kebutuhan pakan dari biomassa ikan dan persentase pemberian pakan yang kamu tentukan sendiri. Gabungkan dengan biaya rutin kolam untuk melihat gambaran anggaran.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+<article class="card">
+<span class="tag">FEED BUDGET</span><h3>Estimasi kebutuhan pakan</h3>
+<label for="koi-count">Jumlah koi (ekor)</label><input id="koi-count" type="number" min="1" step="1" placeholder="Contoh: 12">
+<label for="koi-weight">Rata-rata bobot per koi (gram)</label><input id="koi-weight" type="number" min="1" step="1" placeholder="Contoh: 350">
+<label for="koi-rate">Pakan per hari (% dari total bobot ikan)</label><input id="koi-rate" type="number" min="0.01" max="10" step="0.01" placeholder="Masukkan sesuai kondisi dan panduan pakan">
+<label for="koi-days">Periode perhitungan (hari)</label><input id="koi-days" type="number" min="1" max="366" step="1" value="30">
+<label for="koi-feed-price">Harga pakan per kg (Rp)</label><input id="koi-feed-price" type="number" min="0" step="500" placeholder="Contoh: 85000">
+<button type="button" class="tool-button" id="koi-feed-calc">Hitung kebutuhan pakan</button>
+<div class="tool-result" id="koi-feed-result" aria-live="polite">Isi data ikan, rasio pakan, periode, dan harga.</div>
+<p class="tool-small">Rasio pakan bukan angka rekomendasi universal. Sesuaikan dengan suhu, kualitas air, ukuran dan kondisi ikan, jenis pakan, serta arahan produsen atau ahli koi. Jangan memaksakan pakan jika ikan tidak aktif makan atau kualitas air bermasalah.</p>
+</article>
+<article class="card">
+<span class="tag">MONTHLY POND COST</span><h3>Biaya perawatan kolam</h3>
+<label for="koi-electric">Listrik pompa, filter, dan aerasi (Rp/bulan)</label><input id="koi-electric" type="number" min="0" step="1000" value="0">
+<label for="koi-water">Air dan penggantian air (Rp/bulan)</label><input id="koi-water" type="number" min="0" step="1000" value="0">
+<label for="koi-filter">Media filter dan perlengkapan (Rp/bulan)</label><input id="koi-filter" type="number" min="0" step="1000" value="0">
+<label for="koi-care">Test kit dan perawatan air (Rp/bulan)</label><input id="koi-care" type="number" min="0" step="1000" value="0">
+<label for="koi-other">Biaya lain-lain (Rp/bulan)</label><input id="koi-other" type="number" min="0" step="1000" value="0">
+<button type="button" class="tool-button" id="koi-cost-calc">Hitung biaya perawatan</button>
+<div class="tool-result" id="koi-cost-result" aria-live="polite">Masukkan biaya bulanan. Nilai awal Rp0 dapat diganti.</div>
+<p class="tool-small">Masukkan biaya aktual atau rata-rata tagihan. Penggantian media, perbaikan pompa, karantina, dan biaya dokter hewan dapat dicatat sebagai biaya lain-lain bila diperlukan.</p>
+</article>
+</div>
+<div class="note" style="margin-top:16px"><strong>Catatan:</strong> Kalkulator ini alat bantu anggaran, bukan instruksi pemberian pakan atau penilaian kesehatan. Kebutuhan koi dipengaruhi suhu, musim, ukuran, kondisi ikan, kepadatan, filtrasi, dan kualitas air. Periksa parameter air dan hentikan pemberian pakan berlebih; sisa pakan dapat membebani sistem kolam.</div>
 </section>
 <section class="section" id="fish-health-center">
 <div class="kicker">LDV ANIMAL WORLD · FISH HEALTH & WATER QUALITY</div>
@@ -558,6 +588,27 @@ healthInit();
   }
   const replacement=volume*change/100;
   result.textContent='Perkiraan volume: '+volume.toLocaleString('id-ID',{maximumFractionDigits:2})+' liter. Air untuk diganti ('+change+'%): '+replacement.toLocaleString('id-ID',{maximumFractionDigits:2})+' liter. Ukuran ini belum mengurangi ruang yang ditempati dekorasi dan peralatan.';
+ });
+})();
+
+(function initKoiBudget(){
+ const byId=id=>document.getElementById(id);
+ const money=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+ byId('koi-feed-calc').addEventListener('click',()=>{
+  const count=Number(byId('koi-count').value),weight=Number(byId('koi-weight').value),rate=Number(byId('koi-rate').value),days=Number(byId('koi-days').value),price=Number(byId('koi-feed-price').value);
+  if([count,weight,rate,days,price].some((v)=>!Number.isFinite(v))||byId('koi-count').value===''||byId('koi-weight').value===''||byId('koi-rate').value===''||byId('koi-feed-price').value===''||count<=0||weight<=0||rate<=0||rate>10||days<=0||days>366||price<0){
+   byId('koi-feed-result').textContent='Periksa input. Jumlah, bobot, rasio, dan hari harus valid; harga tidak boleh negatif.';return;
+  }
+  const biomassKg=count*weight/1000,feedKg=biomassKg*(rate/100)*days,cost=feedKg*price;
+  byId('koi-feed-result').textContent='Total biomassa perkiraan: '+biomassKg.toLocaleString('id-ID',{maximumFractionDigits:2})+' kg\nKebutuhan pakan per hari: '+(feedKg/days*1000).toLocaleString('id-ID',{maximumFractionDigits:0})+' gram\nKebutuhan pakan '+days+' hari: '+feedKg.toLocaleString('id-ID',{maximumFractionDigits:2})+' kg\nEstimasi biaya pakan: '+money(cost);
+ });
+ byId('koi-cost-calc').addEventListener('click',()=>{
+  const ids=['koi-electric','koi-water','koi-filter','koi-care','koi-other'];
+  const values=ids.map(id=>byId(id).value===''?0:Number(byId(id).value));
+  if(values.some(v=>!Number.isFinite(v)||v<0)){byId('koi-cost-result').textContent='Masukkan biaya nol atau angka positif.';return;}
+  const labels=['Listrik','Air','Filter/perlengkapan','Test kit/perawatan air','Lain-lain'];
+  const total=values.reduce((a,b)=>a+b,0);
+  byId('koi-cost-result').textContent=labels.map((label,i)=>label+': '+money(values[i])).join('\n')+'\nTotal perawatan per bulan: '+money(total);
  });
 })();
 </script>
