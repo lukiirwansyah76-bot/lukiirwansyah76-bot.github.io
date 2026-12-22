@@ -17,7 +17,7 @@
 <style id="ldv-heading-refresh">h1,.hero h1{font-size:clamp(3rem,8.5vw,5.6rem)!important;line-height:1.02!important;font-weight:950!important;letter-spacing:-.045em!important;color:#fff!important;text-shadow:0 4px 28px #00d9ff65!important;text-wrap:balance}h2,.section h2{font-size:clamp(2.35rem,5.2vw,3.35rem)!important;line-height:1.08!important;font-weight:950!important;color:#ffcf4a!important;text-shadow:0 3px 22px #ffb30045!important;text-wrap:balance;border-left:6px solid #ffcf4a;padding-left:14px}h3,.card h3{font-size:clamp(1.55rem,3.2vw,2rem)!important;line-height:1.18!important;font-weight:900!important;color:#65e6ff!important}.article-item b{font-size:clamp(1.3rem,2.5vw,1.65rem)!important;line-height:1.22!important;font-weight:900!important;color:#ffd45c!important;display:block;margin-bottom:8px;text-shadow:0 2px 12px #ffbf3535!important}.feature h3{font-size:clamp(1.8rem,3.5vw,2.3rem)!important;color:#ffd45c!important}@media(max-width:600px){h1,.hero h1{font-size:clamp(2.65rem,11vw,3.5rem)!important}h2,.section h2{font-size:clamp(2.05rem,9vw,2.65rem)!important;padding-left:11px}h3,.card h3{font-size:1.5rem!important}.article-item b{font-size:1.32rem!important}}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#ikan-unggulan">Arwana · Louhan · Koi</a><a href="#panduan-ikan-unggulan">Panduan Ikan</a><a href="#katalog-varietas">Katalog Varietas</a><a href="#breeder-showcase">Breeder Showcase</a><a href="#buku-koleksi-ikan">Buku Koleksi</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a><a href="#betta-pedigree">Silsilah Cupang</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./index.html">LUKI DIGITAL <span>VISION</span></a><nav><a href="./index.html">Knowledge Media</a><a href="../">LDV Home</a><a href="#kategori">Kategori</a><a href="#ikan-unggulan">Arwana · Louhan · Koi</a><a href="#panduan-ikan-unggulan">Panduan Ikan</a><a href="#katalog-varietas">Katalog Varietas</a><a href="#breeder-showcase">Breeder Showcase</a><a href="#buku-koleksi-ikan">Buku Koleksi</a><a href="#artikel">Artikel</a><a href="#animal-tools">Tools Online</a><a href="#fish-health-center">Fish Health Center</a><a href="#betta-pedigree">Silsilah Cupang</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="kicker">LDV KNOWLEDGE MEDIA · ANIMAL & FARM WORLD</div><h1>Selami dunia <span>hewan.</span><br>Belajar, merawat, berkembang.</h1><p class="lead">Pusat informasi dan edukasi tentang hewan peliharaan, ikan hias, unggas, burung, breeding, kesehatan, serta peternakan. Dari hobi rumahan hingga pengelolaan usaha.</p><div class="hero-panel"><div class="kicker">ANIMAL NEWS · BREEDING · PET CARE · FARMING</div><strong>One living world. Many ways to learn.</strong><p>Berita dan panduan dipilih berdasarkan manfaat, ketepatan informasi, sumber yang dapat diperiksa, serta kesejahteraan hewan.</p></div></section>
 <section class="section" id="animal-news">
@@ -248,6 +248,50 @@
 </article>
 </div>
 </section>
+<section class="section" id="fish-health-center">
+<div class="kicker">LDV ANIMAL WORLD · FISH HEALTH & WATER QUALITY</div>
+<h2>Fish Health & Water Quality Center</h2>
+<p class="lead" style="font-size:15px">Catat hasil tes air, pemeriksaan ikan, karantina, dan perawatan kolam atau akuarium. Data tersimpan di browser perangkat ini; ekspor JSON untuk membuat cadangan.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+<article class="card"><span class="tag">WATER QUALITY LOG</span><h3>Catatan kualitas air</h3>
+<label for="wq-unit">Kolam / akuarium</label><input id="wq-unit" maxlength="50" placeholder="Contoh: Kolam koi utama">
+<label for="wq-date">Tanggal pengukuran</label><input id="wq-date" type="date">
+<label for="wq-temp">Suhu (°C)</label><input id="wq-temp" type="number" step="0.1" min="0" max="50" placeholder="Contoh: 27">
+<label for="wq-ph">pH</label><input id="wq-ph" type="number" step="0.1" min="0" max="14" placeholder="Contoh: 7.2">
+<label for="wq-ammonia">Amonia (mg/L)</label><input id="wq-ammonia" type="number" step="0.01" min="0" placeholder="Contoh: 0">
+<label for="wq-nitrite">Nitrit (mg/L)</label><input id="wq-nitrite" type="number" step="0.01" min="0" placeholder="Contoh: 0">
+<label for="wq-nitrate">Nitrat (mg/L)</label><input id="wq-nitrate" type="number" step="0.1" min="0" placeholder="Contoh: 10">
+<label for="wq-notes">Catatan tambahan</label><textarea id="wq-notes" rows="2" placeholder="Warna air, aliran filter, pergantian air..."></textarea>
+<button class="tool-button" id="wq-save" type="button">Simpan hasil tes air</button><div class="tool-result" id="wq-status" aria-live="polite">Isi hasil pengukuran sesuai test kit.</div><div class="saved-records" id="wq-records"></div>
+</article>
+<article class="card"><span class="tag">QUARANTINE CHECKLIST</span><h3>Pemeriksaan ikan baru</h3>
+<p>Gunakan daftar ini sebelum ikan baru digabungkan ke kolam atau akuarium utama.</p>
+<div id="quarantine-checks">
+<label><input type="checkbox" class="q-check"> Wadah karantina dan peralatan terpisah sudah disiapkan</label>
+<label><input type="checkbox" class="q-check"> Identitas ikan, asal, dan riwayat pengiriman dicatat</label>
+<label><input type="checkbox" class="q-check"> Perilaku berenang dan respons makan diamati</label>
+<label><input type="checkbox" class="q-check"> Mata, kulit/sisik, insang, dan sirip diperiksa secara visual</label>
+<label><input type="checkbox" class="q-check"> Suhu dan parameter air dibandingkan secara bertahap</label>
+<label><input type="checkbox" class="q-check"> Tidak ada tanda sakit yang belum dievaluasi</label>
+</div>
+<label for="q-fish">Kode / nama ikan</label><input id="q-fish" maxlength="60" placeholder="Contoh: KOI-027">
+<label for="q-start">Tanggal mulai karantina</label><input id="q-start" type="date">
+<label for="q-notes">Catatan observasi</label><textarea id="q-notes" rows="2" placeholder="Asal ikan, kondisi awal, perkembangan..."></textarea>
+<button class="tool-button" id="q-save" type="button">Simpan catatan karantina</button><div class="tool-result" id="q-status" aria-live="polite">Checklist ini panduan observasi, bukan izin otomatis untuk mencampur ikan.</div><div class="saved-records" id="q-records"></div>
+</article>
+<article class="card"><span class="tag">HEALTH OBSERVATION</span><h3>Pengamatan kesehatan ikan</h3>
+<label for="health-fish">Kode / kelompok ikan</label><input id="health-fish" maxlength="60" placeholder="Contoh: AROWANA-01">
+<label for="health-date">Tanggal pengamatan</label><input id="health-date" type="date">
+<label for="health-sign">Temuan yang diamati</label><select id="health-sign"><option>Normal / tidak ada perubahan</option><option>Nafsu makan menurun</option><option>Berenang tidak normal</option><option>Napas / gerakan insang berubah</option><option>Sirip, sisik, atau kulit berubah</option><option>Menggosokkan tubuh / flashing</option><option>Luka, bercak, atau pertumbuhan tidak biasa</option></select>
+<label for="health-notes">Catatan detail</label><textarea id="health-notes" rows="3" placeholder="Jelaskan perubahan, sejak kapan, dan kondisi air..."></textarea>
+<button class="tool-button" id="health-save" type="button">Simpan observasi</button><div class="tool-result" id="health-status" aria-live="polite">Catat gejala tanpa menebak diagnosis.</div><div class="saved-records" id="health-records"></div>
+</article>
+</div>
+<div class="note" style="margin-top:15px"><strong>Catatan penting:</strong> pada akuarium air tawar, amonia dan nitrit seharusnya 0 mg/L. Target pH, suhu, dan nitrat bergantung pada spesies serta sistem pemeliharaan; jangan memakai satu angka untuk semua arwana, louhan, dan koi. Air yang tampak jernih belum tentu aman. Jika ikan menunjukkan gangguan, uji air dan konsultasikan kepada dokter hewan akuatik atau tenaga kesehatan ikan. Jangan memberi obat atau mengubah pH secara drastis hanya berdasarkan checklist.</div>
+<p class="tool-small">Panduan rujukan: <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-test-water-quality-in-your-freshwater-tank-aquarium/" target="_blank" rel="noopener">OATA — pengujian kualitas air</a> · <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/" target="_blank" rel="noopener">OATA — siklus filter dan parameter air</a>.</p>
+<button class="tool-button" id="fish-health-export" type="button">Ekspor semua catatan Fish Health Center (JSON)</button><div class="tool-result" id="fish-health-export-status" aria-live="polite">Simpan cadangan secara berkala agar catatan tidak hilang saat data browser dibersihkan.</div>
+</section>
+
 <section class="section" id="artikel"><div class="kicker">MULAI MEMBACA</div><h2>Artikel fondasi yang akan dikembangkan</h2><div class="article-list">
 <div class="article-item"><b><a href="#artikel-indukan-cupang">Memilih indukan cupang: lebih dari sekadar warna →</a></b><span>Genetika, riwayat keturunan, kesehatan, dan tujuan breeding.</span></div>
 <div class="article-item"><b>Dari pemijahan hingga burayak cupang</b><span>Persiapan, pemantauan, pakan awal, dan kualitas air.</span></div>
@@ -446,5 +490,21 @@ renderPedigree();
 
 renderRecords();
 })();
+
+const healthKeys={water:'ldv_aw_water_quality_v1',quarantine:'ldv_aw_quarantine_v1',health:'ldv_aw_health_observation_v1'};
+function healthRead(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function healthSave(key,record){const a=healthRead(key);a.push(record);localStorage.setItem(key,JSON.stringify(a));}
+function healthRender(key,hostId,fields){const host=byId(hostId);host.textContent='';const rows=healthRead(key).slice().reverse();if(!rows.length){const p=document.createElement('p');p.className='tool-small';p.textContent='Belum ada catatan tersimpan.';host.appendChild(p);return;}rows.forEach(row=>{const card=document.createElement('div');card.className='saved-record';const title=document.createElement('strong');title.textContent=row.title;const detail=document.createElement('div');detail.textContent=row.detail;const del=document.createElement('button');del.type='button';del.textContent='Hapus catatan';del.addEventListener('click',()=>{localStorage.setItem(key,JSON.stringify(healthRead(key).filter(x=>x.id!==row.id)));healthRender(key,hostId,fields);});card.append(title,detail,del);host.appendChild(card);});}
+function healthRecord(title,detail){return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,detail,createdAt:new Date().toISOString()};}
+function healthInit(){
+const water=healthKeys.water,quar=healthKeys.quarantine,obs=healthKeys.health;
+byId('wq-date').value=new Date().toISOString().slice(0,10);byId('q-start').value=new Date().toISOString().slice(0,10);byId('health-date').value=new Date().toISOString().slice(0,10);
+byId('wq-save').addEventListener('click',()=>{const unit=byId('wq-unit').value.trim(),date=byId('wq-date').value,vals=['temp','ph','ammonia','nitrite','nitrate'].map(k=>byId('wq-'+k).value),notes=byId('wq-notes').value.trim();if(!unit||!date||vals.some(x=>x==='')){byId('wq-status').textContent='Isi kolam/akuarium, tanggal, dan semua hasil tes terlebih dahulu.';return;}const nums=vals.map(Number);if(nums.some(x=>!Number.isFinite(x)||x<0)||nums[0]>50||nums[1]>14){byId('wq-status').textContent='Periksa angka pengukuran. Suhu atau pH berada di luar rentang input.';return;}const title=unit+' · '+date,detail='Suhu '+nums[0]+'°C | pH '+nums[1]+' | Amonia '+nums[2]+' mg/L | Nitrit '+nums[3]+' mg/L | Nitrat '+nums[4]+' mg/L'+(notes?' | '+notes:'');try{healthSave(water,healthRecord(title,detail));byId('wq-status').textContent=(nums[2]===0&&nums[3]===0?'Catatan tersimpan. Amonia dan nitrit tercatat 0.':'Catatan tersimpan. Periksa kembali amonia/nitrit; target air bergantung spesies.')+' Ini bukan diagnosis otomatis.';healthRender(water,'wq-records');}catch(e){byId('wq-status').textContent='Gagal menyimpan. Periksa ruang penyimpanan browser.';}});
+byId('q-save').addEventListener('click',()=>{const fish=byId('q-fish').value.trim(),date=byId('q-start').value,checks=[...document.querySelectorAll('.q-check')].map(x=>x.checked),notes=byId('q-notes').value.trim();if(!fish||!date){byId('q-status').textContent='Isi kode ikan dan tanggal mulai karantina.';return;}try{healthSave(quar,healthRecord(fish+' · '+date,'Checklist: '+checks.filter(Boolean).length+'/'+checks.length+' selesai. '+(checks.every(Boolean)?'Semua poin dicentang. Tetap lakukan observasi sesuai spesies dan risiko.':'Masih ada poin yang belum diperiksa.')+(notes?' Catatan: '+notes:'')));healthRender(quar,'q-records');byId('q-status').textContent='Catatan karantina tersimpan. Checklist bukan pengganti pemeriksaan kesehatan.';}catch(e){byId('q-status').textContent='Gagal menyimpan catatan.';}});
+byId('health-save').addEventListener('click',()=>{const fish=byId('health-fish').value.trim(),date=byId('health-date').value,sign=byId('health-sign').value,notes=byId('health-notes').value.trim();if(!fish||!date){byId('health-status').textContent='Isi kode ikan dan tanggal pengamatan.';return;}try{healthSave(obs,healthRecord(fish+' · '+date,sign+(notes?' | '+notes:'')));healthRender(obs,'health-records');byId('health-status').textContent='Observasi tersimpan. Jika ada gejala mengkhawatirkan, periksa kualitas air dan minta bantuan tenaga ahli.';}catch(e){byId('health-status').textContent='Gagal menyimpan catatan.';}});
+byId('fish-health-export').addEventListener('click',()=>{const data=JSON.stringify({app:'LDV Fish Health Center',exportedAt:new Date().toISOString(),waterQuality:healthRead(water),quarantine:healthRead(quar),observations:healthRead(obs)},null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ldv-fish-health-center-backup.json';a.click();URL.revokeObjectURL(url);byId('fish-health-export-status').textContent='File cadangan JSON dibuat.';});
+healthRender(water,'wq-records');healthRender(quar,'q-records');healthRender(obs,'health-records');
+}
+healthInit();
 </script>
 </body></html>
