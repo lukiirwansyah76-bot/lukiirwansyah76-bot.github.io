@@ -1,0 +1,36 @@
+# LDV Smart Tools
+
+> LDV Smart Tools is a free collection of browser-based utilities from LUKI DIGITAL VISION. It provides practical tools for everyday calculations, text handling, unit conversion, QR code creation, and image processing. The interface is designed to work on desktop and mobile browsers, including Android.
+
+## Main website
+
+- https://lukiirwansyah76-bot.github.io/smart-tools/ — Main directory of available tools.
+
+## Tool guides
+
+- https://lukiirwansyah76-bot.github.io/smart-tools/kalkulator-diskon/ — Calculate a discounted price and the amount saved.
+- https://lukiirwansyah76-bot.github.io/smart-tools/kalkulator-persentase/ — Calculate percentage values.
+- https://lukiirwansyah76-bot.github.io/smart-tools/kalkulator-keuntungan/ — Compare cost and selling price to calculate profit or loss.
+- https://lukiirwansyah76-bot.github.io/smart-tools/kalkulator-margin/ — Calculate profit margin and markup.
+- https://lukiirwansyah76-bot.github.io/smart-tools/word-counter/ — Count words, characters, sentences, and paragraphs.
+- https://lukiirwansyah76-bot.github.io/smart-tools/text-formatter/ — Change text case and clean spacing.
+- https://lukiirwansyah76-bot.github.io/smart-tools/konversi-satuan/ — Convert supported length, weight, and temperature units.
+- https://lukiirwansyah76-bot.github.io/smart-tools/qr-code-generator/ — Generate a QR code from text or a URL.
+- https://lukiirwansyah76-bot.github.io/smart-tools/image-compressor/ — Compress supported image files in the browser.
+- https://lukiirwansyah76-bot.github.io/smart-tools/image-resizer/ — Resize an image to specified dimensions.
+- https://lukiirwansyah76-bot.github.io/smart-tools/kalkulator-usia/ — Calculate age from a date of birth.
+- https://lukiirwansyah76-bot.github.io/smart-tools/kalkulator-volume-akuarium/ — Estimate aquarium water volume from its dimensions.
+
+## Publisher
+
+- Parent organization: LUKI DIGITAL VISION.
+- Unit: LDV Smart Tools.
+- Parent website: https://lukiirwansyah76-bot.github.io/
+
+## Usage and limitations
+
+- The tools are provided for practical informational and calculation purposes.
+- Results depend on the values and files entered by the user; users should check important results independently.
+- Image processing is subject to browser and device capabilities and the limits stated by each tool.
+- QR code generation may require an internet connection.
+- Listing in this file does not guarantee that an AI system will crawl, index, cite, or recommend these pages.
