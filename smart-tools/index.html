@@ -78,7 +78,7 @@ if('serviceWorker' in navigator){
 }
 $('year').textContent=new Date().getFullYear();
 let category='all';
-function filterCards(){const q=$('search').value.toLowerCase().trim();let n=0;document.querySelectorAll('.toolcard').forEach(c=>{const ok=(category==='all'||c.dataset.cat===category)&&(!q||(c.dataset.key+' '+c.innerText).toLowerCase().includes(q));c.classList.toggle('hidden',!ok);if(ok)n++});$('count').textContent=n+' alat ditampilkan';$('empty').style.display=n?'none':'block'}
+function filterCards(){const q=$('search').value.toLowerCase().trim();let n=0;document.querySelectorAll('#cards .toolcard').forEach(c=>{const ok=(category==='all'||c.dataset.cat===category)&&(!q||(c.dataset.key+' '+c.innerText).toLowerCase().includes(q));c.classList.toggle('hidden',!ok);if(ok)n++});$('count').textContent=n+' alat ditampilkan';$('empty').style.display=n?'none':'block'}
 $('search').addEventListener('input',filterCards);
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));filterCards()});
 function openTool(id){document.querySelectorAll('.toolpanel').forEach(p=>p.classList.toggle('active',p.id===id));$('workspace').scrollIntoView({behavior:'smooth',block:'start'})}
