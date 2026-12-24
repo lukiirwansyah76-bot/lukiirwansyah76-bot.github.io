@@ -37,11 +37,13 @@ self.addEventListener("fetch", event => {
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put("/smart-tools/", copy));
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
           }
           return response;
         })
-        .catch(() => caches.match("/smart-tools/"))
+        .catch(async () => {
+          return (await caches.match(request)) || (await caches.match("/smart-tools/"));
+        })
     );
     return;
   }
