@@ -15,6 +15,9 @@ Status: staging only; not published.
 
 ## Not yet verified / blockers
 - No browser runtime or mobile-device end-to-end test has been completed.
+- Inline JavaScript syntax was compiled for the audited interactive pages; all checked scripts parsed successfully. Duplicate HTML IDs and missing in-page anchors were not found in the audited set.
+- The migrated HTML pages checked have no unresolved local file references. This is a static path check, not proof that third-party services respond at runtime.
+- Admin API authorization was inspected: it requires a Bearer token from the Worker secret `ADMIN_TOKEN`; the isolated backend still has no production origin or deployment.
 - Public RPC and CoinGecko availability, rate limits, CORS, and response consistency must be tested on the final host.
 - The final domain and standalone GitHub repository are not yet selected/created.
 - Backend is not deployed; no D1 database, production CORS origin, `ADMIN_TOKEN`, Cloudflare rate limit, or form integration is configured.
