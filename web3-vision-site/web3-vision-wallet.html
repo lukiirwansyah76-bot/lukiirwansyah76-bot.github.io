@@ -76,6 +76,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 <script>
 let provider=null;
 let currentAccount=null;
+let eventProvider=null;
 const networks={
  '0x1':['Ethereum Mainnet','ETH'],
  '0x38':['BNB Smart Chain','BNB'],
@@ -101,6 +102,7 @@ function formatWei(hex){
 }
 async function readWallet(){
  if(!provider||!currentAccount)return;
+ const account=currentAccount;
  const [chainId,balanceHex]=await Promise.all([
   provider.request({method:'eth_chainId'}),
   provider.request({method:'eth_getBalance',params:[currentAccount,'latest']})
