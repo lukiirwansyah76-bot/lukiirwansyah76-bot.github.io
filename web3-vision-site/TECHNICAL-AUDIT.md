@@ -37,3 +37,11 @@ Status: staging only; not published.
 - Checked inline JavaScript syntax in all six guides; no inline scripts were present that failed parsing.
 - Primary references include Ethereum.org technical documentation and security guidance, plus the US FTC consumer alert on giveaway scams.
 - These are editorial/source checks only; links and page rendering still require browser testing on the final host.
+
+## Interactive module review — 2026-12-26
+- Wallet page requests explicit account connection, then reads chain ID and native balance. The inspected wallet and tools modules contain no transaction submission or message-signing RPC methods.
+- Hardened wallet connection handling to attach provider event listeners once per provider and ignore stale balance responses if the selected account changes during a read.
+- Token and portfolio tools use public read-only RPC calls. Watchlist rendering builds DOM nodes and assigns stored addresses with `textContent`; no HTML injection from stored watchlist values was identified in the inspected path.
+- Trade page uses CoinGecko market/history endpoints and TradingView embeds; requests include timeout handling and visible error states. Availability and CORS still require live-host tests.
+- Removed a premature relative canonical tag from Activity Center. Canonical URLs remain unset until the standalone domain is selected.
+- No browser/device runtime tests have been performed; static JavaScript parsing is not a substitute for end-to-end testing.
