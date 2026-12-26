@@ -45,3 +45,9 @@ Status: staging only; not published.
 - Trade page uses CoinGecko market/history endpoints and TradingView embeds; requests include timeout handling and visible error states. Availability and CORS still require live-host tests.
 - Removed a premature relative canonical tag from Activity Center. Canonical URLs remain unset until the standalone domain is selected.
 - No browser/device runtime tests have been performed; static JavaScript parsing is not a substitute for end-to-end testing.
+
+## Data accuracy pass — 2026-12-26
+- Transaction fee calculation now prioritizes `effectiveGasPrice` from the transaction receipt. If only the transaction's `gasPrice` is available, the result is explicitly labeled as an estimate rather than confirmed actual fee; removed the previous maximum-across-RPCs selection that could overstate cost.
+- ERC-20 total supply formatting now uses integer arithmetic (`BigInt`) rather than floating-point conversion, avoiding precision loss for large token supplies.
+- Airdrop Radar is a manual campaign-review worksheet, not a live campaign feed. Its page copy explicitly describes this; no live campaign verification claim is made.
+- Live RPC, explorer, CoinGecko and TradingView checks still require runtime testing on the final standalone host.
