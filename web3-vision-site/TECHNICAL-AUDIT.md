@@ -51,3 +51,7 @@ Status: staging only; not published.
 - ERC-20 total supply formatting now uses integer arithmetic (`BigInt`) rather than floating-point conversion, avoiding precision loss for large token supplies.
 - Airdrop Radar is a manual campaign-review worksheet, not a live campaign feed. Its page copy explicitly describes this; no live campaign verification claim is made.
 - Live RPC, explorer, CoinGecko and TradingView checks still require runtime testing on the final standalone host.
+
+- Final static recheck after these edits: inline JavaScript syntax passed for Trade, Wallet, Tools, Activity Center and Airdrop Radar; no duplicate HTML IDs; no `_blank` links missing `rel=noopener` in these five modules.
+- Tools and Wallet chain IDs match for Ethereum (1), BNB Smart Chain (56), Polygon (137), Base (8453), Arbitrum One (42161), and Optimism (10).
+- Airdrop Radar header and editorial note now identify WEB3 VISION as the product brand, while retaining LUKI DIGITAL VISION as the parent organization.
