@@ -1,0 +1,63 @@
+/* WEB3 VISION — Luxury Gold visual layer
+   Presentation-only overrides. Original page structure, content and scripts stay intact. */
+:root{
+  color-scheme:dark!important;
+  --bg:#111214!important;
+  --panel:#1b1c1f!important;
+  --line:#51452b!important;
+  --cyan:#d7b45a!important;
+  --gold:#d7b45a!important;
+  --gold-bright:#f0d58a!important;
+  --muted:#c9c2b2!important;
+  --text:#f4efe4!important;
+  --white:#f4efe4!important;
+  --green:#83b99a!important;
+  --red:#e58d88!important;
+  --primary:#d7b45a!important;
+}
+html{background:#111214!important;scroll-behavior:smooth}
+body{background:#111214!important;color:#f4efe4!important}
+header{background:linear-gradient(110deg,#171719,#202022)!important;border-color:#51452b!important}
+footer{background:#151618!important;border-color:#51452b!important;color:#bdb5a4!important}
+a{color:#e0c16f}
+a:hover{color:#fff0bd!important}
+h1,h2,h3,h4,.section-title,.brand,.logo,.eyebrow,.tagline,.section-heading{color:#e5c574!important}
+h1 span,.brand span,.logo span{color:#f0d58a!important}
+p,li,label,small,.muted,.description,.subtitle{color:#d0c9bb}
+.hero,.card,.panel,.article,.result,.stat,.tool-card,.feature-card,.content-card,.box,.data div,.metric,.notice-card{
+  border-color:#51452b!important;
+}
+.hero{background:radial-gradient(ellipse at top,#3a3020 0%,#1b1b1d 66%,#151618 100%)!important}
+.card,.panel,.article,.result,.stat,.tool-card,.feature-card,.content-card,.data div,.metric{
+  background:linear-gradient(145deg,#242323,#191a1c)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+.btn,button,.button,.primary,[type=submit]{
+  background:linear-gradient(110deg,#b38b35,#e5c574)!important;
+  color:#171512!important;border:1px solid #f0d58a!important;
+  box-shadow:0 5px 16px rgba(215,180,90,.13);
+}
+button:hover,.btn:hover,.button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.52}
+input,select,textarea{
+  background:#111214!important;color:#f4efe4!important;
+  border:1px solid #695831!important;
+}
+input::placeholder,textarea::placeholder{color:#938b7b!important}
+table,.table-wrap{background:#1a1b1d!important;border-color:#51452b!important}
+th{background:#29251d!important;color:#e5c574!important}
+td{color:#eee8dc!important;border-color:#403a2d!important}
+tr:nth-child(even){background:rgba(215,180,90,.035)!important}
+hr,.divider{border-color:#51452b!important}
+.tag,.badge,.pill{border-color:#8c7137!important;color:#e5c574!important}
+.notice,.note,.callout{background:#28251f!important;border-left-color:#d7b45a!important;color:#d7cfbf!important}
+.good,.success{color:#83b99a!important}
+.bad,.error{color:#e58d88!important}
+.warn,.warning{color:#e5c574!important}
+nav a{color:#d8d0c0!important}
+nav a:hover{color:#f0d58a!important}
+::selection{background:#d7b45a;color:#171512}
+:focus-visible{outline:2px solid #f0d58a!important;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .card,.panel,.btn,button{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+}
