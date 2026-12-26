@@ -30,3 +30,10 @@ Status: staging only; not published.
 - Never deploy the backend while its CORS placeholder is present.
 - Keep admin endpoints out of public navigation and require server-side authorization.
 - Do not modify production `main` during this migration.
+
+## Editorial depth pass — 2026-12-26
+- Rewrote all six learning guides with substantially expanded explanations, practical checks and direct source links: blockchain fundamentals, Web3 basics, smart contracts, wallet security, DeFi fundamentals and airdrop risk verification.
+- Guide lengths now range from approximately 449 to 725 words; each has one H1, a page title, description metadata, internal navigation and source links.
+- Checked inline JavaScript syntax in all six guides; no inline scripts were present that failed parsing.
+- Primary references include Ethereum.org technical documentation and security guidance, plus the US FTC consumer alert on giveaway scams.
+- These are editorial/source checks only; links and page rendering still require browser testing on the final host.
