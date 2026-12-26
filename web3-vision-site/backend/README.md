@@ -48,5 +48,8 @@ npx wrangler deploy
 4. Persetujuan admin belum otomatis menerbitkan kampanye. Publikasi tetap harus melalui verifikasi manual sumber resmi, syarat, wilayah, biaya, dan tenggat.
 5. Periksa backup D1 dan kebijakan retensi data sebelum produksi.
 
-## Status migrasi mandiri\nSalinan ini adalah draft untuk WEB3 VISION. Origin CORS masih placeholder `.invalid`; jangan deploy atau hubungkan form sebelum domain final dipilih, origin diubah, D1 khusus dibuat, secret ADMIN_TOKEN dipasang, dan rate limiting Cloudflare aktif.\n\n## Status saat ini
+## Status migrasi mandiri
+Salinan ini adalah draft untuk WEB3 VISION. Origin CORS masih placeholder `.invalid`; jangan deploy atau hubungkan form sebelum domain final dipilih, origin diubah, D1 khusus dibuat, secret ADMIN_TOKEN dipasang, dan rate limiting Cloudflare aktif.
+
+## Status saat ini
 File ini adalah fondasi backend. Worker belum dipasang ke akun Cloudflare dan form publik belum diarahkan ke API. Airdrop Live Hub yang sekarang tetap berjalan dengan penyimpanan draft lokal sampai integrasi backend selesai.
