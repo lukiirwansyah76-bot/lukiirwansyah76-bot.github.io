@@ -1,1 +1,103 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Blockchain Fundamentals — panduan edukasi WEB3 VISION."><title>Blockchain Fundamentals | WEB3 VISION</title><link rel="stylesheet" href="../web3-gold-theme.css"><style>body{max-width:850px;margin:auto;padding:22px;font:16px/1.75 Arial;background:#111214;color:#f4efe4}a{color:#e5c574}h1,h2{color:#e5c574}article{padding:18px;border:1px solid #51452b;border-radius:14px;margin:16px 0}</style></head><body><p><a href="../index.html">◈ WEB3 VISION</a> / <a href="../web3-directory.html">Directory</a></p><main><h1>Blockchain Fundamentals</h1><p>Blockchain adalah buku catatan digital yang dibagikan ke banyak komputer. Transaksi dikumpulkan ke dalam blok, lalu blok dihubungkan secara kriptografis sehingga perubahan historis dapat dideteksi.</p><article><h2>Konsep dan cara kerja</h2><p>Node menyimpan dan memvalidasi data sesuai aturan jaringan. Konsensus membantu node menyepakati urutan dan validitas blok. Transparansi tidak berarti semua data pribadi aman dipublikasikan; alamat dan aktivitas publik dapat dianalisis.</p></article><article><h2>Hal yang perlu diperiksa</h2><p>Sebelum memakai jaringan, pahami biaya transaksi, finalitas, risiko kemacetan, dan perbedaan antara blockchain publik dan layanan kustodian.</p></article><p><strong>Catatan:</strong> Materi ini untuk edukasi, bukan rekomendasi investasi atau jaminan keamanan.</p></main></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pelajari cara kerja blockchain, blok, hash, node, konsensus, transaksi, finalitas, dan biaya jaringan dengan contoh praktis.">
+<title>Blockchain Fundamentals: Cara Kerja Jaringan Terdistribusi | WEB3 VISION</title>
+<link rel="stylesheet" href="../web3-gold-theme.css">
+<style>
+body{max-width:900px;margin:auto;padding:22px;font:16px/1.75 Arial,sans-serif;background:#111214;color:#f4efe4}
+a{color:#e5c574}h1,h2,h3{color:#e5c574}article,.note{padding:18px;border:1px solid #51452b;border-radius:14px;margin:18px 0}
+li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
+</style>
+</head>
+<body>
+<p><a href="../index.html">◈ WEB3 VISION</a> / <a href="../web3-directory.html">Knowledge Directory</a></p>
+<main>
+<p class="meta">LEARN · FOUNDATIONS · Updated 26 December 2026</p>
+<h1>Blockchain Fundamentals</h1>
+<p>Blockchain adalah basis data digital yang disalin dan diperbarui oleh banyak komputer dalam sebuah jaringan. Catatan transaksi dikumpulkan ke dalam blok, sementara setiap blok terhubung secara kriptografis dengan blok sebelumnya. Gabungan aturan jaringan, verifikasi, dan mekanisme konsensus membuat peserta dapat menyepakati satu riwayat data tanpa harus bergantung pada satu operator pusat.</p>
+
+<article>
+<h2>1. Apa yang sebenarnya disimpan blockchain?</h2>
+<p>Bayangkan buku kas bersama yang salinannya dimiliki banyak peserta. Setiap kali ada transaksi valid, jaringan memperbarui catatan sesuai aturan protokol. Pada blockchain publik, data transaksi umumnya dapat dilihat siapa saja. Namun, alamat wallet biasanya berupa identitas pseudonim, bukan jaminan anonimitas: pola transaksi dapat menghubungkan aktivitas ke identitas dunia nyata.</p>
+<p>Blok biasanya memuat kumpulan transaksi, informasi waktu atau urutan, dan referensi kriptografis ke blok sebelumnya. Jika data historis diubah, referensi hash berikutnya tidak lagi cocok. Ini membuat manipulasi dapat dideteksi, tetapi bukan berarti setiap blockchain mustahil diserang atau semua data yang dicatat otomatis benar.</p>
+</article>
+
+<article>
+<h2>2. Peran node, validator, dan konsensus</h2>
+<ul>
+<li><strong>Node:</strong> komputer yang menjalankan perangkat lunak jaringan untuk menerima, memeriksa, dan menyebarkan data sesuai aturan protokol.</li>
+<li><strong>Konsensus:</strong> seperangkat aturan dan insentif agar peserta jaringan menyepakati urutan serta keadaan blockchain.</li>
+<li><strong>Validator:</strong> peran khusus pada jaringan Proof of Stake untuk membantu mengusulkan atau mengesahkan blok dengan mempertaruhkan aset sesuai aturan protokol.</li>
+<li><strong>Penambang:</strong> peran pada jaringan Proof of Work yang menggunakan komputasi untuk bersaing menghasilkan blok.</li>
+</ul>
+<p>Istilah ini tidak bisa dipertukarkan. Ethereum saat ini menggunakan Proof of Stake; Bitcoin menggunakan Proof of Work. Setiap jaringan memiliki desain, asumsi keamanan, dan trade-off yang berbeda.</p>
+</article>
+
+<article>
+<h2>3. Transaksi, konfirmasi, dan finalitas</h2>
+<p>Transaksi adalah instruksi yang dikirim ke jaringan, misalnya memindahkan aset atau memanggil fungsi smart contract. Transaksi yang dikirim belum tentu berhasil: ia dapat menunggu, ditolak, gagal saat dieksekusi, atau masuk ke blok. Setelah masuk blok, tingkat kepastian transaksi bergantung pada aturan konsensus dan definisi finalitas jaringan.</p>
+<p>Karena transaksi blockchain sering kali tidak dapat dibatalkan oleh operator pusat, periksa jaringan, alamat tujuan, aset, jumlah, dan detail biaya sebelum menyetujui. Jangan menganggap tampilan “submitted” sama dengan “confirmed” atau “finalized”.</p>
+</article>
+
+<article>
+<h2>4. Gas fee dan kapasitas jaringan</h2>
+<p>Pada jaringan yang menagih komputasi, biaya transaksi mencerminkan sumber daya yang dipakai untuk memproses instruksi. Transaksi sederhana dan interaksi smart contract yang kompleks dapat memiliki kebutuhan komputasi berbeda. Biaya juga dapat berubah mengikuti permintaan ruang blok dan kondisi jaringan.</p>
+<p>Biaya murah bukan satu-satunya ukuran jaringan yang baik. Bandingkan keamanan, desentralisasi, likuiditas, dukungan aplikasi, kompatibilitas wallet, waktu konfirmasi, dan risiko bridge jika berpindah antarjaringan.</p>
+</article>
+
+<article>
+<h2>5. Contoh alur sederhana</h2>
+<ol class="steps">
+<li>Pengguna membuat instruksi transfer di wallet dan memeriksa detailnya.</li>
+<li>Wallet menyiapkan transaksi untuk jaringan yang dipilih.</li>
+<li>Pengguna menandatangani transaksi secara lokal dengan kunci wallet; kunci rahasia tidak perlu dikirim ke situs penerima.</li>
+<li>Transaksi disiarkan ke node dan menunggu diproses sesuai aturan jaringan.</li>
+<li>Node memverifikasi transaksi, lalu jaringan memperbarui keadaan jika transaksi valid dan berhasil dieksekusi.</li>
+<li>Block explorer menampilkan status dan detail publik transaksi.</li>
+</ol>
+</article>
+
+<article>
+<h2>6. Hal yang blockchain tidak jamin</h2>
+<ul>
+<li>Blockchain tidak menjamin proyek, token, atau smart contract yang dibangun di atasnya aman.</li>
+<li>Data on-chain yang transparan tidak otomatis membuktikan klaim di dunia nyata benar.</li>
+<li>Desentralisasi memiliki tingkatan; sebagian layanan tetap bergantung pada perusahaan, RPC provider, bridge, atau antarmuka web.</li>
+<li>Transaksi yang salah alamat atau persetujuan berbahaya dapat menyebabkan kerugian yang sulit atau tidak mungkin dipulihkan.</li>
+</ul>
+</article>
+
+<article>
+<h2>Checklist sebelum memakai jaringan</h2>
+<ul>
+<li>Pastikan nama jaringan dan chain ID sesuai dengan aplikasi yang digunakan.</li>
+<li>Periksa alamat kontrak atau token melalui sumber resmi dan lebih dari satu referensi tepercaya.</li>
+<li>Periksa estimasi biaya, status jaringan, dan kemungkinan transaksi gagal.</li>
+<li>Gunakan block explorer resmi atau yang direkomendasikan dokumentasi jaringan.</li>
+<li>Jangan pernah membagikan seed phrase, private key, password, atau kode OTP.</li>
+</ul>
+</article>
+
+<div class="note">
+<strong>Istilah singkat:</strong> hash = sidik jari data; node = peserta yang menjalankan perangkat lunak jaringan; konsensus = aturan kesepakatan jaringan; finalitas = tingkat kepastian bahwa blok tidak akan diganti menurut aturan protokol; gas = ukuran sumber daya komputasi yang dibutuhkan transaksi.
+</div>
+
+<article>
+<h2>Sumber untuk belajar lebih lanjut</h2>
+<ul>
+<li><a href="https://ethereum.org/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener noreferrer">Ethereum.org — Technical intro to Ethereum</a></li>
+<li><a href="https://ethereum.org/developers/docs/nodes-and-clients/" target="_blank" rel="noopener noreferrer">Ethereum.org — Nodes and clients</a></li>
+<li><a href="https://ethereum.org/developers/docs/consensus-mechanisms/" target="_blank" rel="noopener noreferrer">Ethereum.org — Consensus mechanisms</a></li>
+<li><a href="https://ethereum.org/developers/docs/transactions/" target="_blank" rel="noopener noreferrer">Ethereum.org — Transactions</a></li>
+</ul>
+<p class="meta">Sumber teknis Ethereum digunakan sebagai contoh konkret. Mekanisme dan istilah dapat berbeda pada blockchain lain.</p>
+</article>
+
+<p><strong>Catatan:</strong> Materi ini untuk edukasi, bukan rekomendasi investasi, bukan audit keamanan, dan bukan jaminan bahwa suatu jaringan atau aplikasi aman.</p>
+<p><a href="../web3-directory.html">← Kembali ke Knowledge Directory</a> · <a href="../index.html">WEB3 VISION Home</a></p>
+</main>
+</body>
+</html>
